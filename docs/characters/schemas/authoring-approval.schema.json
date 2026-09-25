@@ -1,0 +1,77 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://fighter-friends.local/character-pipeline/authoring-approval-1.schema.json",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schemaVersion",
+    "id",
+    "origin",
+    "reviewedBy",
+    "scope",
+    "subjects",
+    "excludes",
+    "recordNote"
+  ],
+  "properties": {
+    "schemaVersion": {
+      "const": 1
+    },
+    "id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "origin": {
+      "const": "explicit-user-instruction-in-task"
+    },
+    "reviewedBy": {
+      "type": "string",
+      "minLength": 1
+    },
+    "scope": {
+      "enum": ["design-only", "visual-review", "measurement-review"]
+    },
+    "subjects": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "kind", "selection"],
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "kind": {
+            "enum": [
+              "design-decision",
+              "adaptation",
+              "observed-measurement",
+              "master-view",
+              "master-reference",
+              "facial-likeness"
+            ]
+          },
+          "selection": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      },
+      "minItems": 1
+    },
+    "excludes": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      },
+      "minItems": 0,
+      "uniqueItems": true
+    },
+    "recordNote": {
+      "type": "string",
+      "minLength": 1
+    }
+  }
+}

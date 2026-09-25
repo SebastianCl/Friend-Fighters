@@ -1,0 +1,1035 @@
+{
+  "schemaVersion": 1,
+  "authoringVersion": "1.0.0",
+  "status": "draft",
+  "characterId": "laura",
+  "contracts": {
+    "global": {
+      "path": "docs/characters/pipeline-config.json",
+      "sha256": "be3feb5e118f0f9598385cfd1c5b5e68c22a3980f0749e5aa18e8227864afc2d"
+    },
+    "characterSpec": {
+      "path": "docs/characters/laura/character-spec.json",
+      "sha256": "d76b3488db44c330123af79f5446a9fde0a4cd434ffde5c674562bba6e9b466c"
+    },
+    "poseLandmarks": {
+      "path": "docs/characters/pose-master-contract.ts",
+      "sha256": "cde8d0f1531f41a68b59e895dc21ac9e9f542fd59ebac684f487a4077b55bb76"
+    },
+    "movementTemplate": {
+      "path": "docs/characters/base-movement-template.json",
+      "sha256": "41f212518050470f430701efc2463a61ba868c8fa73dfa8718b589166ba6984d"
+    },
+    "grabTemplate": {
+      "path": "docs/characters/grab-visual-template.json",
+      "sha256": "f45fe426338ad3cfe9fd9098ab231e2bc35c0af71204018827379739af4fcc0a"
+    },
+    "legacyBase": {
+      "path": "docs/characters/laura/legacy-base-manifest.json",
+      "sha256": "8911647db78fc0fd808512ec569fc2b018d45de3313d664f6beedbf556f2b7cd"
+    },
+    "legacyGrab": {
+      "path": "docs/characters/laura/legacy-grab-manifest.json",
+      "sha256": "6c661f1e7fdf00d1fd17c1c903e8c641c23186620f3ce5429a4fb7a580053771"
+    },
+    "engineMap": {
+      "path": "docs/characters/laura/engine-map.json",
+      "sha256": "3c4808d075848fca755a8da97eb8fc9a38778995a7eff047780b9fad1e2bdd56"
+    }
+  },
+  "authority": [
+    "primary-photographic-evidence",
+    "approved-character-design",
+    "master-character-reference",
+    "generated-resources"
+  ],
+  "legacyAuthority": "secondary-continuity-never-anatomical-truth",
+  "evidence": [
+    {
+      "id": "F1",
+      "classification": "primary-photographic",
+      "designUse": "primary",
+      "location": {
+        "kind": "external-file",
+        "collectionId": "laura-user-references",
+        "path": "WhatsApp Image 2026-09-22 at 10.57.25 PM (1).jpeg"
+      },
+      "sha256": "f97fbb3c1b595c4aa00b318c4d2e56bd0696d483610963f776e5948f7e22f07e",
+      "width": 854,
+      "height": 1280,
+      "format": "JPEG",
+      "provenance": {
+        "origin": "user-supplied-reference-file",
+        "cameraOriginal": "unverified",
+        "captureDate": null,
+        "photographicMirror": "unknown",
+        "notes": "Archivo aportado por el usuario como referencia en esta tarea. El nombre no prueba fecha de captura ni original de cámara. Diseño principal: conjunto, rizos y accesorios."
+      },
+      "permittedUses": [
+        "facial-identity",
+        "hair",
+        "visible-appearance",
+        "qualitative-color",
+        "projected-observations"
+      ],
+      "limitations": [
+        "Postura inclinada y rodilla flexionada; cuerpo y calzado incompletos.",
+        "Iluminación direccional; lateralidad fotográfica no confirmada.",
+        "No permite inferir estatura, peso, longitudes ocultas ni anatomía completa."
+      ]
+    },
+    {
+      "id": "F2",
+      "classification": "primary-photographic",
+      "designUse": "complementary",
+      "location": {
+        "kind": "external-file",
+        "collectionId": "laura-user-references",
+        "path": "WhatsApp Image 2026-09-22 at 10.57.25 PM (2).jpeg"
+      },
+      "sha256": "370492ef74db6640812e21e0a160daf75d5e5ec9f6b3ce4a1ee652f37f5a7978",
+      "width": 1280,
+      "height": 960,
+      "format": "JPEG",
+      "provenance": {
+        "origin": "user-supplied-reference-file",
+        "cameraOriginal": "unverified",
+        "captureDate": null,
+        "photographicMirror": "unknown",
+        "notes": "Archivo aportado por el usuario como referencia en esta tarea. El nombre no prueba fecha de captura ni original de cámara. Contraste facial complementario."
+      },
+      "permittedUses": [
+        "facial-identity",
+        "hair",
+        "visible-appearance",
+        "qualitative-color",
+        "projected-observations"
+      ],
+      "limitations": [
+        "Selfie desde arriba y postura reclinada; perspectiva cercana.",
+        "Vestuario y accesorios circunstanciales no seleccionados.",
+        "No permite inferir estatura, peso, longitudes ocultas ni anatomía completa."
+      ]
+    },
+    {
+      "id": "F3",
+      "classification": "primary-photographic",
+      "designUse": "complementary",
+      "location": {
+        "kind": "external-file",
+        "collectionId": "laura-user-references",
+        "path": "WhatsApp Image 2026-09-22 at 10.57.25 PM (3).jpeg"
+      },
+      "sha256": "7b8048df461b626fd9844bf68c03534028948ddffb54b034c67a338c51f6ba0e",
+      "width": 960,
+      "height": 1280,
+      "format": "JPEG",
+      "provenance": {
+        "origin": "user-supplied-reference-file",
+        "cameraOriginal": "unverified",
+        "captureDate": null,
+        "photographicMirror": "unknown",
+        "notes": "Archivo aportado por el usuario como referencia en esta tarea. El nombre no prueba fecha de captura ni original de cámara. Contraste de identidad facial y cabello."
+      },
+      "permittedUses": [
+        "facial-identity",
+        "hair",
+        "visible-appearance",
+        "qualitative-color",
+        "projected-observations"
+      ],
+      "limitations": [
+        "Perspectiva cercana; peinado y vestuario diferentes del diseño seleccionado.",
+        "Ropa amplia oculta anatomía.",
+        "No permite inferir estatura, peso, longitudes ocultas ni anatomía completa."
+      ]
+    },
+    {
+      "id": "F4",
+      "classification": "primary-photographic",
+      "designUse": "complementary",
+      "location": {
+        "kind": "external-file",
+        "collectionId": "laura-user-references",
+        "path": "WhatsApp Image 2026-09-22 at 10.57.25 PM (4).jpeg"
+      },
+      "sha256": "45af4732df331db1eb89a966e8fd2802c516c71d78f0e85d02468f61c3b6ba1a",
+      "width": 960,
+      "height": 1280,
+      "format": "JPEG",
+      "provenance": {
+        "origin": "user-supplied-reference-file",
+        "cameraOriginal": "unverified",
+        "captureDate": null,
+        "photographicMirror": "unknown",
+        "notes": "Archivo aportado por el usuario como referencia en esta tarea. El nombre no prueba fecha de captura ni original de cámara. Contraste de apariencia general y caída del cabello."
+      },
+      "permittedUses": [
+        "facial-identity",
+        "hair",
+        "visible-appearance",
+        "qualitative-color",
+        "projected-observations"
+      ],
+      "limitations": [
+        "Piernas y pies incompletos; ropa oculta pelvis y articulaciones.",
+        "No hay escala física ni vista corporal neutral.",
+        "No permite inferir estatura, peso, longitudes ocultas ni anatomía completa."
+      ]
+    },
+    {
+      "id": "F5",
+      "classification": "primary-photographic",
+      "designUse": "primary",
+      "location": {
+        "kind": "external-file",
+        "collectionId": "laura-user-references",
+        "path": "WhatsApp Image 2026-09-22 at 10.57.25 PM.jpeg"
+      },
+      "sha256": "77f3915b4b03cf32ff0c753788d31a581d85dbab597aa1af09067b735c19111d",
+      "width": 988,
+      "height": 1280,
+      "format": "JPEG",
+      "provenance": {
+        "origin": "user-supplied-reference-file",
+        "cameraOriginal": "unverified",
+        "captureDate": null,
+        "photographicMirror": "unknown",
+        "notes": "Archivo aportado por el usuario como referencia en esta tarea. El nombre no prueba fecha de captura ni original de cámara. Diseño principal: rostro, rizos y collar."
+      },
+      "permittedUses": [
+        "facial-identity",
+        "hair",
+        "visible-appearance",
+        "qualitative-color",
+        "projected-observations"
+      ],
+      "limitations": [
+        "Primer plano inclinado; cuerpo incompleto.",
+        "Contiene interfaz superpuesta; iluminación y posible procesado desconocidos.",
+        "No permite inferir estatura, peso, longitudes ocultas ni anatomía completa."
+      ]
+    },
+    {
+      "id": "legacy-stripe",
+      "classification": "secondary-legacy",
+      "designUse": "continuity",
+      "location": {
+        "kind": "external-file",
+        "collectionId": "laura-user-references",
+        "path": "stripe_sheet_laura.png"
+      },
+      "sha256": "cdf6fc6eb2345297c7e322b41df566838a83d677935a69172ff7809753c188a8",
+      "width": 1199,
+      "height": 1312,
+      "format": "PNG",
+      "provenance": {
+        "origin": "external-legacy-discovered",
+        "cameraOriginal": "not-applicable",
+        "captureDate": null,
+        "photographicMirror": "not-applicable",
+        "notes": "Evidencia generada secundaria. Disponible fuera del repositorio; P01 la citaba como no disponible. No se ha demostrado su conversión al JPG."
+      },
+      "permittedUses": ["legacy-continuity", "approved-artistic-adaptation"],
+      "limitations": [
+        "No es autoridad anatómica ni fotográfica.",
+        "No proporciona geometría canónica ni aprobación de nuevas poses."
+      ]
+    },
+    {
+      "id": "legacy-base",
+      "classification": "secondary-legacy",
+      "designUse": "continuity",
+      "location": {
+        "kind": "repository-file",
+        "collectionId": null,
+        "path": "public/art/characters/laura/source-sheet.jpg"
+      },
+      "sha256": "f89f959a8c7c1409dce4469b08414e7d37dda61ddf80f8f1c32b02ed72509dea",
+      "width": 1169,
+      "height": 1280,
+      "format": "JPEG",
+      "provenance": {
+        "origin": "p01-registered-legacy",
+        "cameraOriginal": "not-applicable",
+        "captureDate": null,
+        "photographicMirror": "not-applicable",
+        "notes": "Evidencia generada secundaria. Fuente exacta aprobada P01/P06/P07; no se sustituye."
+      },
+      "permittedUses": ["legacy-continuity", "approved-artistic-adaptation"],
+      "limitations": [
+        "No es autoridad anatómica ni fotográfica.",
+        "No proporciona geometría canónica ni aprobación de nuevas poses."
+      ]
+    },
+    {
+      "id": "legacy-grab",
+      "classification": "secondary-legacy",
+      "designUse": "continuity",
+      "location": {
+        "kind": "repository-file",
+        "collectionId": null,
+        "path": "public/art/characters/laura/grab-sheet.png"
+      },
+      "sha256": "427744ee147151b0a41a624b77909f8fce77fef6b5702ff229e701a216303159",
+      "width": 1942,
+      "height": 809,
+      "format": "PNG",
+      "provenance": {
+        "origin": "p01-registered-legacy",
+        "cameraOriginal": "not-applicable",
+        "captureDate": null,
+        "photographicMirror": "not-applicable",
+        "notes": "Evidencia generada secundaria. Fuente exacta aprobada P01/P06/P07; no se sustituye."
+      },
+      "permittedUses": ["legacy-continuity", "approved-artistic-adaptation"],
+      "limitations": [
+        "No es autoridad anatómica ni fotográfica.",
+        "No proporciona geometría canónica ni aprobación de nuevas poses."
+      ]
+    }
+  ],
+  "observations": [
+    {
+      "id": "photo-face",
+      "kind": "observation",
+      "subject": "facial-identity",
+      "statement": "Cejas oscuras marcadas, ojos oscuros y contorno facial visible en varios ángulos; no se fijan medidas ni color exacto.",
+      "evidenceIds": ["F1", "F2", "F3", "F5"],
+      "method": "visual-inspection",
+      "uncertainty": {
+        "status": "unquantified",
+        "lower": null,
+        "upper": null,
+        "reason": "Perspectiva, expresión e iluminación variables; parecido requiere revisión humana."
+      },
+      "anatomicalSide": null
+    },
+    {
+      "id": "photo-outfit",
+      "kind": "observation",
+      "subject": "clothing",
+      "statement": "F1 muestra top negro con terminación triangular y falda blanca con volantes.",
+      "evidenceIds": ["F1"],
+      "method": "visual-inspection",
+      "uncertainty": {
+        "status": "unquantified",
+        "lower": null,
+        "upper": null,
+        "reason": "No se observan construcción posterior, cierres ni composición textil."
+      },
+      "anatomicalSide": null
+    },
+    {
+      "id": "photo-hair",
+      "kind": "observation",
+      "subject": "hair",
+      "statement": "Cabello oscuro, rizado y suelto en F1/F5; F2/F3/F4 muestran otras disposiciones del cabello.",
+      "evidenceIds": ["F1", "F2", "F3", "F4", "F5"],
+      "method": "visual-inspection",
+      "uncertainty": {
+        "status": "unquantified",
+        "lower": null,
+        "upper": null,
+        "reason": "Volumen aparente depende de peinado, perspectiva e iluminación."
+      },
+      "anatomicalSide": null
+    },
+    {
+      "id": "photo-accessories",
+      "kind": "observation",
+      "subject": "accessories",
+      "statement": "F1 muestra cinturón decorativo con cadena, un brazalete, un scrunchie claro y una pulsera verde; F5 muestra collar con motivos rojos/blancos.",
+      "evidenceIds": ["F1", "F5"],
+      "method": "visual-inspection",
+      "uncertainty": {
+        "status": "unquantified",
+        "lower": null,
+        "upper": null,
+        "reason": "Lados anatómicos y detalles ocultos sin confirmar."
+      },
+      "anatomicalSide": null
+    },
+    {
+      "id": "legacy-shoes",
+      "kind": "observation",
+      "subject": "footwear",
+      "statement": "Los sprites legacy muestran tenis claros. Las fotografías no definen con suficiente claridad el calzado completo.",
+      "evidenceIds": ["legacy-base", "legacy-grab"],
+      "method": "visual-inspection",
+      "uncertainty": {
+        "status": "unquantified",
+        "lower": null,
+        "upper": null,
+        "reason": "Evidencia de continuidad; no observación del calzado real de las fotografías."
+      },
+      "anatomicalSide": null
+    },
+    {
+      "id": "photo-marks",
+      "kind": "observation",
+      "subject": "appearance-details",
+      "statement": "Se observan pequeñas marcas en rostro/cuello/pecho en algunas referencias.",
+      "evidenceIds": ["F2", "F3", "F5"],
+      "method": "visual-inspection",
+      "uncertainty": {
+        "status": "unquantified",
+        "lower": null,
+        "upper": null,
+        "reason": "Posiciones anatómicas, persistencia y selección para el diseño requieren revisión; no se clasifican como cicatrices o tatuajes."
+      },
+      "anatomicalSide": null
+    }
+  ],
+  "designDecisions": [
+    {
+      "id": "top",
+      "kind": "design-decision",
+      "selection": "black-triangular-hem-top",
+      "statement": "Top negro con terminación triangular inspirado en F1.",
+      "evidenceIds": ["F1"],
+      "observationIds": ["photo-outfit"],
+      "status": "approved",
+      "review": {
+        "status": "approved",
+        "method": "human",
+        "reviewedBy": "user",
+        "approval": {
+          "path": "docs/characters/laura/p10-design-approval.json",
+          "sha256": "7f8e815fe3f89aa4156aaaa09cb627a7e4435617479fd7878878e474000b9488"
+        }
+      }
+    },
+    {
+      "id": "skirt",
+      "kind": "design-decision",
+      "selection": "white-ruffled-skirt",
+      "statement": "Falda blanca de volantes inspirada en F1.",
+      "evidenceIds": ["F1"],
+      "observationIds": ["photo-outfit"],
+      "status": "approved",
+      "review": {
+        "status": "approved",
+        "method": "human",
+        "reviewedBy": "user",
+        "approval": {
+          "path": "docs/characters/laura/p10-design-approval.json",
+          "sha256": "7f8e815fe3f89aa4156aaaa09cb627a7e4435617479fd7878878e474000b9488"
+        }
+      }
+    },
+    {
+      "id": "hair",
+      "kind": "design-decision",
+      "selection": "loose-curly-hair",
+      "statement": "Cabello rizado y suelto basado principalmente en F1/F5.",
+      "evidenceIds": ["F1", "F5"],
+      "observationIds": ["photo-hair"],
+      "status": "approved",
+      "review": {
+        "status": "approved",
+        "method": "human",
+        "reviewedBy": "user",
+        "approval": {
+          "path": "docs/characters/laura/p10-design-approval.json",
+          "sha256": "7f8e815fe3f89aa4156aaaa09cb627a7e4435617479fd7878878e474000b9488"
+        }
+      }
+    },
+    {
+      "id": "necklace",
+      "kind": "design-decision",
+      "selection": "red-white-necklace",
+      "statement": "Collar rojo/blanco visible en F5.",
+      "evidenceIds": ["F5"],
+      "observationIds": ["photo-accessories"],
+      "status": "approved",
+      "review": {
+        "status": "approved",
+        "method": "human",
+        "reviewedBy": "user",
+        "approval": {
+          "path": "docs/characters/laura/p10-design-approval.json",
+          "sha256": "7f8e815fe3f89aa4156aaaa09cb627a7e4435617479fd7878878e474000b9488"
+        }
+      }
+    },
+    {
+      "id": "belt-chain",
+      "kind": "design-decision",
+      "selection": "decorative-belt-with-chain",
+      "statement": "Cinturón decorativo con cadena.",
+      "evidenceIds": ["F1"],
+      "observationIds": ["photo-accessories"],
+      "status": "approved",
+      "review": {
+        "status": "approved",
+        "method": "human",
+        "reviewedBy": "user",
+        "approval": {
+          "path": "docs/characters/laura/p10-design-approval.json",
+          "sha256": "7f8e815fe3f89aa4156aaaa09cb627a7e4435617479fd7878878e474000b9488"
+        }
+      }
+    },
+    {
+      "id": "armlet",
+      "kind": "design-decision",
+      "selection": "single-armlet",
+      "statement": "Un brazalete, sin lado anatómico asignado.",
+      "evidenceIds": ["F1"],
+      "observationIds": ["photo-accessories"],
+      "status": "approved",
+      "review": {
+        "status": "approved",
+        "method": "human",
+        "reviewedBy": "user",
+        "approval": {
+          "path": "docs/characters/laura/p10-design-approval.json",
+          "sha256": "7f8e815fe3f89aa4156aaaa09cb627a7e4435617479fd7878878e474000b9488"
+        }
+      }
+    },
+    {
+      "id": "scrunchie",
+      "kind": "design-decision",
+      "selection": "single-scrunchie",
+      "statement": "Un scrunchie, sin lado anatómico asignado.",
+      "evidenceIds": ["F1"],
+      "observationIds": ["photo-accessories"],
+      "status": "approved",
+      "review": {
+        "status": "approved",
+        "method": "human",
+        "reviewedBy": "user",
+        "approval": {
+          "path": "docs/characters/laura/p10-design-approval.json",
+          "sha256": "7f8e815fe3f89aa4156aaaa09cb627a7e4435617479fd7878878e474000b9488"
+        }
+      }
+    },
+    {
+      "id": "exclude-green-band",
+      "kind": "design-decision",
+      "selection": "exclude-circumstantial-green-band",
+      "statement": "Excluir la pulsera verde como elemento circunstancial.",
+      "evidenceIds": ["F1"],
+      "observationIds": ["photo-accessories"],
+      "status": "approved",
+      "review": {
+        "status": "approved",
+        "method": "human",
+        "reviewedBy": "user",
+        "approval": {
+          "path": "docs/characters/laura/p10-design-approval.json",
+          "sha256": "7f8e815fe3f89aa4156aaaa09cb627a7e4435617479fd7878878e474000b9488"
+        }
+      }
+    },
+    {
+      "id": "rear-construction",
+      "kind": "design-decision",
+      "selection": "pending",
+      "statement": "Definir parte posterior del conjunto con revisión humana.",
+      "evidenceIds": [],
+      "observationIds": [],
+      "status": "pending",
+      "review": {
+        "status": "pending",
+        "method": "human",
+        "reviewedBy": null,
+        "approval": null
+      }
+    },
+    {
+      "id": "closures",
+      "kind": "design-decision",
+      "selection": "pending",
+      "statement": "Definir cierres y detalles no visibles.",
+      "evidenceIds": [],
+      "observationIds": [],
+      "status": "pending",
+      "review": {
+        "status": "pending",
+        "method": "human",
+        "reviewedBy": null,
+        "approval": null
+      }
+    },
+    {
+      "id": "accessory-laterality",
+      "kind": "design-decision",
+      "selection": "pending",
+      "statement": "Confirmar o decidir explícitamente la lateralidad anatómica de accesorios.",
+      "evidenceIds": [],
+      "observationIds": [],
+      "status": "pending",
+      "review": {
+        "status": "pending",
+        "method": "human",
+        "reviewedBy": null,
+        "approval": null
+      }
+    },
+    {
+      "id": "shoe-details",
+      "kind": "design-decision",
+      "selection": "pending",
+      "statement": "Definir el modelo y detalles de los tenis claros.",
+      "evidenceIds": [],
+      "observationIds": [],
+      "status": "pending",
+      "review": {
+        "status": "pending",
+        "method": "human",
+        "reviewedBy": null,
+        "approval": null
+      }
+    },
+    {
+      "id": "design-anatomy",
+      "kind": "design-decision",
+      "selection": "pending",
+      "statement": "Aprobar proporciones de diseño sin afirmar medidas reales de la persona.",
+      "evidenceIds": [],
+      "observationIds": [],
+      "status": "pending",
+      "review": {
+        "status": "pending",
+        "method": "human",
+        "reviewedBy": null,
+        "approval": null
+      }
+    },
+    {
+      "id": "design-stature",
+      "kind": "design-decision",
+      "selection": "pending",
+      "statement": "Aprobar altura visual en unidades de juego sin inferir estatura real.",
+      "evidenceIds": [],
+      "observationIds": [],
+      "status": "pending",
+      "review": {
+        "status": "pending",
+        "method": "human",
+        "reviewedBy": null,
+        "approval": null
+      }
+    },
+    {
+      "id": "camera-projection",
+      "kind": "design-decision",
+      "selection": "pending",
+      "statement": "Validar visualmente cámara/proyección común sin asumir ortográfica.",
+      "evidenceIds": [],
+      "observationIds": [],
+      "status": "pending",
+      "review": {
+        "status": "pending",
+        "method": "human",
+        "reviewedBy": null,
+        "approval": null
+      }
+    },
+    {
+      "id": "palette-swatches",
+      "kind": "design-decision",
+      "selection": "pending",
+      "statement": "Aprobar paleta de diseño separada de muestras fotográficas.",
+      "evidenceIds": [],
+      "observationIds": [],
+      "status": "pending",
+      "review": {
+        "status": "pending",
+        "method": "human",
+        "reviewedBy": null,
+        "approval": null
+      }
+    }
+  ],
+  "adaptations": [
+    {
+      "id": "light-sneakers",
+      "kind": "adaptation",
+      "selection": "legacy-inspired-light-sneakers",
+      "statement": "Tenis claros inspirados en el diseño legacy: adaptación artística aprobada por continuidad, no observación de las fotografías.",
+      "evidenceIds": ["legacy-base", "legacy-grab"],
+      "observationIds": ["legacy-shoes"],
+      "status": "approved",
+      "review": {
+        "status": "approved",
+        "method": "human",
+        "reviewedBy": "user",
+        "approval": {
+          "path": "docs/characters/laura/p10-design-approval.json",
+          "sha256": "7f8e815fe3f89aa4156aaaa09cb627a7e4435617479fd7878878e474000b9488"
+        }
+      }
+    }
+  ],
+  "measurements": {
+    "status": "pending",
+    "records": [],
+    "procedure": [
+      "pin-source-hash-and-orientation",
+      "annotate-visible-points-in-source-pixels",
+      "record-uncertainty-and-method",
+      "compute-projected-relations",
+      "compare-only-compatible-projections",
+      "human-review-before-design-adoption"
+    ]
+  },
+  "anatomy": {
+    "observedMeasurementIds": [],
+    "designProportions": {
+      "status": "pending",
+      "values": null,
+      "normalization": "anatomical-neutral-height-H-equals-one-excluding-hair-and-shoe-sole",
+      "authority": "future-human-approved-design-not-real-person-measurements",
+      "requiresBetterPhotographs": false
+    },
+    "canonicalGeometry": {
+      "status": "pending",
+      "geometryProfileId": "canonical-320x352-v1",
+      "statureGameUnits": null,
+      "neutralPelvisReference": null,
+      "landmarks": null,
+      "bodySurfaces": null,
+      "grabAnchors": null
+    },
+    "realPhysicalMeasurements": "not-inferred"
+  },
+  "appearance": {
+    "components": [
+      {
+        "id": "top",
+        "category": "clothing",
+        "decisionId": "top",
+        "quantity": null,
+        "laterality": {
+          "status": "not-applicable",
+          "anatomicalSide": null,
+          "reason": "Esta selección no asigna un detalle unilateral anatómico."
+        }
+      },
+      {
+        "id": "skirt",
+        "category": "clothing",
+        "decisionId": "skirt",
+        "quantity": null,
+        "laterality": {
+          "status": "not-applicable",
+          "anatomicalSide": null,
+          "reason": "Esta selección no asigna un detalle unilateral anatómico."
+        }
+      },
+      {
+        "id": "hair",
+        "category": "hair",
+        "decisionId": "hair",
+        "quantity": null,
+        "laterality": {
+          "status": "not-applicable",
+          "anatomicalSide": null,
+          "reason": "Esta selección no asigna un detalle unilateral anatómico."
+        }
+      },
+      {
+        "id": "necklace",
+        "category": "accessory",
+        "decisionId": "necklace",
+        "quantity": null,
+        "laterality": {
+          "status": "not-applicable",
+          "anatomicalSide": null,
+          "reason": "Esta selección no asigna un detalle unilateral anatómico."
+        }
+      },
+      {
+        "id": "belt-chain",
+        "category": "accessory",
+        "decisionId": "belt-chain",
+        "quantity": null,
+        "laterality": {
+          "status": "unknown",
+          "anatomicalSide": null,
+          "reason": "No se demuestra lateralidad anatómica; screen-left/right no establece left/right."
+        }
+      },
+      {
+        "id": "armlet",
+        "category": "accessory",
+        "decisionId": "armlet",
+        "quantity": 1,
+        "laterality": {
+          "status": "unknown",
+          "anatomicalSide": null,
+          "reason": "No se demuestra lateralidad anatómica; screen-left/right no establece left/right."
+        }
+      },
+      {
+        "id": "scrunchie",
+        "category": "accessory",
+        "decisionId": "scrunchie",
+        "quantity": 1,
+        "laterality": {
+          "status": "unknown",
+          "anatomicalSide": null,
+          "reason": "No se demuestra lateralidad anatómica; screen-left/right no establece left/right."
+        }
+      },
+      {
+        "id": "light-sneakers",
+        "category": "footwear",
+        "decisionId": "light-sneakers",
+        "quantity": null,
+        "laterality": {
+          "status": "not-applicable",
+          "anatomicalSide": null,
+          "reason": "Esta selección no asigna un detalle unilateral anatómico."
+        }
+      }
+    ],
+    "excludedDecisionIds": ["exclude-green-band"],
+    "asymmetries": [
+      {
+        "id": "hair-parting",
+        "evidenceIds": ["F1", "F5"],
+        "laterality": {
+          "status": "unknown",
+          "anatomicalSide": null,
+          "reason": "No se demuestra lateralidad anatómica; screen-left/right no establece left/right."
+        }
+      },
+      {
+        "id": "small-visible-marks",
+        "evidenceIds": ["F2", "F3", "F5"],
+        "laterality": {
+          "status": "unknown",
+          "anatomicalSide": null,
+          "reason": "No se demuestra lateralidad anatómica; screen-left/right no establece left/right."
+        }
+      }
+    ]
+  },
+  "palette": {
+    "status": "families-only-pending-design-palette",
+    "families": [
+      {
+        "id": "hair",
+        "description": "Oscuro con variaciones cálidas visibles; no color calibrado.",
+        "evidenceIds": ["F1", "F3", "F5"],
+        "basis": "photographic-observation",
+        "canonicalColor": null
+      },
+      {
+        "id": "top",
+        "description": "Negro aparente bajo iluminación fotográfica.",
+        "evidenceIds": ["F1", "F5"],
+        "basis": "photographic-observation",
+        "canonicalColor": null
+      },
+      {
+        "id": "skirt",
+        "description": "Blanco con variación cálida por iluminación.",
+        "evidenceIds": ["F1"],
+        "basis": "photographic-observation",
+        "canonicalColor": null
+      },
+      {
+        "id": "decorative-metal",
+        "description": "Apariencia dorada; material real no demostrado.",
+        "evidenceIds": ["F1", "F5"],
+        "basis": "photographic-observation",
+        "canonicalColor": null
+      },
+      {
+        "id": "necklace",
+        "description": "Rojo y blanco en motivos visibles.",
+        "evidenceIds": ["F5"],
+        "basis": "photographic-observation",
+        "canonicalColor": null
+      },
+      {
+        "id": "scrunchie",
+        "description": "Claro con matiz rosado/lila aparente.",
+        "evidenceIds": ["F1"],
+        "basis": "photographic-observation",
+        "canonicalColor": null
+      },
+      {
+        "id": "skin",
+        "description": "Apariencia de tono medio/cálido variable; sin color exacto aprobado.",
+        "evidenceIds": ["F1", "F2", "F3", "F4", "F5"],
+        "basis": "photographic-observation",
+        "canonicalColor": null
+      },
+      {
+        "id": "footwear",
+        "description": "Tenis claros elegidos por continuidad artística.",
+        "evidenceIds": ["legacy-base", "legacy-grab"],
+        "basis": "legacy-continuity-adaptation",
+        "canonicalColor": null
+      }
+    ],
+    "method": [
+      "record-source-hash-color-encoding-and-region",
+      "avoid-edges-highlights-and-deep-shadows",
+      "report-robust-samples-and-spread",
+      "compare-lighting-without-assuming-calibration",
+      "propose-design-swatches-separately",
+      "human-approve-before-canonical-palette"
+    ],
+    "review": {
+      "status": "pending",
+      "method": "human",
+      "reviewedBy": null,
+      "approval": null
+    }
+  },
+  "masterReference": {
+    "status": "not-generated",
+    "neutralPose": {
+      "kind": "relaxed-authoring-a-pose",
+      "resourceId": null,
+      "torso": "upright-neutral",
+      "head": "neutral",
+      "arms": "slightly-separated",
+      "elbows": "unlocked",
+      "hands": "relaxed-visible-fingers",
+      "legs": "separated-for-readability",
+      "support": "both-feet-balanced",
+      "combatIntent": false,
+      "angles": null
+    },
+    "views": [
+      {
+        "id": "front-neutral-full-body",
+        "purpose": "Proporciones aprobadas y distribución bilateral del diseño.",
+        "status": "pending",
+        "artifact": null,
+        "review": {
+          "status": "pending",
+          "method": "human",
+          "reviewedBy": null,
+          "approval": null
+        }
+      },
+      {
+        "id": "three-quarter-full-body",
+        "purpose": "Vista principal coherente con el futuro lenguaje del juego.",
+        "status": "pending",
+        "artifact": null,
+        "review": {
+          "status": "pending",
+          "method": "human",
+          "reviewedBy": null,
+          "approval": null
+        }
+      },
+      {
+        "id": "side-full-body",
+        "purpose": "Perfil, profundidad de diseño, cabello y calzado.",
+        "status": "pending",
+        "artifact": null,
+        "review": {
+          "status": "pending",
+          "method": "human",
+          "reviewedBy": null,
+          "approval": null
+        }
+      },
+      {
+        "id": "back-full-body",
+        "purpose": "Parte posterior pendiente de decisiones artísticas.",
+        "status": "pending",
+        "artifact": null,
+        "review": {
+          "status": "pending",
+          "method": "human",
+          "reviewedBy": null,
+          "approval": null
+        }
+      },
+      {
+        "id": "head-front",
+        "purpose": "Identidad facial neutral.",
+        "status": "pending",
+        "artifact": null,
+        "review": {
+          "status": "pending",
+          "method": "human",
+          "reviewedBy": null,
+          "approval": null
+        }
+      },
+      {
+        "id": "head-three-quarter",
+        "purpose": "Identidad facial desde tres cuartos.",
+        "status": "pending",
+        "artifact": null,
+        "review": {
+          "status": "pending",
+          "method": "human",
+          "reviewedBy": null,
+          "approval": null
+        }
+      },
+      {
+        "id": "approved-details",
+        "purpose": "Collar, cadena, brazalete, scrunchie y calzado aprobado.",
+        "status": "pending",
+        "artifact": null,
+        "review": {
+          "status": "pending",
+          "method": "human",
+          "reviewedBy": null,
+          "approval": null
+        }
+      },
+      {
+        "id": "technical-overlay",
+        "purpose": "Overlay separado de landmarks, pelvis, pivot, suelo y contactos cuando estén definidos.",
+        "status": "pending",
+        "artifact": null,
+        "review": {
+          "status": "pending",
+          "method": "human",
+          "reviewedBy": null,
+          "approval": null
+        }
+      }
+    ],
+    "camera": {
+      "status": "pending-visual-validation",
+      "projection": null,
+      "parameters": null
+    },
+    "facialLikenessReview": {
+      "status": "pending",
+      "method": "human",
+      "reviewedBy": null,
+      "approval": null
+    },
+    "review": {
+      "status": "pending",
+      "method": "human",
+      "reviewedBy": null,
+      "approval": null
+    }
+  },
+  "resourcePolicy": {
+    "catalogAuthority": "characterSpec",
+    "expectedCount": 27,
+    "canonicalStatus": "pending",
+    "masterApprovalApprovesResources": false,
+    "newResourceIds": false,
+    "reserveIds": ["base_03", "base_06", "base_09", "base_12"]
+  },
+  "ownership": {
+    "p05": "legacy-evidence-and-resource-catalog",
+    "p10": "character-authoring",
+    "legacyImportsMayWriteP10": false,
+    "synchronization": "explicit-versioned-migration-only"
+  }
+}

@@ -1,0 +1,64 @@
+{
+  "schemaVersion": 1,
+  "id": "p10-laura-user-design-approval",
+  "origin": "explicit-user-instruction-in-task",
+  "reviewedBy": "user",
+  "scope": "design-only",
+  "subjects": [
+    {
+      "id": "top",
+      "kind": "design-decision",
+      "selection": "black-triangular-hem-top"
+    },
+    {
+      "id": "skirt",
+      "kind": "design-decision",
+      "selection": "white-ruffled-skirt"
+    },
+    {
+      "id": "hair",
+      "kind": "design-decision",
+      "selection": "loose-curly-hair"
+    },
+    {
+      "id": "necklace",
+      "kind": "design-decision",
+      "selection": "red-white-necklace"
+    },
+    {
+      "id": "belt-chain",
+      "kind": "design-decision",
+      "selection": "decorative-belt-with-chain"
+    },
+    {
+      "id": "armlet",
+      "kind": "design-decision",
+      "selection": "single-armlet"
+    },
+    {
+      "id": "scrunchie",
+      "kind": "design-decision",
+      "selection": "single-scrunchie"
+    },
+    {
+      "id": "exclude-green-band",
+      "kind": "design-decision",
+      "selection": "exclude-circumstantial-green-band"
+    },
+    {
+      "id": "light-sneakers",
+      "kind": "adaptation",
+      "selection": "legacy-inspired-light-sneakers"
+    }
+  ],
+  "excludes": [
+    "facial-likeness",
+    "master-reference",
+    "numeric-anatomy",
+    "canonical-geometry",
+    "palette-swatches",
+    "anatomical-laterality",
+    "production-readiness"
+  ],
+  "recordNote": "Registro de la aprobación explícita del usuario para infraestructura y autoría documental de P10. No aprueba imágenes aún inexistentes ni medidas reales."
+}
