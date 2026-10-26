@@ -571,7 +571,12 @@ describe("P10 documentary character authoring", () => {
       );
       cpSync("src", resolve(dir, "src"), { recursive: true });
       cpSync("package.json", resolve(dir, "package.json"));
-      symlinkSync(resolve("node_modules"), resolve(dir, "node_modules"), "dir");
+      // "junction" needs no elevated privileges on Windows; POSIX ignores the type.
+      symlinkSync(
+        resolve("node_modules"),
+        resolve(dir, "node_modules"),
+        "junction",
+      );
       const paths = [
         "docs/characters/laura/character-authoring.json",
         "docs/characters/laura/p10-design-approval.json",
