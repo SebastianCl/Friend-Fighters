@@ -231,6 +231,9 @@
   padding: 30px 34px;
   width: 880px;
 }
+.selection-panel:not(.tournament-selection-panel) {
+  padding: 18px 34px 20px;
+}
 .eyebrow {
   font-size: 9px;
   letter-spacing: 2px;
@@ -578,8 +581,86 @@
 }
 
 #game {
-  background: #120c35 url("/art/visual-v1/neon-street.png") center / cover
-    no-repeat;
+  --stage-background: url("/art/visual-v1/neon-street.png");
+  background: #120c35 var(--stage-background) center / cover no-repeat;
+}
+
+.stage-selection {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-top: 12px;
+  padding: 8px 12px;
+  background: #0c082196;
+  border: 1px solid #54426b;
+}
+.stage-selection h3 {
+  flex: 0 0 auto;
+  font-size: 10px;
+  letter-spacing: 2px;
+  color: #fff258;
+  margin: 0;
+}
+.stage-options {
+  flex: 1;
+  min-width: 0;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+}
+.stage-card {
+  display: flex;
+  align-items: center;
+  min-width: 0;
+  gap: 8px;
+  padding: 4px;
+  border: 1px solid #564071;
+  background: #170d2d;
+  color: #f8efff;
+  text-align: left;
+  cursor: pointer;
+}
+.stage-card:hover,
+.stage-card:focus-visible {
+  border-color: #fff258;
+}
+.stage-card[aria-pressed="true"] {
+  border-color: #fff258;
+  background: #2c2338;
+  box-shadow: inset 0 0 0 1px #fff258;
+}
+.stage-card img {
+  width: 64px;
+  height: 36px;
+  flex: 0 0 64px;
+  object-fit: cover;
+  image-rendering: pixelated;
+  background: #0a0618;
+}
+.stage-card span {
+  min-width: 0;
+}
+.stage-card strong {
+  display: block;
+  font-size: 9px;
+  letter-spacing: 1px;
+}
+.stage-card small {
+  display: block;
+  margin-top: 3px;
+  color: #bfa2d1;
+  font-size: 6px;
+  line-height: 1.35;
+  letter-spacing: 0.5px;
+}
+.selection-panel:not(.tournament-selection-panel) .selection-hint {
+  margin-top: 10px;
+}
+.selection-panel:not(.tournament-selection-panel) .selection-actions {
+  margin-top: 12px;
+}
+.selection-panel:not(.tournament-selection-panel) h2 {
+  margin: 6px 0 12px;
 }
 
 .combo-counter {

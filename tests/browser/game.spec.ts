@@ -353,7 +353,17 @@ test("el mando navega menús con cruceta, confirma con B y vuelve con X", async 
   await expect(page.locator(".tournament-selection-panel")).toBeVisible();
   await press(13);
   await press(13);
+  await expect(page.locator("button[data-stage]").first()).toHaveClass(
+    /menu-selected/,
+  );
+  await press(13);
+  await expect(page.locator("#tournament-selection-back")).toHaveClass(
+    /menu-selected/,
+  );
   await press(15);
+  await expect(page.locator("#tournament-confirm")).toHaveClass(
+    /menu-selected/,
+  );
   await press(0);
   await expect(page.locator(".tournament-panel")).toBeVisible();
   await press(3);

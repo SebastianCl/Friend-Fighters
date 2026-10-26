@@ -1,3 +1,4 @@
+import { defaultStage } from "./stages";
 import {
   animationRegions,
   type AnimationKey,
@@ -285,12 +286,13 @@ export const visualCharacters: readonly VisualCharacterAsset[] = [
 export function visualCharacter(id: CharacterId): VisualCharacterAsset {
   return visualCharacters.find((character) => character.id === id)!;
 }
+/** Default stage used by the visual preview; the fight stage is chosen in the menu. */
 export const visualStage = {
-  id: "neon-street-01",
+  id: defaultStage.id,
   name: "Distrito Neón",
-  background: "/art/visual-v1/neon-street.png",
+  background: defaultStage.background,
   reference: "/art/characters/laura/source-sheet.jpg",
-  width: 1280,
-  height: 720,
-  groundY: 612,
+  width: defaultStage.width,
+  height: defaultStage.height,
+  groundY: defaultStage.groundY,
 } as const;

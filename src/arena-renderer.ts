@@ -15,10 +15,10 @@ import {
 import {
   visualCharacter,
   visualCharacters,
-  visualStage,
   type CharacterId,
   type VisualSheetKey,
 } from "./visual-assets";
+import { stageById, stages, type StageId } from "./stages";
 
 interface FrameArt extends AnimationRegion {
   footY: number;
@@ -29,6 +29,7 @@ export interface ArenaState {
   screen: "menu" | "select" | "fight" | "result";
   paused: boolean;
   characters: [CharacterId, CharacterId];
+  stage: StageId;
 }
 interface ArenaHooks {
   state: () => ArenaState;
@@ -56,6 +57,7 @@ export function makeArena(hooks: ArenaHooks) {
     lastPose = ["", ""];
     poseSince = [0, 0];
     loadFailed = false;
+    appliedStage: StageId | null = null;
     preload() {
       for (const character of visualCharacters) {
         for (const [sheet, source] of Object.entries(character.sheets))
@@ -63,7 +65,10 @@ export function makeArena(hooks: ArenaHooks) {
         this.load.image(`${character.id}-portrait`, character.portrait);
       }
       this.load.image("landing-dust-source", "/art/combat-v2/landing-dust.png");
-      this.load.image("neon", visualStage.background);
+      // Backgrounds are CSS layers; loading them here warms the cache and
+      // surfaces missing files through the same error path as the sprites.
+      for (const stage of stages)
+        this.load.image(`stage-${stage.id}`, stage.background);
       this.load.on("loaderror", () => {
         this.loadFailed = true;
         hooks.error();
@@ -195,10 +200,7 @@ export function makeArena(hooks: ArenaHooks) {
         });
         this.energy = this.add.graphics().setDepth(4);
         this.cameras.main.setZoom(1).centerOn(640, 360);
-        this.game.canvas.setAttribute(
-          "aria-label",
-          "Arena de combate en Distrito Neón",
-        );
+        this.applyStage(hooks.state().stage);
         this.game.canvas.dataset.cameraZoom = "1.000";
         this.game.canvas.dataset.ready = "true";
         hooks.ready(this);
@@ -207,6 +209,16 @@ export function makeArena(hooks: ArenaHooks) {
         this.loadFailed = true;
         hooks.error();
       }
+    }
+    applyStage(stageId: StageId) {
+      if (this.appliedStage === stageId) return;
+      this.appliedStage = stageId;
+      const stage = stageById(stageId);
+      this.game.canvas.dataset.stage = stage.id;
+      this.game.canvas.setAttribute(
+        "aria-label",
+        `Arena de combate en ${stage.name}`,
+      );
     }
     impact(hit: Hit) {
       if (!this.energy) return;
@@ -237,6 +249,7 @@ export function makeArena(hooks: ArenaHooks) {
       if (this.loadFailed || !this.energy) return;
       hooks.advance(Math.min(delta, 100));
       const state = hooks.state();
+      this.applyStage(state.stage);
       this.game.canvas.dataset.cameraShakeActive = String(
         this.cameras.main.shakeEffect.isRunning,
       );

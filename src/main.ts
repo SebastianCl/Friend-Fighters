@@ -11,6 +11,14 @@ import {
   type CharacterId,
 } from "./visual-assets";
 import { Inputs, actions, labels, keyLabel } from "./input";
+import {
+  defaultStage,
+  isStageId,
+  stageBackgroundCss,
+  stageById,
+  stages,
+  type StageId,
+} from "./stages";
 import { MenuNavigation } from "./menu-navigation";
 import "./game.css";
 import { effects } from "./effects/visual-effects-manager";
@@ -60,12 +68,43 @@ let combat: CombatState = new Combat(),
 let cpuController: CpuController | null = null;
 let tournament: Tournament<CharacterId> | null = null;
 let tournamentPlayerCharacter: CharacterId = visualCharacters[0].id;
+let stageId: StageId = defaultStage.id;
 let muted = false;
 let musicMuted = false;
 try {
   muted = localStorage.getItem("ff-muted") === "true";
   musicMuted = localStorage.getItem("ff-music-muted") === "true";
+  const storedStage = localStorage.getItem("ff-stage");
+  if (isStageId(storedStage)) stageId = storedStage;
 } catch {}
+const gameLayer = document.querySelector<HTMLDivElement>("#game")!;
+function applyStage() {
+  gameLayer.style.setProperty(
+    "--stage-background",
+    stageBackgroundCss(stageById(stageId)),
+  );
+}
+applyStage();
+function chooseStage(id: StageId) {
+  stageId = id;
+  try {
+    localStorage.setItem("ff-stage", id);
+  } catch {}
+  applyStage();
+}
+function stageOptionsMarkup() {
+  return `<div class="stage-selection"><h3>ESCENARIO</h3><div class="stage-options">${stages.map((stage) => `<button class="stage-card" data-stage="${stage.id}" aria-label="Elegir escenario ${stage.name}" aria-pressed="${stageId === stage.id}"><img src="${stage.background}" alt=""/><span><strong>${stage.name}</strong><small>${stage.title}</small></span></button>`).join("")}</div></div>`;
+}
+function bindStageOptions(rerender: () => void) {
+  document.querySelectorAll<HTMLButtonElement>("[data-stage]").forEach(
+    (button) =>
+      (button.onclick = () => {
+        sounds.play("ui-confirm");
+        chooseStage(button.dataset.stage as StageId);
+        rerender();
+      }),
+  );
+}
 const sounds = new SoundEffects(muted);
 const music = new MusicPlayer(musicMuted);
 app.addEventListener("pointerdown", () => music.unlock(), {
@@ -157,6 +196,7 @@ const Arena = makeArena({
       screen === "menu"
         ? [chosen[0], visualCharacters[menuCharacterIndex].id]
         : chosen,
+    stage: stageId,
   }),
   advance: (delta) => {
     if (screen !== "fight" || session.paused) return;
@@ -352,7 +392,7 @@ function openTournamentSelection() {
   fightTools.hidden = true;
   document.getElementById("mode-label")!.textContent = "SELECCIÓN DE TORNEO";
   setOverlay(
-    `<div class="selection-panel tournament-selection-panel"><p class="eyebrow">CUATRO PLAZAS · ELIMINACIÓN DIRECTA</p><h2>ELIGE TU PERSONAJE</h2><p class="selection-hint">Tu elección será PLAYER. Los CPUs completarán el cuadro.</p><div class="tournament-character-options">${visualCharacters.map((character) => `<button class="character-card" data-tournament-character="${character.id}" aria-label="Elegir ${character.name} para PLAYER" aria-pressed="${tournamentPlayerCharacter === character.id}"><img src="${character.portrait}" alt=""/><span><strong>${character.name}</strong><small>${character.title}</small></span></button>`).join("")}</div><div class="selection-actions"><button class="secondary" id="tournament-selection-back">VOLVER</button><button class="primary" id="tournament-confirm">CREAR TORNEO →</button></div></div>`,
+    `<div class="selection-panel tournament-selection-panel"><p class="eyebrow">CUATRO PLAZAS · ELIMINACIÓN DIRECTA</p><h2>ELIGE TU PERSONAJE</h2><p class="selection-hint">Tu elección será PLAYER. Los CPUs completarán el cuadro.</p><div class="tournament-character-options">${visualCharacters.map((character) => `<button class="character-card" data-tournament-character="${character.id}" aria-label="Elegir ${character.name} para PLAYER" aria-pressed="${tournamentPlayerCharacter === character.id}"><img src="${character.portrait}" alt=""/><span><strong>${character.name}</strong><small>${character.title}</small></span></button>`).join("")}</div>${stageOptionsMarkup()}<div class="selection-actions"><button class="secondary" id="tournament-selection-back">VOLVER</button><button class="primary" id="tournament-confirm">CREAR TORNEO →</button></div></div>`,
     menu,
   );
   document
@@ -366,6 +406,7 @@ function openTournamentSelection() {
           openTournamentSelection();
         }),
     );
+  bindStageOptions(openTournamentSelection);
   btn("tournament-selection-back", menu);
   btn("tournament-confirm", () => {
     const characterCatalog = visualCharacters.map(({ id }) => id);
@@ -422,7 +463,7 @@ function select(mode: boolean) {
 }
 function renderSelection() {
   setOverlay(
-    `<div class="selection-panel"><p class="eyebrow">${practice ? "LABORATORIO DE COMBATE" : "ANTES DEL PRIMER GOLPE"}</p><h2>ELIGE TU ESQUINA</h2><div class="selections">${[0, 1].map((i) => `<div class="player-selection"><h3>${i === 1 && practice ? "RIVAL DE PRÁCTICA" : i === 1 && opponentControl === "CPU" ? "CPU" : `JUGADOR ${i + 1}`}</h3><div class="character-options">${visualCharacters.map((character) => `<button class="character-card" data-player="${i}" data-character="${character.id}" aria-label="Elegir ${character.name} para ${i === 1 && practice ? "rival de práctica" : `jugador ${i + 1}`}" aria-pressed="${chosen[i] === character.id}"><img src="${character.portrait}" alt=""/><span><strong>${character.name}</strong><small>${character.title}</small></span></button>`).join("")}</div>${i === 1 && !practice ? `<label>CONTROL<select id="opponent-control"><option value="PLAYER" ${opponentControl === "PLAYER" ? "selected" : ""}>PLAYER</option><option value="CPU" ${opponentControl === "CPU" ? "selected" : ""}>CPU</option></select></label>` : ""}<label>DISPOSITIVO<select id="device-${i}" ${(practice || opponentControl === "CPU") && i === 1 ? "disabled" : ""}></select></label></div>`).join("")}</div><p id="device-hint" class="selection-hint" role="status"></p><div class="selection-actions"><button class="secondary" id="back">VOLVER</button><button class="secondary" id="configure">CONTROLES</button><button class="primary" id="start">${practice ? "PRACTICAR" : "¡A PELEAR!"} ↗</button></div></div>`,
+    `<div class="selection-panel"><p class="eyebrow">${practice ? "LABORATORIO DE COMBATE" : "ANTES DEL PRIMER GOLPE"}</p><h2>ELIGE TU ESQUINA</h2><div class="selections">${[0, 1].map((i) => `<div class="player-selection"><h3>${i === 1 && practice ? "RIVAL DE PRÁCTICA" : i === 1 && opponentControl === "CPU" ? "CPU" : `JUGADOR ${i + 1}`}</h3><div class="character-options">${visualCharacters.map((character) => `<button class="character-card" data-player="${i}" data-character="${character.id}" aria-label="Elegir ${character.name} para ${i === 1 && practice ? "rival de práctica" : `jugador ${i + 1}`}" aria-pressed="${chosen[i] === character.id}"><img src="${character.portrait}" alt=""/><span><strong>${character.name}</strong><small>${character.title}</small></span></button>`).join("")}</div>${i === 1 && !practice ? `<label>CONTROL<select id="opponent-control"><option value="PLAYER" ${opponentControl === "PLAYER" ? "selected" : ""}>PLAYER</option><option value="CPU" ${opponentControl === "CPU" ? "selected" : ""}>CPU</option></select></label>` : ""}<label>DISPOSITIVO<select id="device-${i}" ${(practice || opponentControl === "CPU") && i === 1 ? "disabled" : ""}></select></label></div>`).join("")}</div>${stageOptionsMarkup()}<p id="device-hint" class="selection-hint" role="status"></p><div class="selection-actions"><button class="secondary" id="back">VOLVER</button><button class="secondary" id="configure">CONTROLES</button><button class="primary" id="start">${practice ? "PRACTICAR" : "¡A PELEAR!"} ↗</button></div></div>`,
     menu,
   );
   refreshPads();
@@ -443,6 +484,7 @@ function renderSelection() {
         renderSelection();
       }),
   );
+  bindStageOptions(renderSelection);
   btn("back", menu);
   btn("configure", showControls, null);
   btn(
