@@ -91,9 +91,13 @@ try {
 } catch {}
 const gameLayer = document.querySelector<HTMLDivElement>("#game")!;
 function applyStage() {
+  const selectedStage = stageById(stageId);
   gameLayer.style.setProperty(
     "--stage-background",
-    stageBackgroundCss(assetUrl(stageById(stageId).background)),
+    stageBackgroundCss({
+      ...selectedStage,
+      background: assetUrl(selectedStage.background),
+    }),
   );
 }
 applyStage();
