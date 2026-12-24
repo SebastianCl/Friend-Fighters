@@ -44,16 +44,6 @@ const animations = {
 };
 export const fighters: FighterDefinition[] = [
   {
-    id: "laura",
-    name: "LAURA",
-    title: "La primera contendiente",
-    color: 0xeb6841,
-    light: 0xffbc82,
-    skin: 0xd9976c,
-    hair: 0x28232d,
-    animations,
-  },
-  {
     id: "sebastian",
     name: "SEBASTIAN",
     title: "Tinta y determinación",

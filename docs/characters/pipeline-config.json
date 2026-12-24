@@ -1,0 +1,25 @@
+{
+  "schemaVersion": 1,
+  "pipelineVersion": "1.0.0-draft.1",
+  "sourceInventory": {
+    "path": "docs/characters/source-inventory.json",
+    "schemaVersion": 1,
+    "sha256": "15188d8893ca7b5f4cbf20aa656020cb0c52b1987ad44c70d58ffcedb2a654db"
+  },
+  "poseSemantics": {
+    "path": "docs/characters/pose-semantics.json",
+    "schemaVersion": 1,
+    "sha256": "2ef785b5645e67ad9ebdc19d66de39af6fedac70a499fb922dc724d8dd31ea02"
+  },
+  "geometryProfile": {
+    "path": "docs/characters/geometry-profile.json",
+    "schemaVersion": 1,
+    "id": "canonical-320x352-v1",
+    "sha256": "407afe4a28ebc20c11d6e584ffdc93cc2f3a265d301d196b50a23002e81a4f95"
+  },
+  "grabResourceIds": [
+    "grab_01",
+    "grab_02",
+    "grab_03"
+  ]
+}

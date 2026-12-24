@@ -1,7 +1,51 @@
 import type { MenuInputFrame } from "./input";
 
-type Direction = "left" | "right" | "up" | "down";
+export type Direction = "left" | "right" | "up" | "down";
 type MenuElement = HTMLButtonElement | HTMLSelectElement;
+export interface NavigationRect {
+  left: number;
+  top: number;
+  width: number;
+  height: number;
+}
+
+/**
+ * Picks the neighbour to move to. Candidates that share the current row (for
+ * horizontal moves) or column (for vertical moves) win over closer but
+ * misaligned ones, so a wide button never jumps into the row above it.
+ */
+export function pickNeighbor<T>(
+  current: NavigationRect,
+  candidates: readonly { rect: NavigationRect; item: T }[],
+  direction: Direction,
+): T | null {
+  const horizontal = direction === "left" || direction === "right";
+  const currentX = current.left + current.width / 2;
+  const currentY = current.top + current.height / 2;
+  const scored = candidates
+    .map(({ rect, item }) => {
+      const x = rect.left + rect.width / 2 - currentX;
+      const y = rect.top + rect.height / 2 - currentY;
+      const primary =
+        direction === "left"
+          ? -x
+          : direction === "right"
+            ? x
+            : direction === "up"
+              ? -y
+              : y;
+      const cross = horizontal ? y : x;
+      const aligned = horizontal
+        ? rect.top < current.top + current.height &&
+          rect.top + rect.height > current.top
+        : rect.left < current.left + current.width &&
+          rect.left + rect.width > current.left;
+      return { item, primary, score: primary + Math.abs(cross) * 2, aligned };
+    })
+    .filter(({ primary }) => primary > 1)
+    .sort((a, b) => Number(b.aligned) - Number(a.aligned) || a.score - b.score);
+  return scored[0]?.item ?? null;
+}
 
 const selector = "button:not(:disabled), select:not(:disabled)";
 
@@ -106,34 +150,17 @@ export class MenuNavigation {
       this.select(elements[0]);
       return;
     }
-    const current = this.selected.getBoundingClientRect();
-    const currentX = current.left + current.width / 2;
-    const currentY = current.top + current.height / 2;
-    const candidates = elements
-      .filter((element) => element !== this.selected)
-      .map((element) => {
-        const rect = element.getBoundingClientRect();
-        const x = rect.left + rect.width / 2 - currentX;
-        const y = rect.top + rect.height / 2 - currentY;
-        const primary =
-          direction === "left"
-            ? -x
-            : direction === "right"
-              ? x
-              : direction === "up"
-                ? -y
-                : y;
-        const cross = direction === "left" || direction === "right" ? y : x;
-        return { element, primary, cross };
-      })
-      .filter(({ primary }) => primary > 1)
-      .sort(
-        (a, b) =>
-          a.primary +
-          Math.abs(a.cross) * 2 -
-          (b.primary + Math.abs(b.cross) * 2),
-      );
-    if (candidates[0]) this.select(candidates[0].element);
+    const next = pickNeighbor(
+      this.selected.getBoundingClientRect(),
+      elements
+        .filter((element) => element !== this.selected)
+        .map((element) => ({
+          rect: element.getBoundingClientRect(),
+          item: element,
+        })),
+      direction,
+    );
+    if (next) this.select(next);
   }
 
   private activate() {

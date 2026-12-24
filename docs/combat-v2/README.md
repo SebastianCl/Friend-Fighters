@@ -4,7 +4,7 @@ La dirección visual aprobada ya está integrada en `/`, con versus local y prá
 
 ## Arte y animaciones
 
-Se conserva el escenario de `public/art/visual-v1/`. Laura usa exclusivamente el nuevo diseño de `public/art/characters/laura/`; la fuente, el atlas, el retrato y los agarres se documentan en `docs/characters/laura/README.md`. Las regiones y anclajes de Laura se declaran en `src/visual-assets.ts`. El borde inferior del alfa define el apoyo de los pies al cambiar de pose.
+El escenario predeterminado se conserva en `public/art/visual-v1/`. Las regiones y anclajes de los personajes se declaran en `src/visual-assets.ts`.
 
 `animationFor` usa el estado real del motor y el fotograma del ataque: anticipación, contacto y recuperación. Los ataques bajos y aéreos tienen poses diferenciadas. El golpe mortal muestra reacción y caída; la caída aterriza incluso cuando el golpe ocurrió durante un salto. La pausa congela simulación y animación.
 
@@ -14,7 +14,7 @@ Se conserva el escenario de `public/art/visual-v1/`. Laura usa exclusivamente el
 - Cada unidad del combate equivale a dos píxeles de presentación. La cámara se aleja suavemente durante los saltos para conservar la figura dentro de la escena; barras, menús y controles no se alejan.
 - `combatSpace` centraliza límites, separación y alturas de los cuerpos. Los alcances y alturas de ataque corresponden a la nueva anatomía. Los cuerpos en el suelo se separan, mientras el salto permite cruzar al rival y cambiar de orientación al aterrizar.
 - Se conservan los valores de daño, anticipación, actividad, recuperación, recarga, vida, reloj y puntuación. El movimiento aéreo se ajustó para permitir cruzar al rival con la nueva separación corporal.
-- La selección configura personaje y dispositivo por esquina. **Laura** y **Sebastian** comparten las mismas reglas de combate y admiten cualquier combinación, incluidos combates espejo. Indicadores P1 cian y P2 magenta distinguen a los jugadores sin recolorear su rostro o ropa.
+- La selección configura personaje y dispositivo por esquina. **Sebastian**, **Rata** y **Mariana** comparten las mismas reglas de combate y admiten cualquier combinación, incluidos combates espejo. Indicadores P1 cian y P2 magenta distinguen a los jugadores sin recolorear su rostro o ropa.
 - Los recursos deben cargar antes de habilitar el inicio. Un fallo de carga muestra una opción para reintentar.
 
 ## Verificación

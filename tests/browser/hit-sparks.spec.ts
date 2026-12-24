@@ -76,7 +76,8 @@ test("muestra hit sparks light, medium y heavy en el punto de contacto", async (
   const consoleErrors: string[] = [];
   page.on("pageerror", (error) => pageErrors.push(error.message));
   page.on("console", (message) => {
-    if (message.type() === "error") consoleErrors.push(message.text());
+    if (message.type() === "error")
+      consoleErrors.push(`${message.text()} (${message.location().url})`);
   });
 
   await startFight(page);
@@ -130,7 +131,8 @@ test("un golpe bloqueado no crea un hit spark y el combate sigue activo", async 
   const consoleErrors: string[] = [];
   page.on("pageerror", (error) => pageErrors.push(error.message));
   page.on("console", (message) => {
-    if (message.type() === "error") consoleErrors.push(message.text());
+    if (message.type() === "error")
+      consoleErrors.push(`${message.text()} (${message.location().url})`);
   });
 
   await startFight(page);

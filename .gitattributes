@@ -1,0 +1,7 @@
+# Text files always use LF: docs/characters JSON contracts are pinned by SHA-256.
+* text=auto eol=lf
+
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.webp binary

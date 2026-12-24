@@ -1,0 +1,169 @@
+{
+  "schemaVersion": 1,
+  "pipelineVersion": "1.0.0-draft.1",
+  "geometryProfileId": "canonical-320x352-v1",
+  "status": "draft",
+  "identity": {
+    "id": "fixture-actor",
+    "displayName": "Example",
+    "revision": 1
+  },
+  "review": {
+    "status": "pending",
+    "reviewedBy": null
+  },
+  "sources": [
+    {
+      "path": "public/art/characters/sebastian/animation-atlas.png",
+      "role": "legacy"
+    },
+    {
+      "path": "public/art/throws/sebastian.png",
+      "role": "legacy"
+    }
+  ],
+  "visual": {
+    "designReferencePath": null,
+    "masterReferencePath": null,
+    "statureGameUnits": null,
+    "proportions": null,
+    "appearanceNotes": null
+  },
+  "resources": [
+    {
+      "id": "base_01",
+      "status": "pending",
+      "framePath": null
+    },
+    {
+      "id": "base_02",
+      "status": "pending",
+      "framePath": null
+    },
+    {
+      "id": "base_03",
+      "status": "pending",
+      "framePath": null
+    },
+    {
+      "id": "base_04",
+      "status": "pending",
+      "framePath": null
+    },
+    {
+      "id": "base_05",
+      "status": "pending",
+      "framePath": null
+    },
+    {
+      "id": "base_06",
+      "status": "pending",
+      "framePath": null
+    },
+    {
+      "id": "base_07",
+      "status": "pending",
+      "framePath": null
+    },
+    {
+      "id": "base_08",
+      "status": "pending",
+      "framePath": null
+    },
+    {
+      "id": "base_09",
+      "status": "pending",
+      "framePath": null
+    },
+    {
+      "id": "base_10",
+      "status": "pending",
+      "framePath": null
+    },
+    {
+      "id": "base_11",
+      "status": "pending",
+      "framePath": null
+    },
+    {
+      "id": "base_12",
+      "status": "pending",
+      "framePath": null
+    },
+    {
+      "id": "base_13",
+      "status": "pending",
+      "framePath": null
+    },
+    {
+      "id": "base_14",
+      "status": "pending",
+      "framePath": null
+    },
+    {
+      "id": "base_15",
+      "status": "pending",
+      "framePath": null
+    },
+    {
+      "id": "base_16",
+      "status": "pending",
+      "framePath": null
+    },
+    {
+      "id": "base_17",
+      "status": "pending",
+      "framePath": null
+    },
+    {
+      "id": "base_18",
+      "status": "pending",
+      "framePath": null
+    },
+    {
+      "id": "base_19",
+      "status": "pending",
+      "framePath": null
+    },
+    {
+      "id": "base_20",
+      "status": "pending",
+      "framePath": null
+    },
+    {
+      "id": "base_21",
+      "status": "pending",
+      "framePath": null
+    },
+    {
+      "id": "base_22",
+      "status": "pending",
+      "framePath": null
+    },
+    {
+      "id": "base_23",
+      "status": "pending",
+      "framePath": null
+    },
+    {
+      "id": "base_24",
+      "status": "pending",
+      "framePath": null
+    },
+    {
+      "id": "grab_01",
+      "status": "pending",
+      "framePath": null
+    },
+    {
+      "id": "grab_02",
+      "status": "pending",
+      "framePath": null
+    },
+    {
+      "id": "grab_03",
+      "status": "pending",
+      "framePath": null
+    }
+  ]
+}

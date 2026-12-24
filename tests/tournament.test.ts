@@ -2,8 +2,8 @@ import { describe, expect, it } from "vitest";
 import { createTournament } from "../src/tournament";
 
 const participants = [
-  { id: "player-1", character: "laura" },
-  { id: "player-2", character: "laura" },
+  { id: "player-1", character: "rata" },
+  { id: "player-2", character: "rata" },
   { id: "player-3", character: "sebastian" },
   { id: "player-4", character: "sebastian" },
 ];
@@ -47,7 +47,7 @@ describe("torneo de eliminación directa", () => {
   it("admite ocho participantes sin cambiar la progresión de rondas", () => {
     const entries = Array.from({ length: 8 }, (_, index) => ({
       id: `entry-${index + 1}`,
-      character: index % 2 === 0 ? "laura" : "sebastian",
+      character: index % 2 === 0 ? "rata" : "sebastian",
     }));
     const tournament = createTournament(entries);
 

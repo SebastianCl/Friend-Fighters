@@ -108,7 +108,7 @@ test("tres combates reales avanzan semifinales y final hasta el campeón", async
 
   await winCurrentFight(page);
   await expect(page.locator(".tournament-champion")).toContainText(
-    "PLAYER · LAURA",
+    "PLAYER · SEBASTIAN",
   );
   await expect(page.locator('.tournament-match[data-round="2"]')).toContainText(
     "GANADOR",

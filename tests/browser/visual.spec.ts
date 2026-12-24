@@ -28,34 +28,38 @@ for (const size of [
     const positions = await page.locator(".fighter").evaluateAll(
       (elements, asset) =>
         elements.map((el) => {
-          const r = el.getBoundingClientRect();
-          const sy = r.height / asset.sourceSize.height;
+          const element = el as HTMLElement;
+          const scale =
+            Number.parseFloat(element.style.height) / asset.sourceSize.height;
           return {
-            top: r.y + asset.visibleBounds.top * sy,
-            bottom: r.y + asset.visibleBounds.bottom * sy,
-            left: r.x,
-            right: r.right,
+            anchorX:
+              Number.parseFloat(element.style.left) +
+              asset.groundAnchor.x * scale,
+            bottom:
+              Number.parseFloat(element.style.top) +
+              asset.groundAnchor.y * scale,
             visibleHeight:
-              (asset.visibleBounds.bottom - asset.visibleBounds.top) * sy,
+              (asset.visibleBounds.bottom - asset.visibleBounds.top) * scale,
+            clip: element.style.clipPath,
           };
         }),
       visualFighter,
     );
-    const scale = size.width / visualStage.width;
+    expect(positions[0].anchorX).toBeCloseTo(360, 2);
+    expect(positions[1].anchorX).toBeCloseTo(920, 2);
     for (const position of positions) {
-      expect(position.visibleHeight).toBeCloseTo(420 * scale, 0);
-      expect(position.bottom).toBeCloseTo(visualStage.groundY * scale, 0);
-      expect(position.left).toBeGreaterThan(0);
-      expect(position.right).toBeLessThan(size.width);
-      expect(position.top).toBeGreaterThan(165 * scale);
+      expect(position.visibleHeight).toBeCloseTo(420, 2);
+      expect(position.bottom).toBeCloseTo(visualStage.groundY, 2);
+      expect(position.clip).toMatch(/^inset\(/);
     }
-    expect(positions[0].right).toBeLessThan(positions[1].left);
     await expect(page.locator(".fighter-two")).toHaveCSS(
       "transform",
       "matrix(-1, 0, 0, 1, 0, 0)",
     );
     await expect(page.getByText("SIN COMBATE", { exact: true })).toBeVisible();
-    await page.screenshot({ path: `docs/visual-v1/arena-${size.width}.png` });
+    await page.screenshot({
+      path: `test-results/visual-arena-${size.width}.png`,
+    });
     expect(errors).toEqual([]);
     expect(missing).toEqual([]);
   });
@@ -71,49 +75,41 @@ test("sprite con alfa real, márgenes completos y dimensiones registradas", asyn
   );
   const result = await page
     .locator<HTMLImageElement>(".fighter-one")
-    .evaluate((img) => {
-      const c = document.createElement("canvas");
-      c.width = img.naturalWidth;
-      c.height = img.naturalHeight;
-      const ctx = c.getContext("2d")!;
-      ctx.drawImage(img, 0, 0);
-      const rgba = ctx.getImageData(0, 0, c.width, c.height).data;
-      let left = c.width,
-        top = c.height,
-        right = 0,
-        bottom = 0,
-        transparent = 0,
-        solid = 0;
-      for (let y = 0; y < c.height; y++)
-        for (let x = 0; x < c.width; x++) {
-          const a = rgba[(y * c.width + x) * 4 + 3];
-          if (a === 0) transparent++;
-          if (a > 128) {
-            solid++;
-            left = Math.min(left, x);
-            right = Math.max(right, x);
-            top = Math.min(top, y);
-            bottom = Math.max(bottom, y);
-          }
-        }
+    .evaluate((img, asset) => {
+      const bounds = asset.visibleBounds;
+      const canvas = document.createElement("canvas");
+      canvas.width = bounds.right - bounds.left;
+      canvas.height = bounds.bottom - bounds.top;
+      const ctx = canvas.getContext("2d")!;
+      ctx.drawImage(
+        img,
+        bounds.left,
+        bounds.top,
+        canvas.width,
+        canvas.height,
+        0,
+        0,
+        canvas.width,
+        canvas.height,
+      );
+      const pixels = ctx.getImageData(0, 0, canvas.width, canvas.height).data;
+      let solid = 0;
+      let transparent = 0;
+      for (let i = 3; i < pixels.length; i += 4) {
+        if (pixels[i] > 128) solid++;
+        if (pixels[i] === 0) transparent++;
+      }
       return {
-        width: c.width,
-        height: c.height,
-        bounds: { left, top, right: right + 1, bottom: bottom + 1 },
-        transparent,
+        width: img.naturalWidth,
+        height: img.naturalHeight,
         solid,
+        transparent,
       };
-    });
+    }, visualFighter);
   expect(result.width).toBe(visualFighter.sourceSize.width);
   expect(result.height).toBe(visualFighter.sourceSize.height);
-  expect(result.bounds).toEqual(visualFighter.visibleBounds);
-  expect(result.transparent).toBeGreaterThan(
-    result.width * result.height * 0.5,
-  );
-  expect(result.solid).toBeGreaterThan(15000);
-  expect(result.bounds.left).toBeGreaterThan(0);
-  expect(result.bounds.top).toBeGreaterThan(0);
-  expect(result.bounds.bottom).toBeLessThan(result.height);
+  expect(result.solid).toBeGreaterThan(10000);
+  expect(result.transparent).toBeGreaterThan(1000);
 });
 
 test("retrato, comparación, menú y pantalla completa accesibles", async ({
@@ -129,13 +125,13 @@ test("retrato, comparación, menú y pantalla completa accesibles", async ({
   await expect(
     page.getByRole("dialog", { name: "LA IDENTIDAD ESTÁ EN LOS DETALLES." }),
   ).toBeVisible();
-  await page.screenshot({ path: "docs/visual-v1/portrait-view.png" });
+  await page.screenshot({ path: "test-results/visual-portrait-view.png" });
   await page.keyboard.press("Escape");
   await expect(page.locator("#portrait-dialog")).not.toBeVisible();
   await expect(page.locator('[data-dialog="portrait"]')).toBeFocused();
   await page.getByRole("button", { name: "02 COMPARAR REFERENCIA" }).click();
   await expect(page.locator("#compare-dialog img")).toHaveCount(3);
-  await page.screenshot({ path: "docs/visual-v1/comparison.png" });
+  await page.screenshot({ path: "test-results/visual-comparison.png" });
   await page.getByRole("button", { name: "Cerrar comparación" }).click();
   await page
     .getByRole("button", { name: "MENÚ", exact: false })

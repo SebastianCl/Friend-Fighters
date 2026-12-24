@@ -1,0 +1,1144 @@
+{
+  "schemaVersion": 1,
+  "authoringVersion": "1.0.0",
+  "status": "draft",
+  "characterId": "fixture-actor",
+  "contracts": {
+    "global": {
+      "path": "docs/characters/pipeline-config.json",
+      "sha256": "63e8babd256e18fbd5c9264811d94d212011cdee36f8952948c27190aa6ff7ed"
+    },
+    "characterSpec": {
+      "path": "tests/fixtures/character-authoring/character-spec.json",
+      "sha256": "fbd6f390ac10c9485e43db87027d2ea2386ff425553b7c51e5d18d266f2fab88"
+    },
+    "poseLandmarks": {
+      "path": "docs/characters/pose-master-contract.ts",
+      "sha256": "cde8d0f1531f41a68b59e895dc21ac9e9f542fd59ebac684f487a4077b55bb76"
+    },
+    "movementTemplate": {
+      "path": "docs/characters/base-movement-template.json",
+      "sha256": "fea65cd851b3cb6a2d8475157085cbff99263984e02f86e0fa5948b407a4ea29"
+    },
+    "grabTemplate": {
+      "path": "docs/characters/grab-visual-template.json",
+      "sha256": "875f256c9b60d8de9430654059213ec8b402790c168430f2d2b82fe336310ecc"
+    },
+    "legacyBase": {
+      "path": "tests/fixtures/character-authoring/legacy-base.json",
+      "sha256": "d2707e8c38d95aa3158aa1bb66270612fee23a0e791148040d40b1bd5a84c3e6"
+    },
+    "legacyGrab": {
+      "path": "tests/fixtures/character-authoring/legacy-grab.json",
+      "sha256": "e1032aad574e97343e055a93c2188ed0bab0532ffd1b7f8efe5bee2c5f2cfd5a"
+    },
+    "engineMap": {
+      "path": "tests/fixtures/character-authoring/engine-map.json",
+      "sha256": "1a6729a46e518d29223abde97a0107b4f6fd01cb3c689326272ba01c088b7f5d"
+    }
+  },
+  "authority": [
+    "primary-photographic-evidence",
+    "approved-character-design",
+    "master-character-reference",
+    "generated-resources"
+  ],
+  "legacyAuthority": "secondary-continuity-never-anatomical-truth",
+  "evidence": [
+    {
+      "id": "F1",
+      "classification": "primary-photographic",
+      "designUse": "primary",
+      "location": {
+        "kind": "external-file",
+        "collectionId": "synthetic-references",
+        "path": "F1.jpg"
+      },
+      "sha256": "deae2d4d75857c1081f113bcfc950dca567dd5a2e14e6ac8fb8e5785ff4dd5ec",
+      "width": 100,
+      "height": 100,
+      "format": "JPEG",
+      "provenance": {
+        "origin": "user-supplied-reference-file",
+        "cameraOriginal": "unverified",
+        "captureDate": null,
+        "photographicMirror": "unknown",
+        "notes": "Synthetic fixture."
+      },
+      "permittedUses": [
+        "facial-identity",
+        "hair",
+        "visible-appearance",
+        "qualitative-color",
+        "projected-observations"
+      ],
+      "limitations": [
+        "Synthetic fixture.",
+        "Synthetic fixture.",
+        "Synthetic fixture."
+      ]
+    },
+    {
+      "id": "F2",
+      "classification": "primary-photographic",
+      "designUse": "complementary",
+      "location": {
+        "kind": "external-file",
+        "collectionId": "synthetic-references",
+        "path": "F2.jpg"
+      },
+      "sha256": "8e2de3335023201ffa4d803767bdf12790c58f4f241554c544bde8bf7b8455a4",
+      "width": 100,
+      "height": 100,
+      "format": "JPEG",
+      "provenance": {
+        "origin": "user-supplied-reference-file",
+        "cameraOriginal": "unverified",
+        "captureDate": null,
+        "photographicMirror": "unknown",
+        "notes": "Synthetic fixture."
+      },
+      "permittedUses": [
+        "facial-identity",
+        "hair",
+        "visible-appearance",
+        "qualitative-color",
+        "projected-observations"
+      ],
+      "limitations": [
+        "Synthetic fixture.",
+        "Synthetic fixture.",
+        "Synthetic fixture."
+      ]
+    },
+    {
+      "id": "F3",
+      "classification": "primary-photographic",
+      "designUse": "complementary",
+      "location": {
+        "kind": "external-file",
+        "collectionId": "synthetic-references",
+        "path": "F3.jpg"
+      },
+      "sha256": "7c96eb02cc9750d69a916f29575b273c86ce9518d958d287c9731997c4a6aaea",
+      "width": 100,
+      "height": 100,
+      "format": "JPEG",
+      "provenance": {
+        "origin": "user-supplied-reference-file",
+        "cameraOriginal": "unverified",
+        "captureDate": null,
+        "photographicMirror": "unknown",
+        "notes": "Synthetic fixture."
+      },
+      "permittedUses": [
+        "facial-identity",
+        "hair",
+        "visible-appearance",
+        "qualitative-color",
+        "projected-observations"
+      ],
+      "limitations": [
+        "Synthetic fixture.",
+        "Synthetic fixture.",
+        "Synthetic fixture."
+      ]
+    },
+    {
+      "id": "F4",
+      "classification": "primary-photographic",
+      "designUse": "complementary",
+      "location": {
+        "kind": "external-file",
+        "collectionId": "synthetic-references",
+        "path": "F4.jpg"
+      },
+      "sha256": "015b7913470194d2a46ead719afc7768a3c4e8af770766cfe7898d7d834c0362",
+      "width": 100,
+      "height": 100,
+      "format": "JPEG",
+      "provenance": {
+        "origin": "user-supplied-reference-file",
+        "cameraOriginal": "unverified",
+        "captureDate": null,
+        "photographicMirror": "unknown",
+        "notes": "Synthetic fixture."
+      },
+      "permittedUses": [
+        "facial-identity",
+        "hair",
+        "visible-appearance",
+        "qualitative-color",
+        "projected-observations"
+      ],
+      "limitations": [
+        "Synthetic fixture.",
+        "Synthetic fixture.",
+        "Synthetic fixture."
+      ]
+    },
+    {
+      "id": "F5",
+      "classification": "primary-photographic",
+      "designUse": "primary",
+      "location": {
+        "kind": "external-file",
+        "collectionId": "synthetic-references",
+        "path": "F5.jpg"
+      },
+      "sha256": "6cd28ed32abf73d0d64218a8ce983fd5e460ac662b660a556b8939d9d6ae37a3",
+      "width": 100,
+      "height": 100,
+      "format": "JPEG",
+      "provenance": {
+        "origin": "user-supplied-reference-file",
+        "cameraOriginal": "unverified",
+        "captureDate": null,
+        "photographicMirror": "unknown",
+        "notes": "Synthetic fixture."
+      },
+      "permittedUses": [
+        "facial-identity",
+        "hair",
+        "visible-appearance",
+        "qualitative-color",
+        "projected-observations"
+      ],
+      "limitations": [
+        "Synthetic fixture.",
+        "Synthetic fixture.",
+        "Synthetic fixture."
+      ]
+    },
+    {
+      "id": "legacy-stripe",
+      "classification": "secondary-legacy",
+      "designUse": "continuity",
+      "location": {
+        "kind": "external-file",
+        "collectionId": "synthetic-references",
+        "path": "legacy-stripe.png"
+      },
+      "sha256": "98cf01a88b6761066e5711b990dfbc3fb864ce8e72efe5f32f2a02c70b8e36c6",
+      "width": 100,
+      "height": 100,
+      "format": "PNG",
+      "provenance": {
+        "origin": "external-legacy-discovered",
+        "cameraOriginal": "not-applicable",
+        "captureDate": null,
+        "photographicMirror": "not-applicable",
+        "notes": "Synthetic fixture."
+      },
+      "permittedUses": [
+        "legacy-continuity",
+        "approved-artistic-adaptation"
+      ],
+      "limitations": [
+        "Synthetic fixture.",
+        "Synthetic fixture."
+      ]
+    },
+    {
+      "id": "legacy-base",
+      "classification": "secondary-legacy",
+      "designUse": "continuity",
+      "location": {
+        "kind": "repository-file",
+        "collectionId": null,
+        "path": "public/art/characters/sebastian/animation-atlas.png"
+      },
+      "sha256": "10a9f951acb40c6b69c87cb8ab0f6aefd5c753f9dc07b27f34cc86a4e61fbccb",
+      "width": 1024,
+      "height": 1536,
+      "format": "PNG",
+      "provenance": {
+        "origin": "p01-registered-legacy",
+        "cameraOriginal": "not-applicable",
+        "captureDate": null,
+        "photographicMirror": "not-applicable",
+        "notes": "Synthetic fixture."
+      },
+      "permittedUses": [
+        "legacy-continuity",
+        "approved-artistic-adaptation"
+      ],
+      "limitations": [
+        "Synthetic fixture.",
+        "Synthetic fixture."
+      ]
+    },
+    {
+      "id": "legacy-grab",
+      "classification": "secondary-legacy",
+      "designUse": "continuity",
+      "location": {
+        "kind": "repository-file",
+        "collectionId": null,
+        "path": "public/art/throws/sebastian.png"
+      },
+      "sha256": "777b1c754083140a0efaaa1f0d266d3792a3b43c18f31de9a57b06107ad39dc0",
+      "width": 2400,
+      "height": 800,
+      "format": "PNG",
+      "provenance": {
+        "origin": "p01-registered-legacy",
+        "cameraOriginal": "not-applicable",
+        "captureDate": null,
+        "photographicMirror": "not-applicable",
+        "notes": "Synthetic fixture."
+      },
+      "permittedUses": [
+        "legacy-continuity",
+        "approved-artistic-adaptation"
+      ],
+      "limitations": [
+        "Synthetic fixture.",
+        "Synthetic fixture."
+      ]
+    }
+  ],
+  "observations": [
+    {
+      "id": "fixture-observation-0",
+      "kind": "observation",
+      "subject": "facial-identity",
+      "statement": "Synthetic fixture.",
+      "evidenceIds": [
+        "F1",
+        "F2",
+        "F3",
+        "F5"
+      ],
+      "method": "visual-inspection",
+      "uncertainty": {
+        "status": "unquantified",
+        "lower": null,
+        "upper": null,
+        "reason": "Synthetic fixture."
+      },
+      "anatomicalSide": null
+    },
+    {
+      "id": "fixture-observation-1",
+      "kind": "observation",
+      "subject": "clothing",
+      "statement": "Synthetic fixture.",
+      "evidenceIds": [
+        "F1"
+      ],
+      "method": "visual-inspection",
+      "uncertainty": {
+        "status": "unquantified",
+        "lower": null,
+        "upper": null,
+        "reason": "Synthetic fixture."
+      },
+      "anatomicalSide": null
+    },
+    {
+      "id": "fixture-observation-2",
+      "kind": "observation",
+      "subject": "hair",
+      "statement": "Synthetic fixture.",
+      "evidenceIds": [
+        "F1",
+        "F2",
+        "F3",
+        "F4",
+        "F5"
+      ],
+      "method": "visual-inspection",
+      "uncertainty": {
+        "status": "unquantified",
+        "lower": null,
+        "upper": null,
+        "reason": "Synthetic fixture."
+      },
+      "anatomicalSide": null
+    },
+    {
+      "id": "fixture-observation-3",
+      "kind": "observation",
+      "subject": "accessories",
+      "statement": "Synthetic fixture.",
+      "evidenceIds": [
+        "F1",
+        "F5"
+      ],
+      "method": "visual-inspection",
+      "uncertainty": {
+        "status": "unquantified",
+        "lower": null,
+        "upper": null,
+        "reason": "Synthetic fixture."
+      },
+      "anatomicalSide": null
+    },
+    {
+      "id": "fixture-observation-4",
+      "kind": "observation",
+      "subject": "footwear",
+      "statement": "Synthetic fixture.",
+      "evidenceIds": [
+        "legacy-base",
+        "legacy-grab"
+      ],
+      "method": "visual-inspection",
+      "uncertainty": {
+        "status": "unquantified",
+        "lower": null,
+        "upper": null,
+        "reason": "Synthetic fixture."
+      },
+      "anatomicalSide": null
+    },
+    {
+      "id": "fixture-observation-5",
+      "kind": "observation",
+      "subject": "appearance-details",
+      "statement": "Synthetic fixture.",
+      "evidenceIds": [
+        "F2",
+        "F3",
+        "F5"
+      ],
+      "method": "visual-inspection",
+      "uncertainty": {
+        "status": "unquantified",
+        "lower": null,
+        "upper": null,
+        "reason": "Synthetic fixture."
+      },
+      "anatomicalSide": null
+    }
+  ],
+  "designDecisions": [
+    {
+      "id": "fixture-decision-0",
+      "kind": "design-decision",
+      "selection": "synthetic-choice-0",
+      "statement": "Synthetic fixture.",
+      "evidenceIds": [
+        "F1"
+      ],
+      "observationIds": [
+        "fixture-observation-1"
+      ],
+      "status": "approved",
+      "review": {
+        "status": "approved",
+        "method": "human",
+        "reviewedBy": "fixture-reviewer",
+        "approval": {
+          "path": "tests/fixtures/character-authoring/approval.json",
+          "sha256": "02396832871bb83a3d1434d74e01c554de7a5956ac22f19e087e62243fd5c1df"
+        }
+      }
+    },
+    {
+      "id": "fixture-decision-1",
+      "kind": "design-decision",
+      "selection": "synthetic-choice-1",
+      "statement": "Synthetic fixture.",
+      "evidenceIds": [
+        "F1"
+      ],
+      "observationIds": [
+        "fixture-observation-1"
+      ],
+      "status": "approved",
+      "review": {
+        "status": "approved",
+        "method": "human",
+        "reviewedBy": "fixture-reviewer",
+        "approval": {
+          "path": "tests/fixtures/character-authoring/approval.json",
+          "sha256": "02396832871bb83a3d1434d74e01c554de7a5956ac22f19e087e62243fd5c1df"
+        }
+      }
+    },
+    {
+      "id": "fixture-decision-2",
+      "kind": "design-decision",
+      "selection": "synthetic-choice-2",
+      "statement": "Synthetic fixture.",
+      "evidenceIds": [
+        "F1",
+        "F5"
+      ],
+      "observationIds": [
+        "fixture-observation-2"
+      ],
+      "status": "approved",
+      "review": {
+        "status": "approved",
+        "method": "human",
+        "reviewedBy": "fixture-reviewer",
+        "approval": {
+          "path": "tests/fixtures/character-authoring/approval.json",
+          "sha256": "02396832871bb83a3d1434d74e01c554de7a5956ac22f19e087e62243fd5c1df"
+        }
+      }
+    },
+    {
+      "id": "fixture-decision-3",
+      "kind": "design-decision",
+      "selection": "synthetic-choice-3",
+      "statement": "Synthetic fixture.",
+      "evidenceIds": [
+        "F5"
+      ],
+      "observationIds": [
+        "fixture-observation-3"
+      ],
+      "status": "approved",
+      "review": {
+        "status": "approved",
+        "method": "human",
+        "reviewedBy": "fixture-reviewer",
+        "approval": {
+          "path": "tests/fixtures/character-authoring/approval.json",
+          "sha256": "02396832871bb83a3d1434d74e01c554de7a5956ac22f19e087e62243fd5c1df"
+        }
+      }
+    },
+    {
+      "id": "fixture-decision-4",
+      "kind": "design-decision",
+      "selection": "synthetic-choice-4",
+      "statement": "Synthetic fixture.",
+      "evidenceIds": [
+        "F1"
+      ],
+      "observationIds": [
+        "fixture-observation-3"
+      ],
+      "status": "approved",
+      "review": {
+        "status": "approved",
+        "method": "human",
+        "reviewedBy": "fixture-reviewer",
+        "approval": {
+          "path": "tests/fixtures/character-authoring/approval.json",
+          "sha256": "02396832871bb83a3d1434d74e01c554de7a5956ac22f19e087e62243fd5c1df"
+        }
+      }
+    },
+    {
+      "id": "fixture-decision-5",
+      "kind": "design-decision",
+      "selection": "synthetic-choice-5",
+      "statement": "Synthetic fixture.",
+      "evidenceIds": [
+        "F1"
+      ],
+      "observationIds": [
+        "fixture-observation-3"
+      ],
+      "status": "approved",
+      "review": {
+        "status": "approved",
+        "method": "human",
+        "reviewedBy": "fixture-reviewer",
+        "approval": {
+          "path": "tests/fixtures/character-authoring/approval.json",
+          "sha256": "02396832871bb83a3d1434d74e01c554de7a5956ac22f19e087e62243fd5c1df"
+        }
+      }
+    },
+    {
+      "id": "fixture-decision-6",
+      "kind": "design-decision",
+      "selection": "synthetic-choice-6",
+      "statement": "Synthetic fixture.",
+      "evidenceIds": [
+        "F1"
+      ],
+      "observationIds": [
+        "fixture-observation-3"
+      ],
+      "status": "approved",
+      "review": {
+        "status": "approved",
+        "method": "human",
+        "reviewedBy": "fixture-reviewer",
+        "approval": {
+          "path": "tests/fixtures/character-authoring/approval.json",
+          "sha256": "02396832871bb83a3d1434d74e01c554de7a5956ac22f19e087e62243fd5c1df"
+        }
+      }
+    },
+    {
+      "id": "fixture-decision-7",
+      "kind": "design-decision",
+      "selection": "synthetic-choice-7",
+      "statement": "Synthetic fixture.",
+      "evidenceIds": [
+        "F1"
+      ],
+      "observationIds": [
+        "fixture-observation-3"
+      ],
+      "status": "approved",
+      "review": {
+        "status": "approved",
+        "method": "human",
+        "reviewedBy": "fixture-reviewer",
+        "approval": {
+          "path": "tests/fixtures/character-authoring/approval.json",
+          "sha256": "02396832871bb83a3d1434d74e01c554de7a5956ac22f19e087e62243fd5c1df"
+        }
+      }
+    },
+    {
+      "id": "fixture-decision-8",
+      "kind": "design-decision",
+      "selection": "synthetic-choice-8",
+      "statement": "Synthetic fixture.",
+      "evidenceIds": [],
+      "observationIds": [],
+      "status": "pending",
+      "review": {
+        "status": "pending",
+        "method": "human",
+        "reviewedBy": null,
+        "approval": null
+      }
+    },
+    {
+      "id": "fixture-decision-9",
+      "kind": "design-decision",
+      "selection": "synthetic-choice-9",
+      "statement": "Synthetic fixture.",
+      "evidenceIds": [],
+      "observationIds": [],
+      "status": "pending",
+      "review": {
+        "status": "pending",
+        "method": "human",
+        "reviewedBy": null,
+        "approval": null
+      }
+    },
+    {
+      "id": "fixture-decision-10",
+      "kind": "design-decision",
+      "selection": "synthetic-choice-10",
+      "statement": "Synthetic fixture.",
+      "evidenceIds": [],
+      "observationIds": [],
+      "status": "pending",
+      "review": {
+        "status": "pending",
+        "method": "human",
+        "reviewedBy": null,
+        "approval": null
+      }
+    },
+    {
+      "id": "fixture-decision-11",
+      "kind": "design-decision",
+      "selection": "synthetic-choice-11",
+      "statement": "Synthetic fixture.",
+      "evidenceIds": [],
+      "observationIds": [],
+      "status": "pending",
+      "review": {
+        "status": "pending",
+        "method": "human",
+        "reviewedBy": null,
+        "approval": null
+      }
+    },
+    {
+      "id": "fixture-decision-12",
+      "kind": "design-decision",
+      "selection": "synthetic-choice-12",
+      "statement": "Synthetic fixture.",
+      "evidenceIds": [],
+      "observationIds": [],
+      "status": "pending",
+      "review": {
+        "status": "pending",
+        "method": "human",
+        "reviewedBy": null,
+        "approval": null
+      }
+    },
+    {
+      "id": "fixture-decision-13",
+      "kind": "design-decision",
+      "selection": "synthetic-choice-13",
+      "statement": "Synthetic fixture.",
+      "evidenceIds": [],
+      "observationIds": [],
+      "status": "pending",
+      "review": {
+        "status": "pending",
+        "method": "human",
+        "reviewedBy": null,
+        "approval": null
+      }
+    },
+    {
+      "id": "fixture-decision-14",
+      "kind": "design-decision",
+      "selection": "synthetic-choice-14",
+      "statement": "Synthetic fixture.",
+      "evidenceIds": [],
+      "observationIds": [],
+      "status": "pending",
+      "review": {
+        "status": "pending",
+        "method": "human",
+        "reviewedBy": null,
+        "approval": null
+      }
+    },
+    {
+      "id": "fixture-decision-15",
+      "kind": "design-decision",
+      "selection": "synthetic-choice-15",
+      "statement": "Synthetic fixture.",
+      "evidenceIds": [],
+      "observationIds": [],
+      "status": "pending",
+      "review": {
+        "status": "pending",
+        "method": "human",
+        "reviewedBy": null,
+        "approval": null
+      }
+    }
+  ],
+  "adaptations": [
+    {
+      "id": "fixture-adaptation-0",
+      "kind": "adaptation",
+      "selection": "synthetic-choice-16",
+      "statement": "Synthetic fixture.",
+      "evidenceIds": [
+        "legacy-base",
+        "legacy-grab"
+      ],
+      "observationIds": [
+        "fixture-observation-4"
+      ],
+      "status": "approved",
+      "review": {
+        "status": "approved",
+        "method": "human",
+        "reviewedBy": "fixture-reviewer",
+        "approval": {
+          "path": "tests/fixtures/character-authoring/approval.json",
+          "sha256": "02396832871bb83a3d1434d74e01c554de7a5956ac22f19e087e62243fd5c1df"
+        }
+      }
+    }
+  ],
+  "measurements": {
+    "status": "pending",
+    "records": [],
+    "procedure": [
+      "pin-source-hash-and-orientation",
+      "annotate-visible-points-in-source-pixels",
+      "record-uncertainty-and-method",
+      "compute-projected-relations",
+      "compare-only-compatible-projections",
+      "human-review-before-design-adoption"
+    ]
+  },
+  "anatomy": {
+    "observedMeasurementIds": [],
+    "designProportions": {
+      "status": "pending",
+      "values": null,
+      "normalization": "anatomical-neutral-height-H-equals-one-excluding-hair-and-shoe-sole",
+      "authority": "future-human-approved-design-not-real-person-measurements",
+      "requiresBetterPhotographs": false
+    },
+    "canonicalGeometry": {
+      "status": "pending",
+      "geometryProfileId": "canonical-320x352-v1",
+      "statureGameUnits": null,
+      "neutralPelvisReference": null,
+      "landmarks": null,
+      "bodySurfaces": null,
+      "grabAnchors": null
+    },
+    "realPhysicalMeasurements": "not-inferred"
+  },
+  "appearance": {
+    "components": [
+      {
+        "id": "fixture-decision-0",
+        "category": "clothing",
+        "decisionId": "fixture-decision-0",
+        "quantity": null,
+        "laterality": {
+          "status": "not-applicable",
+          "anatomicalSide": null,
+          "reason": "Synthetic fixture."
+        }
+      },
+      {
+        "id": "fixture-decision-1",
+        "category": "clothing",
+        "decisionId": "fixture-decision-1",
+        "quantity": null,
+        "laterality": {
+          "status": "not-applicable",
+          "anatomicalSide": null,
+          "reason": "Synthetic fixture."
+        }
+      },
+      {
+        "id": "fixture-decision-2",
+        "category": "hair",
+        "decisionId": "fixture-decision-2",
+        "quantity": null,
+        "laterality": {
+          "status": "not-applicable",
+          "anatomicalSide": null,
+          "reason": "Synthetic fixture."
+        }
+      },
+      {
+        "id": "fixture-decision-3",
+        "category": "accessory",
+        "decisionId": "fixture-decision-3",
+        "quantity": null,
+        "laterality": {
+          "status": "not-applicable",
+          "anatomicalSide": null,
+          "reason": "Synthetic fixture."
+        }
+      },
+      {
+        "id": "fixture-decision-4",
+        "category": "accessory",
+        "decisionId": "fixture-decision-4",
+        "quantity": null,
+        "laterality": {
+          "status": "unknown",
+          "anatomicalSide": null,
+          "reason": "Synthetic fixture."
+        }
+      },
+      {
+        "id": "fixture-decision-5",
+        "category": "accessory",
+        "decisionId": "fixture-decision-5",
+        "quantity": 1,
+        "laterality": {
+          "status": "unknown",
+          "anatomicalSide": null,
+          "reason": "Synthetic fixture."
+        }
+      },
+      {
+        "id": "fixture-decision-6",
+        "category": "accessory",
+        "decisionId": "fixture-decision-6",
+        "quantity": 1,
+        "laterality": {
+          "status": "unknown",
+          "anatomicalSide": null,
+          "reason": "Synthetic fixture."
+        }
+      },
+      {
+        "id": "fixture-adaptation-0",
+        "category": "footwear",
+        "decisionId": "fixture-adaptation-0",
+        "quantity": null,
+        "laterality": {
+          "status": "not-applicable",
+          "anatomicalSide": null,
+          "reason": "Synthetic fixture."
+        }
+      }
+    ],
+    "excludedDecisionIds": [
+      "fixture-decision-7"
+    ],
+    "asymmetries": [
+      {
+        "id": "fixture-asymmetry-0",
+        "evidenceIds": [
+          "F1",
+          "F5"
+        ],
+        "laterality": {
+          "status": "unknown",
+          "anatomicalSide": null,
+          "reason": "Synthetic fixture."
+        }
+      },
+      {
+        "id": "fixture-asymmetry-1",
+        "evidenceIds": [
+          "F2",
+          "F3",
+          "F5"
+        ],
+        "laterality": {
+          "status": "unknown",
+          "anatomicalSide": null,
+          "reason": "Synthetic fixture."
+        }
+      }
+    ]
+  },
+  "palette": {
+    "status": "families-only-pending-design-palette",
+    "families": [
+      {
+        "id": "fixture-decision-2",
+        "description": "Synthetic fixture.",
+        "evidenceIds": [
+          "F1",
+          "F3",
+          "F5"
+        ],
+        "basis": "photographic-observation",
+        "canonicalColor": null
+      },
+      {
+        "id": "fixture-decision-0",
+        "description": "Synthetic fixture.",
+        "evidenceIds": [
+          "F1",
+          "F5"
+        ],
+        "basis": "photographic-observation",
+        "canonicalColor": null
+      },
+      {
+        "id": "fixture-decision-1",
+        "description": "Synthetic fixture.",
+        "evidenceIds": [
+          "F1"
+        ],
+        "basis": "photographic-observation",
+        "canonicalColor": null
+      },
+      {
+        "id": "decorative-metal",
+        "description": "Synthetic fixture.",
+        "evidenceIds": [
+          "F1",
+          "F5"
+        ],
+        "basis": "photographic-observation",
+        "canonicalColor": null
+      },
+      {
+        "id": "fixture-decision-3",
+        "description": "Synthetic fixture.",
+        "evidenceIds": [
+          "F5"
+        ],
+        "basis": "photographic-observation",
+        "canonicalColor": null
+      },
+      {
+        "id": "fixture-decision-6",
+        "description": "Synthetic fixture.",
+        "evidenceIds": [
+          "F1"
+        ],
+        "basis": "photographic-observation",
+        "canonicalColor": null
+      },
+      {
+        "id": "skin",
+        "description": "Synthetic fixture.",
+        "evidenceIds": [
+          "F1",
+          "F2",
+          "F3",
+          "F4",
+          "F5"
+        ],
+        "basis": "photographic-observation",
+        "canonicalColor": null
+      },
+      {
+        "id": "footwear",
+        "description": "Synthetic fixture.",
+        "evidenceIds": [
+          "legacy-base",
+          "legacy-grab"
+        ],
+        "basis": "legacy-continuity-adaptation",
+        "canonicalColor": null
+      }
+    ],
+    "method": [
+      "record-source-hash-color-encoding-and-region",
+      "avoid-edges-highlights-and-deep-shadows",
+      "report-robust-samples-and-spread",
+      "compare-lighting-without-assuming-calibration",
+      "propose-design-swatches-separately",
+      "human-approve-before-canonical-palette"
+    ],
+    "review": {
+      "status": "pending",
+      "method": "human",
+      "reviewedBy": null,
+      "approval": null
+    }
+  },
+  "masterReference": {
+    "status": "not-generated",
+    "neutralPose": {
+      "kind": "relaxed-authoring-a-pose",
+      "resourceId": null,
+      "torso": "upright-neutral",
+      "head": "neutral",
+      "arms": "slightly-separated",
+      "elbows": "unlocked",
+      "hands": "relaxed-visible-fingers",
+      "legs": "separated-for-readability",
+      "support": "both-feet-balanced",
+      "combatIntent": false,
+      "angles": null
+    },
+    "views": [
+      {
+        "id": "front-neutral-full-body",
+        "purpose": "Synthetic fixture.",
+        "status": "pending",
+        "artifact": null,
+        "review": {
+          "status": "pending",
+          "method": "human",
+          "reviewedBy": null,
+          "approval": null
+        }
+      },
+      {
+        "id": "three-quarter-full-body",
+        "purpose": "Synthetic fixture.",
+        "status": "pending",
+        "artifact": null,
+        "review": {
+          "status": "pending",
+          "method": "human",
+          "reviewedBy": null,
+          "approval": null
+        }
+      },
+      {
+        "id": "side-full-body",
+        "purpose": "Synthetic fixture.",
+        "status": "pending",
+        "artifact": null,
+        "review": {
+          "status": "pending",
+          "method": "human",
+          "reviewedBy": null,
+          "approval": null
+        }
+      },
+      {
+        "id": "back-full-body",
+        "purpose": "Synthetic fixture.",
+        "status": "pending",
+        "artifact": null,
+        "review": {
+          "status": "pending",
+          "method": "human",
+          "reviewedBy": null,
+          "approval": null
+        }
+      },
+      {
+        "id": "head-front",
+        "purpose": "Synthetic fixture.",
+        "status": "pending",
+        "artifact": null,
+        "review": {
+          "status": "pending",
+          "method": "human",
+          "reviewedBy": null,
+          "approval": null
+        }
+      },
+      {
+        "id": "head-three-quarter",
+        "purpose": "Synthetic fixture.",
+        "status": "pending",
+        "artifact": null,
+        "review": {
+          "status": "pending",
+          "method": "human",
+          "reviewedBy": null,
+          "approval": null
+        }
+      },
+      {
+        "id": "approved-details",
+        "purpose": "Synthetic fixture.",
+        "status": "pending",
+        "artifact": null,
+        "review": {
+          "status": "pending",
+          "method": "human",
+          "reviewedBy": null,
+          "approval": null
+        }
+      },
+      {
+        "id": "technical-overlay",
+        "purpose": "Synthetic fixture.",
+        "status": "pending",
+        "artifact": null,
+        "review": {
+          "status": "pending",
+          "method": "human",
+          "reviewedBy": null,
+          "approval": null
+        }
+      }
+    ],
+    "camera": {
+      "status": "pending-visual-validation",
+      "projection": null,
+      "parameters": null
+    },
+    "facialLikenessReview": {
+      "status": "pending",
+      "method": "human",
+      "reviewedBy": null,
+      "approval": null
+    },
+    "review": {
+      "status": "pending",
+      "method": "human",
+      "reviewedBy": null,
+      "approval": null
+    }
+  },
+  "resourcePolicy": {
+    "catalogAuthority": "characterSpec",
+    "expectedCount": 27,
+    "canonicalStatus": "pending",
+    "masterApprovalApprovesResources": false,
+    "newResourceIds": false,
+    "reserveIds": [
+      "base_03",
+      "base_06",
+      "base_09",
+      "base_12"
+    ]
+  },
+  "ownership": {
+    "p05": "legacy-evidence-and-resource-catalog",
+    "p10": "character-authoring",
+    "legacyImportsMayWriteP10": false,
+    "synchronization": "explicit-versioned-migration-only"
+  }
+}

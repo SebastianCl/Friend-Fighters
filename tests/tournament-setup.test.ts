@@ -4,23 +4,23 @@ import { createTournamentParticipants } from "../src/tournament-setup";
 describe("participantes del torneo", () => {
   it("crea una plaza PLAYER y tres CPU rotando por todo el catálogo", () => {
     expect(
-      createTournamentParticipants("sebastian", ["laura", "sebastian"]),
+      createTournamentParticipants("sebastian", ["rata", "sebastian"]),
     ).toEqual([
       { id: "PLAYER", character: "sebastian" },
-      { id: "CPU 1", character: "laura" },
+      { id: "CPU 1", character: "rata" },
       { id: "CPU 2", character: "sebastian" },
-      { id: "CPU 3", character: "laura" },
+      { id: "CPU 3", character: "rata" },
     ]);
   });
 
   it("usa personajes nuevos del catálogo sin cambiar la generación de CPU", () => {
-    const catalog = ["laura", "sebastian", "new-fighter-a", "new-fighter-b"];
+    const catalog = ["rata", "sebastian", "new-fighter-a", "new-fighter-b"];
     const participants = createTournamentParticipants("new-fighter-a", catalog);
 
     expect(participants).toEqual([
       { id: "PLAYER", character: "new-fighter-a" },
       { id: "CPU 1", character: "new-fighter-b" },
-      { id: "CPU 2", character: "laura" },
+      { id: "CPU 2", character: "rata" },
       { id: "CPU 3", character: "sebastian" },
     ]);
   });
@@ -38,7 +38,7 @@ describe("participantes del torneo", () => {
 
   it("rechaza una selección que no existe en el catálogo", () => {
     expect(() =>
-      createTournamentParticipants("missing", ["laura", "sebastian"]),
+      createTournamentParticipants("missing", ["rata", "sebastian"]),
     ).toThrow(/character catalog/);
   });
 });

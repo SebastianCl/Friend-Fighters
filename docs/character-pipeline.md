@@ -23,21 +23,21 @@ Principios:
 
 ## 2. Referencias utilizadas y límites de interpretación
 
-Se revisaron los cuatro spritesheets de la conversación «Mejorar spritesheets de personajes» y el archivo adicional de agarre de Laura. No se incrustan imágenes en este documento.
+
 
 | Referencia | Dimensiones observadas | Uso y observación |
 |---|---:|---|
-| `stripe_sheet_laura.png` | 1199 × 1312 | 24 poses numeradas, dispuestas visualmente en seis columnas y cuatro filas. Base del catálogo de poses; no es una cuadrícula técnica confirmada. |
-| `stripe_sheet_mariana.png` | 1024 × 1536 | 21 figuras visibles, organizadas en cuatro columnas con una última fila parcial. Referencia de identidad y material para migración. |
-| `stripe_sheet_rata.png` | 1024 × 1536 | 21 figuras visibles y distribución similar a Mariana. No asignar índices por equivalencia de posición con Laura. |
-| `stripe_sheet_sebastian.png` | 1024 × 1536 | 21 figuras visibles y distribución similar a Mariana. Mantener sus rasgos y revisar correspondencias individualmente. |
-| `public/art/characters/laura/grab-sheet.png` | 1942 × 809 | Tres poses de agarre. La anchura no es divisible entre tres: medir regiones reales antes de recortar. |
 
-Los cuatro personajes comparten una estética de lucha estilizada, contornos marcados y sombreado por masas. Laura tiene cabello largo rizado, top oscuro, falda clara y accesorios; Mariana, cabello claro, conjunto deportivo oscuro/rosa y tatuajes; Rata, cabello corto, prendas claras y tatuajes; Sebastián, cabello oscuro rizado, camiseta sin mangas oscura, pantalón azul y tatuajes. Estas observaciones sirven para iniciar diseños, no para fijar detalles finos o lateralidad sin revisión.
+| `stripe_sheet_mariana.png` | 1024 × 1536 | 21 figuras visibles, organizadas en cuatro columnas con una última fila parcial. Referencia de identidad y material para migración. |
+| `stripe_sheet_rata.png` | 1024 × 1536 | 21 figuras visibles y distribución similar a Mariana. No asignar índices por equivalencia con otro personaje. |
+| `stripe_sheet_sebastian.png` | 1024 × 1536 | 21 figuras visibles y distribución similar a Mariana. Mantener sus rasgos y revisar correspondencias individualmente. |
+
+
+Los personajes comparten una estética de lucha estilizada, contornos marcados y sombreado por masas. Cada diseño se documenta con sus propias referencias.
 
 Las hojas presentan diferencias de distribución, volumen, separación entre figuras y apoyos. Se observan también bordes de color en algunas siluetas: revisar el alfa y la imagen compuesta sobre varios fondos antes de decidir si son contorno intencional o contaminación. Un fondo oscuro en una vista previa no demuestra que el PNG sea opaco.
 
-La hoja de agarre conserva la identidad de Laura, pero usa una escala y un nivel de detalle que deben reconciliarse con el arte base. No basta con insertarla directamente en el atlas.
+
 
 ## 3. Artefactos separados y fuentes de verdad
 
@@ -53,40 +53,42 @@ La hoja de agarre conserva la identidad de Laura, pero usa una escala y un nivel
 
 El Character Design precede a la aprobación del Character Spec y de la Master Character Reference; estos dos últimos se ajustan juntos hasta ser coherentes. Si la imagen y el YAML discrepan, detener la aprobación visual y resolver el conflicto explícitamente. No permitir que el generador elija arbitrariamente una interpretación.
 
-La plantilla se deriva de Laura, pero elimina su ropa, cabello y rasgos personales. Conserva la intención de cada pose, no sus posibles errores anatómicos. Las variantes corporales deben declararse y revisarse; no se exige que todos tengan exactamente la misma altura.
+La plantilla conserva la intención de cada pose. Las variantes corporales deben declararse y revisarse; no se exige que todos tengan exactamente la misma altura.
 
 ## 4. Catálogo de 24 poses base
 
-Identificadores internos estables: `base_01` a `base_24`. La numeración corresponde a Laura. Los nombres siguientes son **descripciones provisionales**, no claves confirmadas del motor. La tabla define recursos, no tiempos ni transiciones.
+Semántica artística aprobada en P03. Los IDs son estables. Estas etiquetas describen el arte; no son claves del motor ni fijan tiempos o transiciones.
 
-| N.º | ID | Nombre provisional | Intención / validación necesaria |
-|---:|---|---|---|
-| 1 | `base_01` | `idle_a` | Guardia de reposo, primera variante. |
-| 2 | `base_02` | `idle_b` | Segunda variante de reposo. |
-| 3 | `base_03` | `idle_c` | Tercera variante; comprobar continuidad del ciclo. |
-| 4 | `base_04` | `walk_a` | Primera pose de paso. |
-| 5 | `base_05` | `walk_b` | Segunda pose de paso. |
-| 6 | `base_06` | `walk_c` | Tercera pose; validar orden, dirección y loop. |
-| 7 | `base_07` | `jump_or_knee` | Pierna recogida; distinguir salto, transición o ataque según el código. |
-| 8 | `base_08` | `crouch_a` | Agachado, variante de entrada o postura. |
-| 9 | `base_09` | `crouch_b` | Agachado bajo con mano próxima al suelo. |
-| 10 | `base_10` | `crouch_c` | Agachado con guardia; confirmar uso. |
-| 11 | `base_11` | `guard_a` | Defensa con brazo cruzado frente al torso/rostro. |
-| 12 | `base_12` | `guard_b` | Defensa alta. |
-| 13 | `base_13` | `hit_reaction` | Retroceso al recibir impacto. |
-| 14 | `base_14` | `knockdown` | Personaje tumbado; apoyo corporal distinto al de pie. |
-| 15 | `base_15` | `fighting_idle` | Guardia de combate; confirmar diferencia respecto a 1–3. |
-| 16 | `base_16` | `standing_punch` | Puñetazo de pie. |
-| 17 | `base_17` | `knee` | Rodilla elevada; comprobar apoyo y fase del ataque. |
-| 18 | `base_18` | `high_kick` | Patada alta con una pierna de apoyo. |
-| 19 | `base_19` | `crouching_punch` | Puñetazo agachado. |
-| 20 | `base_20` | `crouching_kick` | Patada baja con apoyo corporal reducido. |
-| 21 | `base_21` | `standing_block_or_push` | Palmas al frente; distinguir bloqueo y empuje. |
-| 22 | `base_22` | `jump_knee_attack` | Rodilla recogida; confirmar fase aérea y función. |
-| 23 | `base_23` | `air_kick` | Patada en postura aérea. |
-| 24 | `base_24` | `crouching_block` | Defensa agachada con brazos al frente. |
+El catálogo canónico está en [pose-semantics.json](characters/pose-semantics.json). El [contrato de landmarks](characters/pose-master-contract.md) define futuras anotaciones sin inventar mediciones.
 
-Crear un `engine-map.yaml` separado con ID interno, clave del motor, índice/rectángulo de exportación, secuencia y versión compatible del juego. Una clave puede utilizar varios recursos y un recurso puede reutilizarse en varias secuencias. No renombrar ni reordenar recursos por deducción visual.
+| ID | Semántica artística aprobada |
+|---|---|
+| `base_01` | Guardia neutral A |
+| `base_02` | Guardia neutral B |
+| `base_03` | Guardia neutral C — reserva |
+| `base_04` | Marcha A |
+| `base_05` | Marcha B |
+| `base_06` | Marcha C — reserva |
+| `base_07` | Salto recogido |
+| `base_08` | Agachado abierto |
+| `base_09` | Alcance bajo — reserva |
+| `base_10` | Guardia agachada |
+| `base_11` | Defensa de antebrazo |
+| `base_12` | Guardia alta unilateral — reserva |
+| `base_13` | Reacción de impacto |
+| `base_14` | Derribo tumbado boca arriba |
+| `base_15` | Guardia neutral D |
+| `base_16` | Puñetazo recto de pie |
+| `base_17` | Preparación de patada con rodilla elevada |
+| `base_18` | Patada alta de pie |
+| `base_19` | Puñetazo agachado |
+| `base_20` | Patada baja con apoyo de mano |
+| `base_21` | Empuje de palmas de pie |
+| `base_22` | Rodillazo aéreo |
+| `base_23` | Patada aérea extendida |
+| `base_24` | Empuje de palmas agachado |
+
+Las cuatro reservas permanecen sin asignación al motor. La aprobación de este catálogo no modifica ninguna correspondencia de P02, aunque difiera del significado artístico. Los recursos grab_01–grab_03 no se redefinen en P03.
 
 ## 5. Extensión de agarre: tres poses adicionales
 
@@ -113,6 +115,8 @@ El agarre requiere además un contrato entre dos actores:
 La víctima puede reutilizar una pose existente solo tras una revisión visual. Si necesita poses propias, registrarlas como extensión pendiente; estos tres frames no prueban que exista arte suficiente para ambos roles. No inventar esos recursos dentro del catálogo de 27.
 
 ## 6. Canvas, grid y celdas configurables
+
+**P04 aprobado:** el perfil canónico vigente está en [geometry-profile.json](characters/geometry-profile.json): frame 320 × 352 px, pivote (160, 328), suelo Y=328 y 0.75 unidades del juego por píxel. [Contrato y validaciones P04](characters/geometry-profile.md). La integración del renderer queda para P15. Los ejemplos y borradores incompletos siguientes son históricos y no sustituyen este perfil ni fijan estaturas.
 
 Medir primero el cargador de sprites, los recursos actuales, la escala de render y los límites del motor. Elegir después un perfil de exportación. Cada perfil declara tamaño de celda, filas/columnas, márgenes, separación, formato y orden explícito de IDs. Las entradas originales pueden tener recortes irregulares; las salidas normalizadas sí deben cumplir el perfil.
 
@@ -195,6 +199,8 @@ Revisar animaciones en bucle y transiciones entre grupos. Una pose correcta de m
 
 ## 9. Character Spec en YAML
 
+**P05 vigente:** [configuración global y esquemas validados](characters/configuration.md). Las estructuras JSON versionadas distinguen estándar, Character Spec, pose/frame e integración del motor; la puerta `production-ready` rechaza campos pendientes. El ejemplo YAML siguiente es ilustrativo e incompleto, no un Character Spec aprobado.
+
 Campos mínimos: versión de esquema, ID, versiones de estándar/plantilla, estado de aprobación, referencias, apariencia, proporciones, estilo, restricciones y conjuntos de poses. Usar IDs sin tildes para rutas y nombres de presentación con su ortografía normal.
 
 Ejemplo basado en Mariana, **pendiente de validar detalles, lateralidad, medidas y colores**:
@@ -255,7 +261,7 @@ review:
 
 Las rutas del Character Spec se resuelven desde su carpeta. Las rutas de configuración global se resuelven desde `character-pipeline/`. Definir estas bases en los esquemas para evitar ambigüedad.
 
-Ejemplo de segundo personaje: `character.id: sebastian`, `display_name: Sebastián`, cabello oscuro rizado, camiseta sin mangas oscura y pantalón azul. Completar su propio YAML; no heredar ropa, paleta o tatuajes de Mariana. Para Laura y Rata seguir el mismo esquema sin inventar medidas.
+Ejemplo de segundo personaje: `character.id: sebastian`, `display_name: Sebastián`, cabello oscuro rizado, camiseta sin mangas oscura y pantalón azul. Completar su propio YAML; no heredar ropa, paleta o tatuajes de Mariana. Para Rata seguir el mismo esquema sin inventar medidas.
 
 ## 10. Generación por grupos o frames individuales
 
@@ -269,9 +275,9 @@ Partición inicial que cubre todos los recursos exactamente una vez:
 | Caminar | `base_04`, `base_05`, `base_06` |
 | Salto/transición | `base_07` |
 | Agachado | `base_08`, `base_09`, `base_10` |
-| Defensa | `base_11`, `base_12`, `base_21`, `base_24` |
+| Defensa | `base_11`, `base_12` |
 | Daño | `base_13`, `base_14` |
-| Ataques | `base_16`–`base_20`, `base_22`, `base_23` |
+| Ataques y preparación | `base_16`–`base_24` |
 | Agarre | `grab_01`, `grab_02`, `grab_03` |
 
 Subdividir ataques o generar poses individuales cuando la consistencia lo requiera. Los grupos sirven para organizar generación, no para imponer secuencias al motor.
@@ -298,7 +304,7 @@ repository/
 │   │   └── v1/{base,grab}/
 │   ├── references/
 │   │   ├── photos/<character-id>/
-│   │   └── legacy/{laura,mariana,rata,sebastian}/
+│   │   └── legacy/{mariana,rata,sebastian}/
 │   ├── characters/
 │   │   └── <character-id>/
 │   │       ├── character.yaml
@@ -329,7 +335,7 @@ Ejemplo ilustrativo de metadatos visuales; los números y nombres de perfil debe
 
 ```yaml
 schema_version: 1
-character_id: laura
+character_id: example
 frame_id: grab_02
 frame_set: grab
 standard_version: 1.0.0-draft.1
@@ -427,14 +433,14 @@ Un cambio incompatible de pivote, coordenadas, dimensiones consumidas o signific
 
 | Personaje | Tratamiento inicial |
 |---|---|
-| Laura | Preservar hoja original, extraer y verificar 24 poses. Crear maniquí maestro corregido y Master Character Reference. Incorporar el agarre como lote separado, con escala y recortes medidos. |
+
 | Mariana | Conservar identidad; mapear sus 21 figuras por significado, identificar faltantes respecto a la base y generar solo lo necesario. Crear su extensión de agarre desde la plantilla aprobada. |
 | Rata | Mismo proceso, revisando especialmente consistencia de tatuajes, prendas claras y bordes. |
 | Sebastián | Mismo proceso, conservando ropa, cabello y proporciones. Revisar poses aéreas y transición a agarre. |
 
 Cada `migration.yaml` registra archivo y hash original, región manual de cada figura, ID destino, confianza, estado (`reuse`, `retouch`, `regenerate`, `missing`) y nota de revisión. No concluir que bastan exactamente tres figuras nuevas por tener 21 visibles: puede haber duplicados o poses sin correspondencia. Ninguna equivalencia dudosa se aprueba automáticamente.
 
-Completar un piloto con Laura y después un segundo personaje antes de migrar el resto. Conservar los assets activos del juego hasta que el nuevo paquete pase integración.
+Completar un piloto con un personaje y después uno adicional antes de migrar el resto. Conservar los assets activos hasta que el nuevo paquete pase integración.
 
 ## 17. Flujo end-to-end
 
@@ -485,13 +491,13 @@ Los tickets son una propuesta para revisar tras inspeccionar el repositorio. No 
 | Ticket | Entregable acotado | Depende de | Criterio de cierre |
 |---|---|---|---|
 | T01 | Inventario de assets y contratos actuales | — | Informe con cargadores, claves, dimensiones, pivotes y uso de agarre; sin modificar código del juego. |
-| T02 | Mapa Laura base + agarre → motor | T01 | 27 recursos identificados; ambigüedades documentadas y resueltas antes de aprobar. |
+| T02 | Mapa base y agarre → motor | T01 | Recursos identificados; ambigüedades documentadas y resueltas antes de aprobar. |
 | T03 | Decisión de arquitectura y perfil geométrico | T01–T02 | Propuesta revisable con medidas, unidades, adapters y decisiones pendientes. |
 | T04 | Esquemas y configuración versionada | T03 | Lectura/validación de YAML y rechazo de configuración incompleta en producción. |
-| T05 | Inventario y manifiesto de recortes legacy | T02, T04 | Rectángulos medidos; originales intactos; extracción revisable de Laura y agarre. |
+| T05 | Inventario y manifiesto de recortes legacy | T02, T04 | Rectángulos medidos; originales intactos y extracción revisable. |
 | T06 | Plantilla maestra de poses base | T05 | 24 maniquíes con apoyos/landmarks revisados. |
 | T07 | Plantilla y contrato visual de agarre | T05 | 3 poses y puntos de sujeción; necesidades de víctima identificadas. |
-| T08 | Spec y referencia maestra de Laura | T04 | Identidad, proporciones, paleta y estilo aprobados. |
+| T08 | Spec y referencia maestra | T04 | Identidad, proporciones, paleta y estilo aprobados. |
 | T09 | Registro e importación de candidatos | T04, T08 | Importar/regenerar un recurso mantiene intactos los demás y conserva procedencia. |
 | T10 | Normalización de frames | T06–T09 | Escala uniforme y pivote estable; casos de pie, aéreo, tumbado y agarre verificados. |
 | T11 | Validadores técnicos e informe | T10 | Fixtures detectan ID faltante, dimensiones erróneas, alfa inválido y apoyos fuera de tolerancia. |
@@ -499,7 +505,7 @@ Los tickets son una propuesta para revisar tras inspeccionar el repositorio. No 
 | T13 | Visor de revisión visual | T12 | Suelo/pivote, loop, transición, fondos y escala real disponibles. |
 | T14 | Perfiles externos de combate | T02, T04 | Cajas y tiempos separados del arte; espejado y unidades verificados. |
 | T15 | Sincronización de agarre con dos actores | T07, T13–T14 | Captura, fallo, interrupción y liberación probados con anclajes visibles. |
-| T16 | Adaptador al juego y piloto de Laura | T12–T15 | Carga real compatible y paquete reversible aprobado. |
+| T16 | Adaptador al juego y piloto | T12–T15 | Carga real compatible y paquete reversible aprobado. |
 | T17 | Migración piloto de Mariana | T16 | Correspondencias explícitas, faltantes resueltos y flujo completo validado. |
 | T18 | Migración de Rata | T17 | Paquete completo conforme al estándar. |
 | T19 | Migración de Sebastián | T17 | Paquete completo conforme al estándar. |

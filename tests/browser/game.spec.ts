@@ -140,7 +140,7 @@ test("partida real con teclado, resultado y revancha", async ({ page }) => {
       });
     }
   }
-  await expect(page.locator(".result-panel")).toContainText("LAURA GANA");
+  await expect(page.locator(".result-panel")).toContainText("SEBASTIAN GANA");
   await page.screenshot({ path: "test-results/result.png" });
   await page.getByRole("button", { name: "OTRA RONDA ENTRE AMIGOS" }).click();
   await expect(page.locator(".result-panel")).toHaveCount(0);
@@ -150,17 +150,18 @@ test("partida real con teclado, resultado y revancha", async ({ page }) => {
   );
   await expect(page.locator(".timer")).toContainText("ROUND 1");
 });
-test("Laura, Sebastian, Rata y Mariana se eligen por esquina y permiten combate espejo", async ({
+test("Sebastian, Rata y Mariana se eligen por esquina y permiten combate espejo", async ({
   page,
 }) => {
   await page.goto("/");
   await page.getByRole("button", { name: "JUGAR VERSUS" }).click();
 
+  await expect(page.locator("[data-character]")).toHaveCount(6);
   await expect(
-    page.getByRole("button", { name: "Elegir LAURA para jugador 1" }),
+    page.getByRole("button", { name: "Elegir SEBASTIAN para jugador 1" }),
   ).toHaveAttribute("aria-pressed", "true");
   await expect(
-    page.getByRole("button", { name: "Elegir SEBASTIAN para jugador 2" }),
+    page.getByRole("button", { name: "Elegir RATA para jugador 2" }),
   ).toHaveAttribute("aria-pressed", "true");
   await expect(
     page.getByRole("button", { name: "Elegir RATA para jugador 1" }),
@@ -352,8 +353,17 @@ test("el mando navega menús con cruceta, confirma con B y vuelve con X", async 
   await press(0);
   await expect(page.locator(".tournament-selection-panel")).toBeVisible();
   await press(13);
+  await expect(page.locator("button[data-stage]").first()).toHaveClass(
+    /menu-selected/,
+  );
   await press(13);
+  await expect(page.locator("#tournament-selection-back")).toHaveClass(
+    /menu-selected/,
+  );
   await press(15);
+  await expect(page.locator("#tournament-confirm")).toHaveClass(
+    /menu-selected/,
+  );
   await press(0);
   await expect(page.locator(".tournament-panel")).toBeVisible();
   await press(3);
