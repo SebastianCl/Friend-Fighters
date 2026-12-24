@@ -646,7 +646,7 @@
 }
 
 #game {
-  --stage-background: url("/art/visual-v1/neon-street.png");
+  --stage-background: none;
   background: #120c35 var(--stage-background) center / cover no-repeat;
 }
 
@@ -918,3 +918,4 @@
 .tournament-selection-panel .selection-actions {
   margin-top: 18px;
 }
+
