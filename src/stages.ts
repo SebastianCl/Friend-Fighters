@@ -1,5 +1,9 @@
 /** Stage catalog: pure data shared by the menus, the renderer and the tests. */
-export type StageId = "neon-street" | "tropical-slide" | "club-fase-ii";
+export type StageId =
+  | "neon-street"
+  | "tropical-slide"
+  | "club-fase-ii"
+  | "finca-vane";
 
 export interface StageDefinition {
   id: StageId;
@@ -35,6 +39,15 @@ export const stages: readonly StageDefinition[] = [
     name: "FASE II",
     title: "Pista de baile entre luces",
     background: "/art/stages/club-fase-ii.webp",
+    width: 1280,
+    height: 720,
+    groundY: 612,
+  },
+  {
+    id: "finca-vane",
+    name: "FINCA VANE",
+    title: "Piscina entre montañas",
+    background: "/art/stages/finca-vane.webp",
     width: 1280,
     height: 720,
     groundY: 612,

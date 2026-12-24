@@ -16,9 +16,14 @@ describe("catálogo de escenarios", () => {
     expect(visualStage.groundY).toBe(defaultStage.groundY);
   });
 
-  it("ofrece los dos escenarios nuevos con ids únicos y fondos propios", () => {
+  it("ofrece cuatro escenarios con ids únicos y fondos propios", () => {
     const ids = stages.map((stage) => stage.id);
-    expect(ids).toEqual(["neon-street", "tropical-slide", "club-fase-ii"]);
+    expect(ids).toEqual([
+      "neon-street",
+      "tropical-slide",
+      "club-fase-ii",
+      "finca-vane",
+    ]);
     expect(new Set(ids).size).toBe(ids.length);
     expect(new Set(stages.map((stage) => stage.background)).size).toBe(
       stages.length,
@@ -33,6 +38,8 @@ describe("catálogo de escenarios", () => {
 
   it("resuelve ids guardados y vuelve al escenario por defecto si no existen", () => {
     expect(stageById("club-fase-ii").name).toBe("FASE II");
+    expect(stageById("finca-vane").name).toBe("FINCA VANE");
+    expect(isStageId("finca-vane")).toBe(true);
     expect(stageById("desconocido")).toBe(defaultStage);
     expect(stageById(null)).toBe(defaultStage);
     expect(isStageId("tropical-slide")).toBe(true);

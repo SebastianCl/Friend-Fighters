@@ -25,7 +25,7 @@ test("el escenario se elige antes de pelear, se aplica y se recuerda", async ({
 
   await page.getByRole("button", { name: "ENTRAR A PRÁCTICA" }).click();
   await expect(page.locator(".stage-selection")).toBeVisible();
-  await expect(page.locator("button[data-stage]")).toHaveCount(3);
+  await expect(page.locator("button[data-stage]")).toHaveCount(4);
   await expect(
     page.locator('button[data-stage="neon-street"]'),
   ).toHaveAttribute("aria-pressed", "true");
@@ -61,14 +61,29 @@ test("el escenario se elige antes de pelear, se aplica y se recuerda", async ({
   await expect(
     page.locator('button[data-stage="tropical-slide"]'),
   ).toHaveAttribute("aria-pressed", "true");
-  await page.getByRole("button", { name: "Elegir escenario FASE II" }).click();
+  await page.getByRole("button", { name: "Elegir escenario FINCA VANE" }).click();
   await page.getByRole("button", { name: "¡A PELEAR!" }).click();
   await expect(page.locator("canvas")).toHaveAttribute(
     "data-stage",
-    "club-fase-ii",
+    "finca-vane",
   );
-  expect(await backgroundOf(page)).toContain("/art/stages/club-fase-ii.webp");
-  await page.screenshot({ path: "test-results/stage-club-fight.png" });
+  expect(await backgroundOf(page)).toContain("/art/stages/finca-vane.webp");
+  expect(
+    await page.evaluate(async () => {
+      const image = new Image();
+      image.src = "/art/stages/finca-vane.webp";
+      await image.decode();
+      return image.naturalWidth > 0 && image.naturalHeight > 0;
+    }),
+  ).toBe(true);
+  await expect(page.locator("canvas")).toHaveAttribute(
+    "aria-label",
+    "Arena de combate en FINCA VANE",
+  );
+  await expect
+    .poll(() => page.evaluate(() => localStorage.getItem("ff-stage")))
+    .toBe("finca-vane");
+  await page.screenshot({ path: "test-results/stage-finca-vane-fight.png" });
   expect(errors).toEqual([]);
   expect(missing).toEqual([]);
 });
