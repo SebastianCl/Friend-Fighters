@@ -1,5 +1,6 @@
 import { defineConfig } from "vite";
 export default defineConfig({
+  base: "/Friend-Fighters/",
   server: { watch: { usePolling: true } },
   build: {
     rollupOptions: {
