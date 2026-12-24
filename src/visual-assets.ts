@@ -1,11 +1,7 @@
 import { defaultStage } from "./stages";
-import {
-  animationRegions,
-  type AnimationKey,
-  type AnimationRegion,
-} from "./animation";
+import { type AnimationKey, type AnimationRegion } from "./animation";
 
-export type CharacterId = "laura" | "sebastian" | "rata" | "mariana";
+export type CharacterId = "sebastian" | "rata" | "mariana";
 export type VisualSheetKey = AnimationRegion["sheet"];
 
 /** Visual-only contract. Coordinates are source pixels, independent of combat units. */
@@ -43,47 +39,6 @@ const grabRegions = (
       referenceHeight,
     };
   });
-
-const lauraAtlas = "/art/characters/laura/atlas.png";
-export const lauraRegions: readonly AnimationRegion[] = [
-  ...animationRegions,
-  ...(["grab-reach", "grab-hold", "grab-throw"] as const).map(
-    (key, i): AnimationRegion => {
-      const boundaries = [0, 700, 1300, 1942];
-      return {
-        key,
-        sheet: "grab",
-        x: boundaries[i],
-        y: 0,
-        width: boundaries[i + 1] - boundaries[i],
-        height: 809,
-        anchorX: Math.round((boundaries[i + 1] - boundaries[i]) / 2),
-        referenceHeight: 650,
-      };
-    },
-  ),
-];
-
-export const visualFighter: VisualCharacterAsset = {
-  id: "laura",
-  name: "LAURA",
-  title: "La primera contendiente",
-  sprite: "/art/characters/laura/guard.png",
-  portrait: "/art/characters/laura/portrait.png",
-  sheets: {
-    guard: lauraAtlas,
-    breathe: lauraAtlas,
-    motion: lauraAtlas,
-    air: lauraAtlas,
-    grab: "/art/characters/laura/grab-sheet.png",
-  },
-  regions: lauraRegions,
-  sourceSize: { width: 300, height: 320 },
-  visibleBounds: { left: 63, top: 31, right: 238, bottom: 310 },
-  groundAnchor: { x: 150, y: 310 },
-  displayHeight: 420,
-  facing: "right",
-};
 
 const sebastianAtlas = "/art/characters/sebastian/animation-atlas.png";
 const sebastianRegion = (
@@ -220,7 +175,6 @@ export const marianaRegions: readonly AnimationRegion[] = [
 ];
 
 export const visualCharacters: readonly VisualCharacterAsset[] = [
-  visualFighter,
   {
     id: "sebastian",
     name: "SEBASTIAN",
@@ -283,6 +237,8 @@ export const visualCharacters: readonly VisualCharacterAsset[] = [
   },
 ];
 
+export const visualFighter = visualCharacters[0];
+
 export function visualCharacter(id: CharacterId): VisualCharacterAsset {
   return visualCharacters.find((character) => character.id === id)!;
 }
@@ -291,7 +247,7 @@ export const visualStage = {
   id: defaultStage.id,
   name: "Distrito Neón",
   background: defaultStage.background,
-  reference: "/art/characters/laura/source-sheet.jpg",
+  reference: "/art/characters/sebastian/reference.jpg",
   width: defaultStage.width,
   height: defaultStage.height,
   groundY: defaultStage.groundY,

@@ -34,29 +34,6 @@ export interface AnimationRegion {
   anchorX: number;
   referenceHeight: number;
 }
-/** Laura's supplied 6 × 4 sheet, extracted into 300 × 320 transparent cells. */
-const lauraFrames: readonly [AnimationKey, number][] = [
-  ["guard", 1], ["breathe", 2], ["walk-a", 4], ["walk-b", 5],
-  ["rise", 7], ["land", 8], ["crouch", 10], ["block", 11],
-  ["hurt", 13], ["fall", 14], ["punch-wind", 15], ["punch-hit", 16],
-  ["kick-wind", 17], ["kick-hit", 18], ["low-punch", 19],
-  ["low-kick", 20], ["special-wind", 15], ["special-hit", 21],
-  ["air-punch", 22], ["air-kick", 23], ["low-special", 24],
-];
-export const animationRegions: AnimationRegion[] = lauraFrames.map(
-  ([key, frame]): AnimationRegion => ({
-    key,
-    sheet: key === "guard" ? "guard" : key === "breathe" ? "breathe" :
-      key.startsWith("air-") || key === "low-special" ? "air" : "motion",
-    x: ((frame - 1) % 6) * 300,
-    y: Math.floor((frame - 1) / 6) * 320,
-    width: 300,
-    height: 320,
-    anchorX: 150,
-    referenceHeight: 280,
-  }),
-);
-
 export function attackPhase(
   f: Fighter,
 ): "startup" | "active" | "recovery" | null {

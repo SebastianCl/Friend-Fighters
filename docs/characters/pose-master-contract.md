@@ -6,7 +6,6 @@ La semántica de las 24 poses base está aprobada. La geometría de sus futuras 
 
 - Identidad: los IDs base_01–base_24 permanecen estables; son la clave de unión entre documentos.
 - Arte: [pose-semantics.json](pose-semantics.json) contiene exclusivamente resourceId, label y reserve por pose. Los nombres corresponden literalmente a la aprobación de P03.
-- Uso del juego: [laura/engine-map.json](laura/engine-map.json) conserva las claves, fuentes y estados de uso de P02. Su enlace artisticCatalog solo permite consultar la semántica externa; no selecciona animaciones.
 
 Las reservas base_03, base_06, base_09 y base_12 siguen sin asignación. Una reserva no se elimina ni se convierte en un recurso obligatorio del motor por aparecer en el catálogo. No se ha creado una correspondencia automática con otros personajes ni cambiado los tres recursos grab.
 
@@ -72,6 +71,6 @@ La aprobación artística de P03 no aprueba pivotes, hitboxes, timings ni cambio
 
 ## Validación
 
-Ejecutar npm test y npm run build. Las pruebas de P03 verifican etiquetas, cobertura, reservas, separación del catálogo respecto al uso del motor y coherencia del contrato; P02 sigue contrastando las asignaciones reales. Los ejemplos numéricos en pruebas son fixtures sintéticos, nunca mediciones de Laura.
+Ejecutar npm test y npm run build. Las pruebas de P03 verifican etiquetas, cobertura, reservas, separación del catálogo respecto al uso del motor y coherencia del contrato; P02 sigue contrastando las asignaciones reales. Los ejemplos numéricos en pruebas son fixtures sintéticos, nunca mediciones de personajes.
 
 El contrato TypeScript está fuera del build del juego. Para comprobar sus tipos: `./node_modules/.bin/tsc --noEmit --strict --skipLibCheck --target ES2022 --module ESNext --moduleResolution Bundler docs/characters/pose-master-contract.ts`.

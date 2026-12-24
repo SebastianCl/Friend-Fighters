@@ -2,7 +2,7 @@
 // This does not decode artwork, infer landmarks, modify EXIF or export images.
 import { readFileSync, realpathSync } from "node:fs";
 import { resolve, relative, isAbsolute } from "node:path";
-import { sha256, repoPath } from "./laura/legacy-import-common.mjs";
+import { sha256, repoPath } from "./repository-utils.mjs";
 
 export function imageHeader(bytes) {
   if (
@@ -57,7 +57,7 @@ export function inspectAuthoringEvidence(evidence, evidenceDirectory = null) {
   else {
     if (!evidenceDirectory) return null;
     if (
-      evidence.location.collectionId !== "laura-user-references" ||
+      !evidence.location.collectionId ||
       /[\\/]/.test(evidence.location.path) ||
       [".", ".."].includes(evidence.location.path)
     )

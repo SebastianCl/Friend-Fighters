@@ -15,7 +15,7 @@ import {
 } from "../docs/characters/geometry-contract";
 import { createUnmeasuredPoseDraft } from "../docs/characters/pose-master-contract";
 
-// All annotation coordinates below are synthetic fixtures, NOT Laura measurements.
+// All annotation coordinates below are synthetic fixtures, not measurements of a real character.
 function annotations() {
   const draft = createUnmeasuredPoseDraft("base_01");
   draft.coordinateSpace = {

@@ -6,15 +6,6 @@ const output = new URL("source-inventory.json", import.meta.url);
 
 // Explicit paths make a missing source a failure instead of silently dropping it.
 const assets = [
-  ["laura", "base source", "public/art/characters/laura/source-sheet.jpg"],
-  [
-    "laura",
-    "grab source and runtime",
-    "public/art/characters/laura/grab-sheet.png",
-  ],
-  ["laura", "runtime derivative", "public/art/characters/laura/atlas.png"],
-  ["laura", "runtime derivative", "public/art/characters/laura/guard.png"],
-  ["laura", "runtime derivative", "public/art/characters/laura/portrait.png"],
   ["mariana", "base source", "public/art/characters/mariana/source-sheet.png"],
   [
     "mariana",
@@ -39,6 +30,11 @@ const assets = [
   ["sebastian", "base reference", "docs/characters/sebastian/reference.jpg"],
   [
     "sebastian",
+    "preview reference",
+    "public/art/characters/sebastian/reference.jpg",
+  ],
+  [
+    "sebastian",
     "runtime derivative",
     "public/art/characters/sebastian/animation-atlas.png",
   ],
@@ -51,11 +47,6 @@ const assets = [
 ];
 
 const comparisons = [
-  [
-    "laura base → atlas",
-    "public/art/characters/laura/source-sheet.jpg",
-    "public/art/characters/laura/atlas.png",
-  ],
   [
     "mariana base → atlas",
     "public/art/characters/mariana/source-sheet.png",
@@ -81,12 +72,6 @@ const comparisons = [
 // These names and dimensions come from docs/character-pipeline.md.
 // A local candidate is not a proven copy of an unavailable reference.
 const documentedReferences = [
-  [
-    "stripe_sheet_laura.png",
-    1199,
-    1312,
-    "public/art/characters/laura/source-sheet.jpg",
-  ],
   [
     "stripe_sheet_mariana.png",
     1024,
@@ -271,9 +256,6 @@ function renderMarkdown(inventory) {
     "",
     "## Hallazgos y límites",
     "",
-    "- Los JPG de Laura y Sebastián no contienen canal alfa; las hojas PNG declaran su modo de color en la tabla. La presencia de un canal alfa no prueba que haya píxeles transparentes: esto requiere una inspección de píxeles posterior.",
-    "- La hoja de agarre de Laura es tanto entrada visual disponible como asset cargado por el juego. Los PNG de `public/art/throws/` son las únicas hojas de agarre locales de los otros tres personajes; aquí no se les atribuye un original externo.",
-    "- No se pueden calcular hashes de los cuatro stripe_sheet_*.png citados ni demostrar que equivalgan a los candidatos locales. Laura y Sebastián tienen además distinta geometría declarada; Mariana y Rata comparten dimensiones declaradas, pero eso tampoco prueba equivalencia.",
     "- `public/art/characters/rata/portrait.svg` se excluye porque P01 inventaría fuentes PNG/JPG. La tabla tampoco asigna poses, recortes, pivotes ni equivalencias semánticas entre hojas; esas decisiones corresponden a P02 o tickets posteriores.",
     "",
   );

@@ -13,7 +13,7 @@ P05 formaliza la configuración del Character Pipeline. Los esquemas JSON de [sc
 
 El Character Spec no replica etiquetas de P03, datos de P04 ni claves de P02. Une contratos por ID y versión. P03 conserva las 24 etiquetas base; los tres IDs `grab_01`–`grab_03` son parte del conjunto global. `base_03`, `base_06`, `base_09` y `base_12` siguen siendo reservas: no se les asignan claves de motor, aunque pertenezcan al catálogo de 27 recursos. Las decisiones artísticas y la selección actual del motor continúan independientes.
 
-La configuración global aprobada es la única configuración persistente creada por P05. Los Character Specs y frames usados por las pruebas son **sintéticos y se construyen en memoria**. No se declara un Character Spec definitivo de Laura, Mariana, Rata o Sebastián.
+La configuración global aprobada es la única configuración persistente creada por P05. Los Character Specs y frames usados por las pruebas son **sintéticos y se construyen en memoria**. No se declara un Character Spec definitivo de Mariana, Rata o Sebastián.
 
 ## Versionado
 

@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import catalogue from "../docs/characters/pose-semantics.json";
-import engineMap from "../docs/characters/laura/engine-map.json";
+import engineMap from "./fixtures/character-authoring/engine-map.json";
 import {
   createUnmeasuredPoseDraft,
   landmarkNames,
@@ -56,7 +56,7 @@ describe("P03: catálogo artístico aprobado", () => {
     ).toEqual(["base_03", "base_06", "base_09", "base_12"]);
   });
 
-  it("vincula arte y motor por ID sin copiar claves del motor al catálogo", () => {
+  it("vincula arte y motor mediante un mapa de ejemplo por ID sin copiar claves del motor al catálogo", () => {
     expect(engineMap.artisticCatalog).toBe(
       "docs/characters/pose-semantics.json",
     );

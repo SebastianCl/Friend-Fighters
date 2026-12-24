@@ -2,7 +2,7 @@
 import Ajv from "ajv";
 import schema from "./schemas/character-authoring.schema.json";
 import approvalSchema from "./schemas/authoring-approval.schema.json";
-import type document from "./laura/character-authoring.json";
+import type document from "../../tests/fixtures/character-authoring/character-authoring.json";
 import {
   validateCharacterPackage,
   type ConfigResolver,
@@ -10,7 +10,7 @@ import {
 } from "./config-contract";
 import { validateBaseMovementTemplate } from "./base-movement-contract";
 import { validateGrabVisualTemplate } from "./grab-visual-contract";
-import type specDocument from "./laura/character-spec.json";
+import type specDocument from "../../tests/fixtures/character-authoring/character-spec.json";
 import semantics from "./pose-semantics.json";
 
 export interface AuthoringReference {
@@ -489,14 +489,6 @@ export function validateCharacterAuthoring(
       errors.push(`${c.id}: appearance requires approved design/adaptation`);
     if (data.appearance.excludedDecisionIds.includes(c.decisionId))
       errors.push(`${c.id}: excluded design cannot be included`);
-    if (
-      c.category === "accessory" &&
-      ["armlet", "scrunchie", "belt-chain"].includes(c.id) &&
-      c.laterality.status !== "unknown"
-    )
-      errors.push(`${c.id}: anatomical laterality remains unknown`);
-    if (["armlet", "scrunchie"].includes(c.id) && c.quantity !== 1)
-      errors.push(`${c.id}: exactly one approved accessory`);
     if (c.laterality.status === "unknown")
       pending.push(`${c.id}: anatomical laterality unknown`);
   }

@@ -6,7 +6,7 @@ import inventory from "../docs/characters/source-inventory.json";
 import semantics from "../docs/characters/pose-semantics.json";
 import geometry from "../docs/characters/geometry-profile.json";
 import frameSchema from "../docs/characters/schemas/frame.schema.json";
-import engineMap from "../docs/characters/laura/engine-map.json";
+import engineMap from "./fixtures/character-authoring/engine-map.json";
 import {
   contactSites,
   createUnmeasuredPoseDraft,
@@ -20,9 +20,9 @@ import {
 
 // Synthetic schema fixtures. Values below are never measurements or specs of a real character.
 const syntheticId = "fixture-actor";
-const sourceBase = "public/art/characters/laura/source-sheet.jpg";
-const sourceGrab = "public/art/characters/laura/grab-sheet.png";
-const sourceMaster = "public/art/characters/laura/guard.png";
+const sourceBase = "public/art/characters/sebastian/animation-atlas.png";
+const sourceGrab = "public/art/throws/sebastian.png";
+const sourceMaster = "public/art/characters/sebastian/portrait.png";
 const ids = [
   ...semantics.poses.map((pose) => pose.resourceId),
   ...global.grabResourceIds,

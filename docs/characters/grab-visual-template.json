@@ -6,11 +6,11 @@
   "references": {
     "global": {
       "path": "docs/characters/pipeline-config.json",
-      "sha256": "be3feb5e118f0f9598385cfd1c5b5e68c22a3980f0749e5aa18e8227864afc2d"
+      "sha256": "63e8babd256e18fbd5c9264811d94d212011cdee36f8952948c27190aa6ff7ed"
     },
     "semantics": {
       "path": "docs/characters/pose-semantics.json",
-      "sha256": "e050421ebafb05f1c983f9445895a4bb522b804e9a967df82992595af91b6359"
+      "sha256": "2ef785b5645e67ad9ebdc19d66de39af6fedac70a499fb922dc724d8dd31ea02"
     },
     "poseMaster": {
       "path": "docs/characters/pose-master-contract.ts",
@@ -22,15 +22,11 @@
     },
     "baseMovement": {
       "path": "docs/characters/base-movement-template.json",
-      "sha256": "41f212518050470f430701efc2463a61ba868c8fa73dfa8718b589166ba6984d"
+      "sha256": "fea65cd851b3cb6a2d8475157085cbff99263984e02f86e0fa5948b407a4ea29"
     },
     "handGestures": {
       "path": "docs/characters/schemas/interaction-hand-gestures.schema.json",
       "sha256": "a379ce11c5a3324cca5e87f4702654b62ee130e158f266502ca4a6007071af96"
-    },
-    "legacyGrab": {
-      "path": "docs/characters/laura/legacy-grab-manifest.json",
-      "sha256": "6c661f1e7fdf00d1fd17c1c903e8c641c23186620f3ce5429a4fb7a580053771"
     }
   },
   "referenceVersions": {
@@ -209,7 +205,9 @@
     {
       "resourceId": "grab_01",
       "meaning": "reach-attempt",
-      "conceptualPhases": ["attempt"],
+      "conceptualPhases": [
+        "attempt"
+      ],
       "activeContacts": [],
       "attacker": {
         "torso": "inclined-toward-target",
@@ -300,8 +298,15 @@
     {
       "resourceId": "grab_02",
       "meaning": "bilateral-upper-torso-hold",
-      "conceptualPhases": ["capture", "hold", "pre-release"],
-      "activeContacts": ["right_grip", "left_grip"],
+      "conceptualPhases": [
+        "capture",
+        "hold",
+        "pre-release"
+      ],
+      "activeContacts": [
+        "right_grip",
+        "left_grip"
+      ],
       "attacker": {
         "torso": "stable-facing-victim",
         "arms": "bilateral-grip-soft-elbows",
@@ -411,7 +416,10 @@
     {
       "resourceId": "grab_03",
       "meaning": "immediate-post-release-follow-through",
-      "conceptualPhases": ["release", "flight"],
+      "conceptualPhases": [
+        "release",
+        "flight"
+      ],
       "activeContacts": [],
       "attacker": {
         "torso": "forward-upward-follow-through",
@@ -599,7 +607,10 @@
   "legacyEvidence": {
     "authority": "P07-reference-only",
     "rootSeparationGameUnits": 100,
-    "throwBeforeReleaseTicks": [1, 3],
+    "throwBeforeReleaseTicks": [
+      1,
+      3
+    ],
     "attackHitProvesCapture": false,
     "simultaneousGrabMayShowHoldThrowWithoutCapture": true,
     "victimHold": {
@@ -617,12 +628,15 @@
       "700-600-642-by-809-cells",
       "alpha-derived-pivots",
       "legacy-scale",
-      "Laura-hand-proximity",
+      "legacy-hand-proximity",
       "absent-victim",
       "current-timing",
       "current-draw-order"
     ],
     "preserveAllAlphaGreaterThanZero": true,
-    "synchronizationTickets": ["P17", "P18"]
+    "synchronizationTickets": [
+      "P17",
+      "P18"
+    ]
   }
 }

@@ -1,0 +1,16 @@
+{
+  "schemaVersion": 1,
+  "characterId": "fixture-actor",
+  "geometryProfileId": "canonical-320x352-v1",
+  "resources": [
+    {
+      "resourceId": "grab_01"
+    },
+    {
+      "resourceId": "grab_02"
+    },
+    {
+      "resourceId": "grab_03"
+    }
+  ]
+}

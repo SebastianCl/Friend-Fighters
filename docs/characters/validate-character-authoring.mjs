@@ -4,10 +4,10 @@ import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { build } from "esbuild";
-import { repoPath, sha256 } from "./laura/legacy-import-common.mjs";
+import { repoPath, sha256 } from "./repository-utils.mjs";
 import { inspectAuthoringEvidence } from "./authoring-evidence-io.mjs";
 
-let authoringPath = "docs/characters/laura/character-authoring.json";
+let authoringPath = null;
 let evidenceDirectory = null;
 let requireEvidence = false;
 const args = process.argv.slice(2);
@@ -27,6 +27,8 @@ for (let i = 0; i < args.length; i++) {
     authoringPath = value;
   } else evidenceDirectory = resolve(value);
 }
+if (!authoringPath)
+  throw new Error("Specify --authoring with a character authoring document");
 const resolver = {
   readJson(path) {
     try {

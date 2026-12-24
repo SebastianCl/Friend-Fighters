@@ -182,7 +182,7 @@ export function makeArena(hooks: ArenaHooks) {
           );
           this.shadows.push(this.add.ellipse(0, 612, 190, 18, 0x08021a, 0.56));
           this.sprites.push(
-            this.add.image(0, 0, "laura-guard", "guard").setDepth(2),
+            this.add.image(0, 0, "sebastian-guard", "guard").setDepth(2),
           );
           this.markers.push(
             this.add

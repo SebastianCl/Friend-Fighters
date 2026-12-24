@@ -4,9 +4,9 @@ import { renderTournamentBracket } from "../src/tournament-view";
 import type { CharacterId } from "../src/visual-assets";
 
 const entries: { id: string; character: CharacterId }[] = [
-  { id: "JUGADOR 1", character: "laura" },
+  { id: "JUGADOR 1", character: "rata" },
   { id: "JUGADOR 2", character: "sebastian" },
-  { id: "JUGADOR 3", character: "laura" },
+  { id: "JUGADOR 3", character: "rata" },
   { id: "JUGADOR 4", character: "sebastian" },
 ];
 
@@ -19,7 +19,7 @@ describe("vista del torneo", () => {
     expect(markup).toContain('aria-label="FINAL"');
     expect(markup).toContain("JUGADOR 1");
     expect(markup).toContain("JUGADOR 4");
-    expect(markup).toContain("LAURA");
+    expect(markup).toContain("RATA");
     expect(markup).toContain("SEBASTIAN");
     expect(markup.match(/POR DEFINIR/g)).toHaveLength(3);
     expect(markup).not.toContain("tournament-slot-winner");
@@ -44,7 +44,7 @@ describe("vista del torneo", () => {
     tournament.recordWinner("JUGADOR 3");
     markup = renderTournamentBracket(tournament);
     expect(markup.match(/tournament-slot-winner/g)).toHaveLength(3);
-    expect(markup).toContain("<strong>JUGADOR 3 · LAURA</strong>");
+    expect(markup).toContain("<strong>JUGADOR 3 · RATA</strong>");
     expect(markup).not.toContain("POR DEFINIR");
     expect(markup).not.toContain('id="tournament-start"');
   });
@@ -66,7 +66,7 @@ describe("vista del torneo", () => {
 
   it("escapa IDs de participantes antes de insertarlos en HTML", () => {
     const tournament = createTournament([
-      { id: '<img src=x onerror="alert(1)">', character: "laura" as const },
+      { id: '<img src=x onerror="alert(1)">', character: "rata" as const },
       { id: "P2", character: "sebastian" as const },
     ]);
     expect(renderTournamentBracket(tournament)).toContain(

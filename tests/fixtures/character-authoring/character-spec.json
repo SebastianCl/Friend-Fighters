@@ -4,9 +4,9 @@
   "geometryProfileId": "canonical-320x352-v1",
   "status": "draft",
   "identity": {
-    "id": "laura",
-    "displayName": "Laura",
-    "revision": 2
+    "id": "fixture-actor",
+    "displayName": "Example",
+    "revision": 1
   },
   "review": {
     "status": "pending",
@@ -14,11 +14,11 @@
   },
   "sources": [
     {
-      "path": "public/art/characters/laura/source-sheet.jpg",
+      "path": "public/art/characters/sebastian/animation-atlas.png",
       "role": "legacy"
     },
     {
-      "path": "public/art/characters/laura/grab-sheet.png",
+      "path": "public/art/throws/sebastian.png",
       "role": "legacy"
     }
   ],
@@ -33,137 +33,137 @@
     {
       "id": "base_01",
       "status": "pending",
-      "framePath": "docs/characters/laura/legacy-frames/base_01.json"
+      "framePath": null
     },
     {
       "id": "base_02",
       "status": "pending",
-      "framePath": "docs/characters/laura/legacy-frames/base_02.json"
+      "framePath": null
     },
     {
       "id": "base_03",
       "status": "pending",
-      "framePath": "docs/characters/laura/legacy-frames/base_03.json"
+      "framePath": null
     },
     {
       "id": "base_04",
       "status": "pending",
-      "framePath": "docs/characters/laura/legacy-frames/base_04.json"
+      "framePath": null
     },
     {
       "id": "base_05",
       "status": "pending",
-      "framePath": "docs/characters/laura/legacy-frames/base_05.json"
+      "framePath": null
     },
     {
       "id": "base_06",
       "status": "pending",
-      "framePath": "docs/characters/laura/legacy-frames/base_06.json"
+      "framePath": null
     },
     {
       "id": "base_07",
       "status": "pending",
-      "framePath": "docs/characters/laura/legacy-frames/base_07.json"
+      "framePath": null
     },
     {
       "id": "base_08",
       "status": "pending",
-      "framePath": "docs/characters/laura/legacy-frames/base_08.json"
+      "framePath": null
     },
     {
       "id": "base_09",
       "status": "pending",
-      "framePath": "docs/characters/laura/legacy-frames/base_09.json"
+      "framePath": null
     },
     {
       "id": "base_10",
       "status": "pending",
-      "framePath": "docs/characters/laura/legacy-frames/base_10.json"
+      "framePath": null
     },
     {
       "id": "base_11",
       "status": "pending",
-      "framePath": "docs/characters/laura/legacy-frames/base_11.json"
+      "framePath": null
     },
     {
       "id": "base_12",
       "status": "pending",
-      "framePath": "docs/characters/laura/legacy-frames/base_12.json"
+      "framePath": null
     },
     {
       "id": "base_13",
       "status": "pending",
-      "framePath": "docs/characters/laura/legacy-frames/base_13.json"
+      "framePath": null
     },
     {
       "id": "base_14",
       "status": "pending",
-      "framePath": "docs/characters/laura/legacy-frames/base_14.json"
+      "framePath": null
     },
     {
       "id": "base_15",
       "status": "pending",
-      "framePath": "docs/characters/laura/legacy-frames/base_15.json"
+      "framePath": null
     },
     {
       "id": "base_16",
       "status": "pending",
-      "framePath": "docs/characters/laura/legacy-frames/base_16.json"
+      "framePath": null
     },
     {
       "id": "base_17",
       "status": "pending",
-      "framePath": "docs/characters/laura/legacy-frames/base_17.json"
+      "framePath": null
     },
     {
       "id": "base_18",
       "status": "pending",
-      "framePath": "docs/characters/laura/legacy-frames/base_18.json"
+      "framePath": null
     },
     {
       "id": "base_19",
       "status": "pending",
-      "framePath": "docs/characters/laura/legacy-frames/base_19.json"
+      "framePath": null
     },
     {
       "id": "base_20",
       "status": "pending",
-      "framePath": "docs/characters/laura/legacy-frames/base_20.json"
+      "framePath": null
     },
     {
       "id": "base_21",
       "status": "pending",
-      "framePath": "docs/characters/laura/legacy-frames/base_21.json"
+      "framePath": null
     },
     {
       "id": "base_22",
       "status": "pending",
-      "framePath": "docs/characters/laura/legacy-frames/base_22.json"
+      "framePath": null
     },
     {
       "id": "base_23",
       "status": "pending",
-      "framePath": "docs/characters/laura/legacy-frames/base_23.json"
+      "framePath": null
     },
     {
       "id": "base_24",
       "status": "pending",
-      "framePath": "docs/characters/laura/legacy-frames/base_24.json"
+      "framePath": null
     },
     {
       "id": "grab_01",
       "status": "pending",
-      "framePath": "docs/characters/laura/legacy-frames/grab_01.json"
+      "framePath": null
     },
     {
       "id": "grab_02",
       "status": "pending",
-      "framePath": "docs/characters/laura/legacy-frames/grab_02.json"
+      "framePath": null
     },
     {
       "id": "grab_03",
       "status": "pending",
-      "framePath": "docs/characters/laura/legacy-frames/grab_03.json"
+      "framePath": null
     }
   ]
 }

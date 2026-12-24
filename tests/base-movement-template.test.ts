@@ -35,13 +35,15 @@ const ref = (path: string) => ({
 });
 function fixture() {
   // An in-memory schema fixture referencing the real, unchanged P07 draft.
-  // This is never persisted as Laura's authoring instance; no anatomy is invented.
+  // This fixture contains no measured anatomy.
   return {
     schemaVersion: 1,
     instanceVersion: "1.0.0",
     status: "draft",
-    characterId: "laura",
-    characterSpec: ref("docs/characters/laura/character-spec.json"),
+    characterId: "fixture-actor",
+    characterSpec: ref(
+      "tests/fixtures/character-authoring/character-spec.json",
+    ),
     template: {
       ...ref("docs/characters/base-movement-template.json"),
       templateVersion: "1.0.0",

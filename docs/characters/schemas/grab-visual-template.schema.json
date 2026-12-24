@@ -46,7 +46,12 @@
       }
     },
     "separationOfConcerns": {
-      "const": ["anatomy", "pose", "visual-interaction", "mechanical-state"]
+      "const": [
+        "anatomy",
+        "pose",
+        "visual-interaction",
+        "mechanical-state"
+      ]
     },
     "roles": {
       "const": {
@@ -186,7 +191,10 @@
       "const": {
         "authority": "P07-reference-only",
         "rootSeparationGameUnits": 100,
-        "throwBeforeReleaseTicks": [1, 3],
+        "throwBeforeReleaseTicks": [
+          1,
+          3
+        ],
         "attackHitProvesCapture": false,
         "simultaneousGrabMayShowHoldThrowWithoutCapture": true,
         "victimHold": {
@@ -204,13 +212,16 @@
           "700-600-642-by-809-cells",
           "alpha-derived-pivots",
           "legacy-scale",
-          "Laura-hand-proximity",
+          "legacy-hand-proximity",
           "absent-victim",
           "current-timing",
           "current-draw-order"
         ],
         "preserveAllAlphaGreaterThanZero": true,
-        "synchronizationTickets": ["P17", "P18"]
+        "synchronizationTickets": [
+          "P17",
+          "P18"
+        ]
       }
     },
     "references": {
@@ -222,14 +233,16 @@
         "poseMaster",
         "geometry",
         "baseMovement",
-        "handGestures",
-        "legacyGrab"
+        "handGestures"
       ],
       "properties": {
         "global": {
           "type": "object",
           "additionalProperties": false,
-          "required": ["path", "sha256"],
+          "required": [
+            "path",
+            "sha256"
+          ],
           "properties": {
             "path": {
               "type": "string",
@@ -244,7 +257,10 @@
         "semantics": {
           "type": "object",
           "additionalProperties": false,
-          "required": ["path", "sha256"],
+          "required": [
+            "path",
+            "sha256"
+          ],
           "properties": {
             "path": {
               "type": "string",
@@ -259,7 +275,10 @@
         "poseMaster": {
           "type": "object",
           "additionalProperties": false,
-          "required": ["path", "sha256"],
+          "required": [
+            "path",
+            "sha256"
+          ],
           "properties": {
             "path": {
               "type": "string",
@@ -274,7 +293,10 @@
         "geometry": {
           "type": "object",
           "additionalProperties": false,
-          "required": ["path", "sha256"],
+          "required": [
+            "path",
+            "sha256"
+          ],
           "properties": {
             "path": {
               "type": "string",
@@ -289,7 +311,10 @@
         "baseMovement": {
           "type": "object",
           "additionalProperties": false,
-          "required": ["path", "sha256"],
+          "required": [
+            "path",
+            "sha256"
+          ],
           "properties": {
             "path": {
               "type": "string",
@@ -304,22 +329,10 @@
         "handGestures": {
           "type": "object",
           "additionalProperties": false,
-          "required": ["path", "sha256"],
-          "properties": {
-            "path": {
-              "type": "string",
-              "minLength": 1
-            },
-            "sha256": {
-              "type": "string",
-              "pattern": "^[a-f0-9]{64}$"
-            }
-          }
-        },
-        "legacyGrab": {
-          "type": "object",
-          "additionalProperties": false,
-          "required": ["path", "sha256"],
+          "required": [
+            "path",
+            "sha256"
+          ],
           "properties": {
             "path": {
               "type": "string",
@@ -352,7 +365,11 @@
         ],
         "properties": {
           "resourceId": {
-            "enum": ["grab_01", "grab_02", "grab_03"]
+            "enum": [
+              "grab_01",
+              "grab_02",
+              "grab_03"
+            ]
           },
           "meaning": {
             "type": "string",
@@ -403,7 +420,12 @@
                 "$ref": "https://fighter-friends.local/character-pipeline/interaction-hand-gestures-1.schema.json"
               },
               "supportLeg": {
-                "enum": ["left", "right", "both", "none"]
+                "enum": [
+                  "left",
+                  "right",
+                  "both",
+                  "none"
+                ]
               },
               "airborne": {
                 "type": "boolean"
@@ -413,14 +435,21 @@
                 "items": {
                   "type": "object",
                   "additionalProperties": false,
-                  "required": ["site", "surface", "supportsWeight"],
+                  "required": [
+                    "site",
+                    "surface",
+                    "supportsWeight"
+                  ],
                   "properties": {
                     "site": {
                       "type": "string",
                       "minLength": 1
                     },
                     "surface": {
-                      "enum": ["sole", "forefoot"]
+                      "enum": [
+                        "sole",
+                        "forefoot"
+                      ]
                     },
                     "supportsWeight": {
                       "type": "boolean"
@@ -484,7 +513,10 @@
           "criticalLandmarks": {
             "type": "object",
             "additionalProperties": false,
-            "required": ["attacker", "victim"],
+            "required": [
+              "attacker",
+              "victim"
+            ],
             "properties": {
               "attacker": {
                 "type": "array",
@@ -542,10 +574,16 @@
             "minLength": 1
           },
           "owner": {
-            "enum": ["attacker", "victim"]
+            "enum": [
+              "attacker",
+              "victim"
+            ]
           },
           "laterality": {
-            "enum": ["left", "right"]
+            "enum": [
+              "left",
+              "right"
+            ]
           },
           "region": {
             "enum": [
@@ -570,7 +608,10 @@
     "pairingCandidate": {
       "type": "object",
       "additionalProperties": false,
-      "required": ["status", "contacts"],
+      "required": [
+        "status",
+        "contacts"
+      ],
       "properties": {
         "status": {
           "const": "candidate-needs-dual-mannequin-review"
@@ -608,10 +649,16 @@
           "minLength": 1
         },
         "owner": {
-          "enum": ["attacker", "victim"]
+          "enum": [
+            "attacker",
+            "victim"
+          ]
         },
         "laterality": {
-          "enum": ["left", "right"]
+          "enum": [
+            "left",
+            "right"
+          ]
         },
         "surfaceId": {
           "type": "string",
@@ -628,7 +675,10 @@
             {
               "type": "object",
               "additionalProperties": false,
-              "required": ["x", "y"],
+              "required": [
+                "x",
+                "y"
+              ],
               "properties": {
                 "x": {
                   "type": "number"
@@ -648,7 +698,10 @@
             {
               "type": "object",
               "additionalProperties": false,
-              "required": ["x", "y"],
+              "required": [
+                "x",
+                "y"
+              ],
               "properties": {
                 "x": {
                   "type": "number"
@@ -668,7 +721,10 @@
             {
               "type": "object",
               "additionalProperties": false,
-              "required": ["path", "sha256"],
+              "required": [
+                "path",
+                "sha256"
+              ],
               "properties": {
                 "path": {
                   "type": "string",
@@ -683,15 +739,25 @@
           ]
         },
         "measurementStatus": {
-          "enum": ["pending", "authored", "measured"]
+          "enum": [
+            "pending",
+            "authored",
+            "measured"
+          ]
         },
         "review": {
           "type": "object",
           "additionalProperties": false,
-          "required": ["status", "reviewedBy"],
+          "required": [
+            "status",
+            "reviewedBy"
+          ],
           "properties": {
             "status": {
-              "enum": ["pending", "approved"]
+              "enum": [
+                "pending",
+                "approved"
+              ]
             },
             "reviewedBy": {
               "anyOf": [
@@ -711,7 +777,11 @@
     "contact": {
       "type": "object",
       "additionalProperties": false,
-      "required": ["id", "attackerAnchor", "victimAnchor"],
+      "required": [
+        "id",
+        "attackerAnchor",
+        "victimAnchor"
+      ],
       "properties": {
         "id": {
           "type": "string",
@@ -730,7 +800,10 @@
     "reference": {
       "type": "object",
       "additionalProperties": false,
-      "required": ["path", "sha256"],
+      "required": [
+        "path",
+        "sha256"
+      ],
       "properties": {
         "path": {
           "type": "string",

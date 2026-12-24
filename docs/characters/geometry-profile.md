@@ -14,7 +14,7 @@ Perfil aprobado para el Character Pipeline. [geometry-profile.json](geometry-pro
 | Densidad común         | 0.75 unidades del juego por píxel canónico                          |
 | Alfa                   | Conservar todo alfa > 0, incluidos agarres; sin limpieza automática |
 
-El origen normalizado es un valor derivado: `(160/320, 328/352)`, aproximadamente `(0.5, 0.93181818)`. No se mantiene una segunda configuración editable. La densidad es común a todos los personajes. No se define la estatura de Laura, Mariana, Rata o Sebastián ni una tolerancia porcentual anatómica: pertenecen al futuro Character Spec.
+El origen normalizado es un valor derivado: `(160/320, 328/352)`, aproximadamente `(0.5, 0.93181818)`. No se mantiene una segunda configuración editable. La densidad es común a todos los personajes. No se define la estatura de Mariana, Rata o Sebastián ni una tolerancia porcentual anatómica: pertenecen al futuro Character Spec.
 
 ## Espacios y transformación
 
@@ -57,7 +57,6 @@ La celda es un contenedor, no una altura objetivo. Un personaje o pose válidos 
 
 `measureAlpha` lee RGBA sin alterarlo y registra conteo y bounding box tanto para **alfa > 0** como para **alfa > 128**. El margen se comprueba contra alfa > 0. Una imagen únicamente semitransparente puede tener `gt128.bounds=null` sin estar vacía. El alfa informa renderizado, diagnóstico y validación; nunca calcula pivote, suelo, escala o landmarks.
 
-`geometry-diagnostics.mjs` lee las dos hojas runtime de Laura y comprueba hashes/dimensiones contra P01. Usa las regiones actuales del motor y la cuadrícula base legacy, incluyendo reservas. Emite JSON reproducible en stdout para los 27 recursos, sin escribir assets ni normalizarlos. Sus coordenadas son **legacy**, no certificación de cumplimiento canónico ni manifiesto de recortes fuente para P05.
 
 ## Tolerancias provisionales y validación
 
@@ -76,10 +75,6 @@ Las comprobaciones se aplican a futuros frames canónicos. No se exige que los P
 
 ## Evidencia y sistema actual conservado
 
-- Laura base: atlas 1800×1280, 24 celdas de 300×320; envolvente alfa `[24,26] → [277,310]`. La extracción centra cada silueta y coloca su borde inferior en 310, incluidas aéreas/tumbada.
-- Laura grab: hoja 1942×809; regiones de 700, 600 y 642 px de ancho, alto 809. Bounding boxes alfa >128: `[59,159,674,759]`, `[31,163,497,759]`, `[51,96,612,754]`.
-- Alfa >0 grab: `[0,21,700,787]`, `[1,25,584,765]`, `[17,19,622,783]`. Estos límites justifican conservar margen adicional; no son contactos anatómicos.
-- Con las escalas legacy y el factor de comparación 280/650 para agarres, la envolvente de los 27 recursos en el perfil aprobado sería aproximadamente `[9.23,10.09] → [310.77,340.49]`. Es evidencia geométrica, no autorización para remuestrear ni una plantilla medida.
 - El renderer sigue con `unit=2`, `fighterHeight=420`, escalas `420/referenceHeight`, `footY` calculado por alfa >128 y mirror mediante escala X negativa. `groundAnchor` sigue participando solo en la preview estática.
 - El clamp horizontal de `fall`, la caída visual adicional en KO, el indicador nominal `RenderedHeight`, selección de animaciones y geometría mecánica permanecen intactos. La migración del renderer pertenece a **P15**.
 
@@ -87,7 +82,6 @@ Las comprobaciones se aplican a futuros frames canónicos. No se exige que los P
 
 ```sh
 node docs/characters/inventory-sources.mjs --check
-node docs/characters/geometry-diagnostics.mjs
 npm test
 ./node_modules/.bin/tsc --noEmit --strict --skipLibCheck --target ES2022 --module ESNext --moduleResolution Bundler --resolveJsonModule docs/characters/pose-master-contract.ts docs/characters/geometry-contract.ts
 npm run build

@@ -1,0 +1,64 @@
+{
+  "schemaVersion": 1,
+  "id": "synthetic-design-approval",
+  "origin": "explicit-user-instruction-in-task",
+  "reviewedBy": "fixture-reviewer",
+  "scope": "design-only",
+  "subjects": [
+    {
+      "id": "fixture-decision-0",
+      "kind": "design-decision",
+      "selection": "synthetic-choice-0"
+    },
+    {
+      "id": "fixture-decision-1",
+      "kind": "design-decision",
+      "selection": "synthetic-choice-1"
+    },
+    {
+      "id": "fixture-decision-2",
+      "kind": "design-decision",
+      "selection": "synthetic-choice-2"
+    },
+    {
+      "id": "fixture-decision-3",
+      "kind": "design-decision",
+      "selection": "synthetic-choice-3"
+    },
+    {
+      "id": "fixture-decision-4",
+      "kind": "design-decision",
+      "selection": "synthetic-choice-4"
+    },
+    {
+      "id": "fixture-decision-5",
+      "kind": "design-decision",
+      "selection": "synthetic-choice-5"
+    },
+    {
+      "id": "fixture-decision-6",
+      "kind": "design-decision",
+      "selection": "synthetic-choice-6"
+    },
+    {
+      "id": "fixture-decision-7",
+      "kind": "design-decision",
+      "selection": "synthetic-choice-7"
+    },
+    {
+      "id": "fixture-adaptation-0",
+      "kind": "adaptation",
+      "selection": "synthetic-choice-16"
+    }
+  ],
+  "excludes": [
+    "facial-likeness",
+    "master-reference",
+    "numeric-anatomy",
+    "canonical-geometry",
+    "palette-swatches",
+    "anatomical-laterality",
+    "production-readiness"
+  ],
+  "recordNote": "Synthetic test fixture."
+}

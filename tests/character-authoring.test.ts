@@ -12,7 +12,7 @@ import {
 import { tmpdir } from "node:os";
 import { resolve } from "node:path";
 import { execFileSync, spawnSync } from "node:child_process";
-import document from "../docs/characters/laura/character-authoring.json";
+import document from "./fixtures/character-authoring/character-authoring.json";
 import {
   validateCharacterAuthoring,
   masterViewIds,
@@ -60,7 +60,7 @@ const resolver: AuthoringResolver = {
 };
 const validate = (data: unknown = fixture(), sourceResolver = resolver) =>
   validateCharacterAuthoring(data, sourceResolver);
-// Synthetic visible points only; these are not measurements of Laura.
+// Synthetic visible points only; these are not measurements of a real character.
 function measuredFixture(): CharacterAuthoring {
   const data = fixture();
   const measurement: ObservedMeasurement = {
@@ -97,14 +97,14 @@ function measuredFixture(): CharacterAuthoring {
 }
 function revisedSpec(
   mutator: (
-    spec: typeof import("../docs/characters/laura/character-spec.json"),
+    spec: typeof import("./fixtures/character-authoring/character-spec.json"),
   ) => void,
 ) {
   const data = fixture();
   const path = data.contracts.characterSpec.path;
   const spec = structuredClone(
     resolver.readJson(path),
-  ) as typeof import("../docs/characters/laura/character-spec.json");
+  ) as typeof import("./fixtures/character-authoring/character-spec.json");
   mutator(spec);
   const hash = sha(JSON.stringify(spec));
   data.contracts.characterSpec.sha256 = hash;
@@ -125,7 +125,9 @@ describe("P10 documentary character authoring", () => {
     expect(
       document.designDecisions.filter((c) => c.status === "approved"),
     ).toHaveLength(8);
-    expect(document.adaptations.map((c) => c.id)).toEqual(["light-sneakers"]);
+    expect(document.adaptations.map((c) => c.id)).toEqual([
+      "fixture-adaptation-0",
+    ]);
     expect(document.masterReference.views.map((v) => v.id)).toEqual(
       masterViewIds,
     );
@@ -272,11 +274,6 @@ describe("P10 documentary character authoring", () => {
       "anatomical screen inference",
       (d) => (d.appearance.components[5].laterality.anatomicalSide = "left"),
     ],
-    [
-      "scrunchie side ignored",
-      (d) => (d.appearance.components[6].laterality.status = "not-applicable"),
-    ],
-    ["two bracelets", (d) => (d.appearance.components[5].quantity = 2)],
     [
       "numeric palette",
       (d) => (d.palette.families[0].canonicalColor = "#ffffff"),
@@ -473,7 +470,8 @@ describe("P10 documentary character authoring", () => {
         },
       ],
       excludes: [],
-      recordNote: "Synthetic approval fixture, never approval of Laura",
+      recordNote:
+        "Synthetic approval fixture, never approval of a real character",
     };
     const approvalHash = sha(JSON.stringify(approval));
     const prev = r;
@@ -506,8 +504,8 @@ describe("P10 documentary character authoring", () => {
     });
     const grab = document.evidence.find((e) => e.id === "legacy-grab")!;
     expect(imageHeader(readFileSync(grab.location.path))).toEqual({
-      width: 1942,
-      height: 809,
+      width: grab.width,
+      height: grab.height,
       format: "PNG",
     });
     expect(() => imageHeader(Buffer.from("not an image"))).toThrow();
@@ -519,7 +517,7 @@ describe("P10 documentary character authoring", () => {
       const external = structuredClone(e);
       external.location = {
         kind: "external-file",
-        collectionId: "laura-user-references",
+        collectionId: "synthetic-references",
         path: "fixture.bin",
       };
       cpSync(e.location.path, resolve(dir, "fixture.bin"));
@@ -533,11 +531,17 @@ describe("P10 documentary character authoring", () => {
     }
   });
   it("runs the portable CLI and fails a strict audit without external originals", () => {
-    const before = fileHash("docs/characters/laura/character-authoring.json");
+    const before = fileHash(
+      "tests/fixtures/character-authoring/character-authoring.json",
+    );
     const r = JSON.parse(
       execFileSync(
         "node",
-        ["docs/characters/validate-character-authoring.mjs"],
+        [
+          "docs/characters/validate-character-authoring.mjs",
+          "--authoring",
+          "tests/fixtures/character-authoring/character-authoring.json",
+        ],
         { encoding: "utf8" },
       ),
     );
@@ -547,71 +551,16 @@ describe("P10 documentary character authoring", () => {
       "node",
       [
         "docs/characters/validate-character-authoring.mjs",
+        "--authoring",
+        "tests/fixtures/character-authoring/character-authoring.json",
         "--require-evidence",
       ],
       { encoding: "utf8" },
     );
     expect(missing.status).toBe(1);
     expect(JSON.parse(missing.stdout).errors).toHaveLength(6);
-    expect(fileHash("docs/characters/laura/character-authoring.json")).toBe(
-      before,
-    );
+    expect(
+      fileHash("tests/fixtures/character-authoring/character-authoring.json"),
+    ).toBe(before);
   });
-
-  it("preserves P10, P05 and production during real P06/P07 writes in an isolated temporary repository", () => {
-    const dir = mkdtempSync(resolve(tmpdir(), "p10-reimport-"));
-    try {
-      cpSync("docs/characters", resolve(dir, "docs/characters"), {
-        recursive: true,
-      });
-      cpSync(
-        "public/art/characters/laura",
-        resolve(dir, "public/art/characters/laura"),
-        { recursive: true },
-      );
-      cpSync("src", resolve(dir, "src"), { recursive: true });
-      cpSync("package.json", resolve(dir, "package.json"));
-      // "junction" needs no elevated privileges on Windows; POSIX ignores the type.
-      symlinkSync(
-        resolve("node_modules"),
-        resolve(dir, "node_modules"),
-        "junction",
-      );
-      const paths = [
-        "docs/characters/laura/character-authoring.json",
-        "docs/characters/laura/p10-design-approval.json",
-        "docs/characters/laura/character-spec.json",
-        ...[
-          "source-sheet.jpg",
-          "atlas.png",
-          "guard.png",
-          "portrait.png",
-          "grab-sheet.png",
-        ].map((p) => `public/art/characters/laura/${p}`),
-      ];
-      const before = paths.map((p) => fileHash(resolve(dir, p)));
-      for (const name of ["base", "grab"]) {
-        const r = JSON.parse(
-          execFileSync(
-            "node",
-            [`docs/characters/laura/import-legacy-${name}.mjs`],
-            { cwd: dir, encoding: "utf8" },
-          ),
-        );
-        expect(r.errors).toEqual([]);
-        expect(paths.map((p) => fileHash(resolve(dir, p)))).toEqual(before);
-      }
-      const r = JSON.parse(
-        execFileSync(
-          "node",
-          ["docs/characters/validate-character-authoring.mjs"],
-          { cwd: dir, encoding: "utf8" },
-        ),
-      );
-      expect(r.errors).toEqual([]);
-      expect(r.productionReady).toBe(false);
-    } finally {
-      rmSync(dir, { recursive: true, force: true });
-    }
-  }, 60000);
 });

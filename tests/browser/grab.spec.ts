@@ -1,6 +1,6 @@
 import { expect, test } from "@playwright/test";
 
-for (const character of ["laura", "sebastian", "rata", "mariana"] as const) {
+for (const character of ["sebastian", "rata", "mariana"] as const) {
   test(`agarre aéreo de ${character}, pausa y aterrizaje`, async ({ page }) => {
     await page.goto("/");
     await expect(page.locator("#app")).toHaveAttribute("data-ready", "true");

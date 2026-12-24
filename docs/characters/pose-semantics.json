@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "status": "approved",
   "meaning": "artistic-semantics-only",
-  "referenceCharacter": "laura",
+  "referenceCharacter": null,
   "poses": [
     {
       "resourceId": "base_01",

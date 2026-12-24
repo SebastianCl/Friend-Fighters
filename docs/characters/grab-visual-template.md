@@ -9,7 +9,7 @@ han generado imágenes, modificado sprites ni corregido la sincronización legac
 
 - `grab-visual-template.json`: plantilla global `schemaVersion: 1`,
   `templateVersion: 1.0.0`, estado `structure-approved`. Referencia mediante hash
-  P03 (semántica y contrato de landmarks), P04, P05, P08 y la evidencia P07.
+  P03 (semántica y contrato de landmarks), P04, P05 y P08.
 - `schemas/grab-visual-template.schema.json`: esquema cerrado. Mantiene explícitas
   versiones compatibles y políticas; el validador TypeScript comprueba además
   coherencia entre identidades, manos, apoyos, contactos y fases.
@@ -225,10 +225,7 @@ Compatibilidad legacy, no autoridad artística:
 - `attack.hit` no prueba capture: los agarres simultáneos pueden mostrar hold y
   throw sin vínculo efectivo.
 
-P07 conserva fuente, hash, recortes, tamaños `700/600/642×809`, pivotes históricos,
-escala y alfa de Laura. Es evidencia referenciada, no un estándar. No se heredan
-pivotes por alfa, proximidad de manos, ausencia de víctima, escala, timing ni orden
-de dibujo. Se conserva todo `alpha>0`; no se limpia ni reexporta ningún asset.
+Los recursos legacy son evidencia, no un estándar. No se heredan pivotes por alfa, proximidad de manos, escala o timing.
 
 P17/P18 deberán consumir identidad de interacción/ataque y roles, confirmación y
 tick de capture, release, impact, motivo de cancelación, roots/facing finales,
@@ -251,7 +248,7 @@ con código distinto de cero si hay errores o incompatibilidades. Siempre inform
 `productionReady: false`: P09 no publica paquetes ni aprueba personajes.
 
 Las pruebas incluyen fixtures válidos e inválidos, geometría sintética (nunca
-medidas reales de Laura), mirror, errores independientes, layering y ausencia de
+medidas reales de personajes), mirror, errores independientes, layering y ausencia de
 mutaciones en inputs/archivos. Los valores numéricos sintéticos de pruebas no son
 tolerancias o proporciones aprobadas del pipeline.
 

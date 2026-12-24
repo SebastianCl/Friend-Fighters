@@ -6,4 +6,4 @@ Se activa con C para el jugador 1, M para el jugador 2 o RB/R1 en mando. Las tec
 
 ## Arte
 
-Las hojas PNG transparentes de Sebastian, Rata y Mariana están en `public/art/throws/`. La hoja nueva de Laura está en `public/art/characters/laura/grab-sheet.png`, generada con ImageGen integrado a partir de la hoja enviada por el usuario. Cada hoja contiene, de izquierda a derecha, alcance, sujeción y lanzamiento, con la misma línea de suelo. Prompt de producción: «Conserva el aspecto, ropa, proporciones y estilo del personaje de referencia; crea tres figuras completas mirando a la derecha: mano extendida para agarrar, postura firme sujetando a un rival invisible y lanzamiento ascendente hacia delante. Fondo transparente, columnas separadas, sin texto ni otro personaje». Los recortes y anclajes se definen en `src/visual-assets.ts`.
+Las hojas PNG transparentes de Sebastian, Rata y Mariana están en `public/art/throws/`. Cada hoja contiene alcance, sujeción y lanzamiento; los recortes y anclajes se definen en `src/visual-assets.ts`.

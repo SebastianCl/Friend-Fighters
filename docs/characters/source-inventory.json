@@ -16,76 +16,6 @@
       "transparencyChunk": false
     },
     {
-      "character": "laura",
-      "role": "runtime derivative",
-      "path": "public/art/characters/laura/atlas.png",
-      "bytes": 1539078,
-      "sha256": "5e3315b2a83747cfddbf28bc3ec381499eaed52328845e535b204156d99f50d7",
-      "format": "PNG",
-      "width": 1800,
-      "height": 1280,
-      "bitDepth": 8,
-      "colorMode": "RGBA",
-      "alphaChannel": true,
-      "transparencyChunk": false
-    },
-    {
-      "character": "laura",
-      "role": "grab source and runtime",
-      "path": "public/art/characters/laura/grab-sheet.png",
-      "bytes": 1029156,
-      "sha256": "427744ee147151b0a41a624b77909f8fce77fef6b5702ff229e701a216303159",
-      "format": "PNG",
-      "width": 1942,
-      "height": 809,
-      "bitDepth": 8,
-      "colorMode": "RGBA",
-      "alphaChannel": true,
-      "transparencyChunk": false
-    },
-    {
-      "character": "laura",
-      "role": "runtime derivative",
-      "path": "public/art/characters/laura/guard.png",
-      "bytes": 72971,
-      "sha256": "3e2280245cf33fc34388cca29534035efb57e5eb566aa8a7feec1cad819ca2be",
-      "format": "PNG",
-      "width": 300,
-      "height": 320,
-      "bitDepth": 8,
-      "colorMode": "RGBA",
-      "alphaChannel": true,
-      "transparencyChunk": false
-    },
-    {
-      "character": "laura",
-      "role": "runtime derivative",
-      "path": "public/art/characters/laura/portrait.png",
-      "bytes": 129507,
-      "sha256": "c9e8c5e0c647567a694b933d0e8451c039dba2a812046dc39763dbed20ca985b",
-      "format": "PNG",
-      "width": 320,
-      "height": 320,
-      "bitDepth": 8,
-      "colorMode": "RGBA",
-      "alphaChannel": true,
-      "transparencyChunk": false
-    },
-    {
-      "character": "laura",
-      "role": "base source",
-      "path": "public/art/characters/laura/source-sheet.jpg",
-      "bytes": 330256,
-      "sha256": "f89f959a8c7c1409dce4469b08414e7d37dda61ddf80f8f1c32b02ed72509dea",
-      "format": "JPEG",
-      "width": 1169,
-      "height": 1280,
-      "bitDepth": 8,
-      "colorMode": "3 components",
-      "alphaChannel": false,
-      "transparencyChunk": false
-    },
-    {
       "character": "mariana",
       "role": "runtime derivative",
       "path": "public/art/characters/mariana/animation-atlas.png",
@@ -212,6 +142,20 @@
       "transparencyChunk": false
     },
     {
+      "character": "sebastian",
+      "role": "preview reference",
+      "path": "public/art/characters/sebastian/reference.jpg",
+      "bytes": 507235,
+      "sha256": "d5039e66dc627fb780babb5933ede9fee2eb60e36ebe27cb3cf7d945daf902d4",
+      "format": "JPEG",
+      "width": 928,
+      "height": 1149,
+      "bitDepth": 8,
+      "colorMode": "3 components",
+      "alphaChannel": false,
+      "transparencyChunk": false
+    },
+    {
       "character": "mariana",
       "role": "grab runtime source",
       "path": "public/art/throws/mariana.png",
@@ -256,17 +200,6 @@
   ],
   "documentedReferences": [
     {
-      "name": "stripe_sheet_laura.png",
-      "documentedWidth": 1199,
-      "documentedHeight": 1312,
-      "localPath": "public/art/characters/laura/source-sheet.jpg",
-      "localFormat": "JPEG",
-      "localWidth": 1169,
-      "localHeight": 1280,
-      "widthDifference": -30,
-      "heightDifference": -32
-    },
-    {
       "name": "stripe_sheet_mariana.png",
       "documentedWidth": 1024,
       "documentedHeight": 1536,
@@ -301,15 +234,6 @@
     }
   ],
   "comparisons": [
-    {
-      "label": "laura base → atlas",
-      "sourcePath": "public/art/characters/laura/source-sheet.jpg",
-      "targetPath": "public/art/characters/laura/atlas.png",
-      "identicalBytes": false,
-      "formatDifference": "JPEG → PNG",
-      "byteDifference": 1208822,
-      "dimensionDifference": "1169 × 1280 → 1800 × 1280"
-    },
     {
       "label": "mariana base → atlas",
       "sourcePath": "public/art/characters/mariana/source-sheet.png",

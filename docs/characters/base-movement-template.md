@@ -2,8 +2,7 @@
 
 P08 fija relaciones corporales, intención y apoyos para los 24 `base_XX`.
 La anatomía, estatura y proporciones pertenecen al Character Spec; las coordenadas
-finales pertenecen a una instancia de personaje. Laura legacy es evidencia
-histórica, no una plantilla anatómica ni geométrica universal.
+finales pertenecen a una instancia de personaje. Los recursos legacy no son una plantilla anatómica ni geométrica universal.
 
 ## Documentos y fuentes de verdad
 
@@ -17,7 +16,7 @@ histórica, no una plantilla anatómica ni geométrica universal.
   explícitamente versionada**, `instanceVersion: 1.0.0`, para datos de autoría por
   personaje. Referencia con SHA-256 el Character Spec P05 y esta plantilla;
   declara variante lateral y `neutralPelvisReference`. No incrusta ni modifica
-  el Character Spec y no se ha creado una instancia real de Laura.
+  el Character Spec.
 - P03 sigue siendo la única autoridad para etiquetas y reservas: la unión es por
   `resourceId`. P04 sigue siendo la autoridad geométrica. Las referencias a P03,
   P04 y la configuración global P05 incluyen path, versión y SHA-256; deben
@@ -171,7 +170,7 @@ que desborde la celda se informa para revisión; no se reduce silenciosamente.
 
 Deriva de `Character proportions + Base Movement Template`. Requiere proporciones,
 estatura y referencia de pelvis del personaje; no contiene un cuerpo humano de
-medidas universales ni utiliza la altura/bounds de Laura. Longitudes de segmentos
+medidas universales ni utiliza la altura o los límites de un personaje específico. Longitudes de segmentos
 y volúmenes se conservan entre sus 24 poses. El maniquí neutral omite ropa,
 peinado, rasgos de identidad y textura; conserva las proporciones de **ese**
 personaje. La Master Character Reference mantiene la identidad en la generación.

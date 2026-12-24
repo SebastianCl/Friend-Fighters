@@ -54,7 +54,7 @@ const inputs = new Inputs();
 const menuNavigation = new MenuNavigation(() => inputs.menuFrame());
 let overlayCancel: (() => void) | null = null;
 let combat: CombatState = new Combat(),
-  chosen: [CharacterId, CharacterId] = ["laura", "sebastian"],
+  chosen: [CharacterId, CharacterId] = ["sebastian", "rata"],
   screen:
     | "menu"
     | "select"
@@ -359,7 +359,7 @@ function menu() {
   inputs.suspended = true;
   inputs.clear();
   combat = new Combat();
-  chosen = ["laura", "sebastian"];
+  chosen = ["sebastian", "rata"];
   tournamentFight = false;
   opponentControl = "PLAYER";
   cpuController = null;

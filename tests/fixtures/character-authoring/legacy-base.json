@@ -1,0 +1,79 @@
+{
+  "schemaVersion": 1,
+  "characterId": "fixture-actor",
+  "geometryProfileId": "canonical-320x352-v1",
+  "resources": [
+    {
+      "resourceId": "base_01"
+    },
+    {
+      "resourceId": "base_02"
+    },
+    {
+      "resourceId": "base_03"
+    },
+    {
+      "resourceId": "base_04"
+    },
+    {
+      "resourceId": "base_05"
+    },
+    {
+      "resourceId": "base_06"
+    },
+    {
+      "resourceId": "base_07"
+    },
+    {
+      "resourceId": "base_08"
+    },
+    {
+      "resourceId": "base_09"
+    },
+    {
+      "resourceId": "base_10"
+    },
+    {
+      "resourceId": "base_11"
+    },
+    {
+      "resourceId": "base_12"
+    },
+    {
+      "resourceId": "base_13"
+    },
+    {
+      "resourceId": "base_14"
+    },
+    {
+      "resourceId": "base_15"
+    },
+    {
+      "resourceId": "base_16"
+    },
+    {
+      "resourceId": "base_17"
+    },
+    {
+      "resourceId": "base_18"
+    },
+    {
+      "resourceId": "base_19"
+    },
+    {
+      "resourceId": "base_20"
+    },
+    {
+      "resourceId": "base_21"
+    },
+    {
+      "resourceId": "base_22"
+    },
+    {
+      "resourceId": "base_23"
+    },
+    {
+      "resourceId": "base_24"
+    }
+  ]
+}

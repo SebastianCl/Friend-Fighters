@@ -465,7 +465,7 @@ export function validateBaseMovementTemplate(
     if (s.direction !== direction) fail("direction contradicts intention");
 
     // Adapt structural assertions to P03 with null positions. This is NOT a
-    // measured character frame, nor a confirmation of Laura's anatomical sides.
+    // measured character frame, nor a confirmation of any character's anatomical sides.
     const draft = createUnmeasuredPoseDraft(scope);
     draft.attributes = {
       ...draft.attributes,

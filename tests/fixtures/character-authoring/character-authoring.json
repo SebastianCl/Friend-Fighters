@@ -2,15 +2,15 @@
   "schemaVersion": 1,
   "authoringVersion": "1.0.0",
   "status": "draft",
-  "characterId": "laura",
+  "characterId": "fixture-actor",
   "contracts": {
     "global": {
       "path": "docs/characters/pipeline-config.json",
-      "sha256": "be3feb5e118f0f9598385cfd1c5b5e68c22a3980f0749e5aa18e8227864afc2d"
+      "sha256": "63e8babd256e18fbd5c9264811d94d212011cdee36f8952948c27190aa6ff7ed"
     },
     "characterSpec": {
-      "path": "docs/characters/laura/character-spec.json",
-      "sha256": "d76b3488db44c330123af79f5446a9fde0a4cd434ffde5c674562bba6e9b466c"
+      "path": "tests/fixtures/character-authoring/character-spec.json",
+      "sha256": "fbd6f390ac10c9485e43db87027d2ea2386ff425553b7c51e5d18d266f2fab88"
     },
     "poseLandmarks": {
       "path": "docs/characters/pose-master-contract.ts",
@@ -18,23 +18,23 @@
     },
     "movementTemplate": {
       "path": "docs/characters/base-movement-template.json",
-      "sha256": "41f212518050470f430701efc2463a61ba868c8fa73dfa8718b589166ba6984d"
+      "sha256": "fea65cd851b3cb6a2d8475157085cbff99263984e02f86e0fa5948b407a4ea29"
     },
     "grabTemplate": {
       "path": "docs/characters/grab-visual-template.json",
-      "sha256": "f45fe426338ad3cfe9fd9098ab231e2bc35c0af71204018827379739af4fcc0a"
+      "sha256": "875f256c9b60d8de9430654059213ec8b402790c168430f2d2b82fe336310ecc"
     },
     "legacyBase": {
-      "path": "docs/characters/laura/legacy-base-manifest.json",
-      "sha256": "8911647db78fc0fd808512ec569fc2b018d45de3313d664f6beedbf556f2b7cd"
+      "path": "tests/fixtures/character-authoring/legacy-base.json",
+      "sha256": "d2707e8c38d95aa3158aa1bb66270612fee23a0e791148040d40b1bd5a84c3e6"
     },
     "legacyGrab": {
-      "path": "docs/characters/laura/legacy-grab-manifest.json",
-      "sha256": "6c661f1e7fdf00d1fd17c1c903e8c641c23186620f3ce5429a4fb7a580053771"
+      "path": "tests/fixtures/character-authoring/legacy-grab.json",
+      "sha256": "e1032aad574e97343e055a93c2188ed0bab0532ffd1b7f8efe5bee2c5f2cfd5a"
     },
     "engineMap": {
-      "path": "docs/characters/laura/engine-map.json",
-      "sha256": "3c4808d075848fca755a8da97eb8fc9a38778995a7eff047780b9fad1e2bdd56"
+      "path": "tests/fixtures/character-authoring/engine-map.json",
+      "sha256": "1a6729a46e518d29223abde97a0107b4f6fd01cb3c689326272ba01c088b7f5d"
     }
   },
   "authority": [
@@ -51,19 +51,19 @@
       "designUse": "primary",
       "location": {
         "kind": "external-file",
-        "collectionId": "laura-user-references",
-        "path": "WhatsApp Image 2026-09-22 at 10.57.25 PM (1).jpeg"
+        "collectionId": "synthetic-references",
+        "path": "F1.jpg"
       },
-      "sha256": "f97fbb3c1b595c4aa00b318c4d2e56bd0696d483610963f776e5948f7e22f07e",
-      "width": 854,
-      "height": 1280,
+      "sha256": "deae2d4d75857c1081f113bcfc950dca567dd5a2e14e6ac8fb8e5785ff4dd5ec",
+      "width": 100,
+      "height": 100,
       "format": "JPEG",
       "provenance": {
         "origin": "user-supplied-reference-file",
         "cameraOriginal": "unverified",
         "captureDate": null,
         "photographicMirror": "unknown",
-        "notes": "Archivo aportado por el usuario como referencia en esta tarea. El nombre no prueba fecha de captura ni original de cámara. Diseño principal: conjunto, rizos y accesorios."
+        "notes": "Synthetic fixture."
       },
       "permittedUses": [
         "facial-identity",
@@ -73,9 +73,9 @@
         "projected-observations"
       ],
       "limitations": [
-        "Postura inclinada y rodilla flexionada; cuerpo y calzado incompletos.",
-        "Iluminación direccional; lateralidad fotográfica no confirmada.",
-        "No permite inferir estatura, peso, longitudes ocultas ni anatomía completa."
+        "Synthetic fixture.",
+        "Synthetic fixture.",
+        "Synthetic fixture."
       ]
     },
     {
@@ -84,19 +84,19 @@
       "designUse": "complementary",
       "location": {
         "kind": "external-file",
-        "collectionId": "laura-user-references",
-        "path": "WhatsApp Image 2026-09-22 at 10.57.25 PM (2).jpeg"
+        "collectionId": "synthetic-references",
+        "path": "F2.jpg"
       },
-      "sha256": "370492ef74db6640812e21e0a160daf75d5e5ec9f6b3ce4a1ee652f37f5a7978",
-      "width": 1280,
-      "height": 960,
+      "sha256": "8e2de3335023201ffa4d803767bdf12790c58f4f241554c544bde8bf7b8455a4",
+      "width": 100,
+      "height": 100,
       "format": "JPEG",
       "provenance": {
         "origin": "user-supplied-reference-file",
         "cameraOriginal": "unverified",
         "captureDate": null,
         "photographicMirror": "unknown",
-        "notes": "Archivo aportado por el usuario como referencia en esta tarea. El nombre no prueba fecha de captura ni original de cámara. Contraste facial complementario."
+        "notes": "Synthetic fixture."
       },
       "permittedUses": [
         "facial-identity",
@@ -106,9 +106,9 @@
         "projected-observations"
       ],
       "limitations": [
-        "Selfie desde arriba y postura reclinada; perspectiva cercana.",
-        "Vestuario y accesorios circunstanciales no seleccionados.",
-        "No permite inferir estatura, peso, longitudes ocultas ni anatomía completa."
+        "Synthetic fixture.",
+        "Synthetic fixture.",
+        "Synthetic fixture."
       ]
     },
     {
@@ -117,19 +117,19 @@
       "designUse": "complementary",
       "location": {
         "kind": "external-file",
-        "collectionId": "laura-user-references",
-        "path": "WhatsApp Image 2026-09-22 at 10.57.25 PM (3).jpeg"
+        "collectionId": "synthetic-references",
+        "path": "F3.jpg"
       },
-      "sha256": "7b8048df461b626fd9844bf68c03534028948ddffb54b034c67a338c51f6ba0e",
-      "width": 960,
-      "height": 1280,
+      "sha256": "7c96eb02cc9750d69a916f29575b273c86ce9518d958d287c9731997c4a6aaea",
+      "width": 100,
+      "height": 100,
       "format": "JPEG",
       "provenance": {
         "origin": "user-supplied-reference-file",
         "cameraOriginal": "unverified",
         "captureDate": null,
         "photographicMirror": "unknown",
-        "notes": "Archivo aportado por el usuario como referencia en esta tarea. El nombre no prueba fecha de captura ni original de cámara. Contraste de identidad facial y cabello."
+        "notes": "Synthetic fixture."
       },
       "permittedUses": [
         "facial-identity",
@@ -139,9 +139,9 @@
         "projected-observations"
       ],
       "limitations": [
-        "Perspectiva cercana; peinado y vestuario diferentes del diseño seleccionado.",
-        "Ropa amplia oculta anatomía.",
-        "No permite inferir estatura, peso, longitudes ocultas ni anatomía completa."
+        "Synthetic fixture.",
+        "Synthetic fixture.",
+        "Synthetic fixture."
       ]
     },
     {
@@ -150,19 +150,19 @@
       "designUse": "complementary",
       "location": {
         "kind": "external-file",
-        "collectionId": "laura-user-references",
-        "path": "WhatsApp Image 2026-09-22 at 10.57.25 PM (4).jpeg"
+        "collectionId": "synthetic-references",
+        "path": "F4.jpg"
       },
-      "sha256": "45af4732df331db1eb89a966e8fd2802c516c71d78f0e85d02468f61c3b6ba1a",
-      "width": 960,
-      "height": 1280,
+      "sha256": "015b7913470194d2a46ead719afc7768a3c4e8af770766cfe7898d7d834c0362",
+      "width": 100,
+      "height": 100,
       "format": "JPEG",
       "provenance": {
         "origin": "user-supplied-reference-file",
         "cameraOriginal": "unverified",
         "captureDate": null,
         "photographicMirror": "unknown",
-        "notes": "Archivo aportado por el usuario como referencia en esta tarea. El nombre no prueba fecha de captura ni original de cámara. Contraste de apariencia general y caída del cabello."
+        "notes": "Synthetic fixture."
       },
       "permittedUses": [
         "facial-identity",
@@ -172,9 +172,9 @@
         "projected-observations"
       ],
       "limitations": [
-        "Piernas y pies incompletos; ropa oculta pelvis y articulaciones.",
-        "No hay escala física ni vista corporal neutral.",
-        "No permite inferir estatura, peso, longitudes ocultas ni anatomía completa."
+        "Synthetic fixture.",
+        "Synthetic fixture.",
+        "Synthetic fixture."
       ]
     },
     {
@@ -183,19 +183,19 @@
       "designUse": "primary",
       "location": {
         "kind": "external-file",
-        "collectionId": "laura-user-references",
-        "path": "WhatsApp Image 2026-09-22 at 10.57.25 PM.jpeg"
+        "collectionId": "synthetic-references",
+        "path": "F5.jpg"
       },
-      "sha256": "77f3915b4b03cf32ff0c753788d31a581d85dbab597aa1af09067b735c19111d",
-      "width": 988,
-      "height": 1280,
+      "sha256": "6cd28ed32abf73d0d64218a8ce983fd5e460ac662b660a556b8939d9d6ae37a3",
+      "width": 100,
+      "height": 100,
       "format": "JPEG",
       "provenance": {
         "origin": "user-supplied-reference-file",
         "cameraOriginal": "unverified",
         "captureDate": null,
         "photographicMirror": "unknown",
-        "notes": "Archivo aportado por el usuario como referencia en esta tarea. El nombre no prueba fecha de captura ni original de cámara. Diseño principal: rostro, rizos y collar."
+        "notes": "Synthetic fixture."
       },
       "permittedUses": [
         "facial-identity",
@@ -205,9 +205,9 @@
         "projected-observations"
       ],
       "limitations": [
-        "Primer plano inclinado; cuerpo incompleto.",
-        "Contiene interfaz superpuesta; iluminación y posible procesado desconocidos.",
-        "No permite inferir estatura, peso, longitudes ocultas ni anatomía completa."
+        "Synthetic fixture.",
+        "Synthetic fixture.",
+        "Synthetic fixture."
       ]
     },
     {
@@ -216,24 +216,27 @@
       "designUse": "continuity",
       "location": {
         "kind": "external-file",
-        "collectionId": "laura-user-references",
-        "path": "stripe_sheet_laura.png"
+        "collectionId": "synthetic-references",
+        "path": "legacy-stripe.png"
       },
-      "sha256": "cdf6fc6eb2345297c7e322b41df566838a83d677935a69172ff7809753c188a8",
-      "width": 1199,
-      "height": 1312,
+      "sha256": "98cf01a88b6761066e5711b990dfbc3fb864ce8e72efe5f32f2a02c70b8e36c6",
+      "width": 100,
+      "height": 100,
       "format": "PNG",
       "provenance": {
         "origin": "external-legacy-discovered",
         "cameraOriginal": "not-applicable",
         "captureDate": null,
         "photographicMirror": "not-applicable",
-        "notes": "Evidencia generada secundaria. Disponible fuera del repositorio; P01 la citaba como no disponible. No se ha demostrado su conversión al JPG."
+        "notes": "Synthetic fixture."
       },
-      "permittedUses": ["legacy-continuity", "approved-artistic-adaptation"],
+      "permittedUses": [
+        "legacy-continuity",
+        "approved-artistic-adaptation"
+      ],
       "limitations": [
-        "No es autoridad anatómica ni fotográfica.",
-        "No proporciona geometría canónica ni aprobación de nuevas poses."
+        "Synthetic fixture.",
+        "Synthetic fixture."
       ]
     },
     {
@@ -243,23 +246,26 @@
       "location": {
         "kind": "repository-file",
         "collectionId": null,
-        "path": "public/art/characters/laura/source-sheet.jpg"
+        "path": "public/art/characters/sebastian/animation-atlas.png"
       },
-      "sha256": "f89f959a8c7c1409dce4469b08414e7d37dda61ddf80f8f1c32b02ed72509dea",
-      "width": 1169,
-      "height": 1280,
-      "format": "JPEG",
+      "sha256": "10a9f951acb40c6b69c87cb8ab0f6aefd5c753f9dc07b27f34cc86a4e61fbccb",
+      "width": 1024,
+      "height": 1536,
+      "format": "PNG",
       "provenance": {
         "origin": "p01-registered-legacy",
         "cameraOriginal": "not-applicable",
         "captureDate": null,
         "photographicMirror": "not-applicable",
-        "notes": "Evidencia generada secundaria. Fuente exacta aprobada P01/P06/P07; no se sustituye."
+        "notes": "Synthetic fixture."
       },
-      "permittedUses": ["legacy-continuity", "approved-artistic-adaptation"],
+      "permittedUses": [
+        "legacy-continuity",
+        "approved-artistic-adaptation"
+      ],
       "limitations": [
-        "No es autoridad anatómica ni fotográfica.",
-        "No proporciona geometría canónica ni aprobación de nuevas poses."
+        "Synthetic fixture.",
+        "Synthetic fixture."
       ]
     },
     {
@@ -269,268 +275,327 @@
       "location": {
         "kind": "repository-file",
         "collectionId": null,
-        "path": "public/art/characters/laura/grab-sheet.png"
+        "path": "public/art/throws/sebastian.png"
       },
-      "sha256": "427744ee147151b0a41a624b77909f8fce77fef6b5702ff229e701a216303159",
-      "width": 1942,
-      "height": 809,
+      "sha256": "777b1c754083140a0efaaa1f0d266d3792a3b43c18f31de9a57b06107ad39dc0",
+      "width": 2400,
+      "height": 800,
       "format": "PNG",
       "provenance": {
         "origin": "p01-registered-legacy",
         "cameraOriginal": "not-applicable",
         "captureDate": null,
         "photographicMirror": "not-applicable",
-        "notes": "Evidencia generada secundaria. Fuente exacta aprobada P01/P06/P07; no se sustituye."
+        "notes": "Synthetic fixture."
       },
-      "permittedUses": ["legacy-continuity", "approved-artistic-adaptation"],
+      "permittedUses": [
+        "legacy-continuity",
+        "approved-artistic-adaptation"
+      ],
       "limitations": [
-        "No es autoridad anatómica ni fotográfica.",
-        "No proporciona geometría canónica ni aprobación de nuevas poses."
+        "Synthetic fixture.",
+        "Synthetic fixture."
       ]
     }
   ],
   "observations": [
     {
-      "id": "photo-face",
+      "id": "fixture-observation-0",
       "kind": "observation",
       "subject": "facial-identity",
-      "statement": "Cejas oscuras marcadas, ojos oscuros y contorno facial visible en varios ángulos; no se fijan medidas ni color exacto.",
-      "evidenceIds": ["F1", "F2", "F3", "F5"],
+      "statement": "Synthetic fixture.",
+      "evidenceIds": [
+        "F1",
+        "F2",
+        "F3",
+        "F5"
+      ],
       "method": "visual-inspection",
       "uncertainty": {
         "status": "unquantified",
         "lower": null,
         "upper": null,
-        "reason": "Perspectiva, expresión e iluminación variables; parecido requiere revisión humana."
+        "reason": "Synthetic fixture."
       },
       "anatomicalSide": null
     },
     {
-      "id": "photo-outfit",
+      "id": "fixture-observation-1",
       "kind": "observation",
       "subject": "clothing",
-      "statement": "F1 muestra top negro con terminación triangular y falda blanca con volantes.",
-      "evidenceIds": ["F1"],
+      "statement": "Synthetic fixture.",
+      "evidenceIds": [
+        "F1"
+      ],
       "method": "visual-inspection",
       "uncertainty": {
         "status": "unquantified",
         "lower": null,
         "upper": null,
-        "reason": "No se observan construcción posterior, cierres ni composición textil."
+        "reason": "Synthetic fixture."
       },
       "anatomicalSide": null
     },
     {
-      "id": "photo-hair",
+      "id": "fixture-observation-2",
       "kind": "observation",
       "subject": "hair",
-      "statement": "Cabello oscuro, rizado y suelto en F1/F5; F2/F3/F4 muestran otras disposiciones del cabello.",
-      "evidenceIds": ["F1", "F2", "F3", "F4", "F5"],
+      "statement": "Synthetic fixture.",
+      "evidenceIds": [
+        "F1",
+        "F2",
+        "F3",
+        "F4",
+        "F5"
+      ],
       "method": "visual-inspection",
       "uncertainty": {
         "status": "unquantified",
         "lower": null,
         "upper": null,
-        "reason": "Volumen aparente depende de peinado, perspectiva e iluminación."
+        "reason": "Synthetic fixture."
       },
       "anatomicalSide": null
     },
     {
-      "id": "photo-accessories",
+      "id": "fixture-observation-3",
       "kind": "observation",
       "subject": "accessories",
-      "statement": "F1 muestra cinturón decorativo con cadena, un brazalete, un scrunchie claro y una pulsera verde; F5 muestra collar con motivos rojos/blancos.",
-      "evidenceIds": ["F1", "F5"],
+      "statement": "Synthetic fixture.",
+      "evidenceIds": [
+        "F1",
+        "F5"
+      ],
       "method": "visual-inspection",
       "uncertainty": {
         "status": "unquantified",
         "lower": null,
         "upper": null,
-        "reason": "Lados anatómicos y detalles ocultos sin confirmar."
+        "reason": "Synthetic fixture."
       },
       "anatomicalSide": null
     },
     {
-      "id": "legacy-shoes",
+      "id": "fixture-observation-4",
       "kind": "observation",
       "subject": "footwear",
-      "statement": "Los sprites legacy muestran tenis claros. Las fotografías no definen con suficiente claridad el calzado completo.",
-      "evidenceIds": ["legacy-base", "legacy-grab"],
+      "statement": "Synthetic fixture.",
+      "evidenceIds": [
+        "legacy-base",
+        "legacy-grab"
+      ],
       "method": "visual-inspection",
       "uncertainty": {
         "status": "unquantified",
         "lower": null,
         "upper": null,
-        "reason": "Evidencia de continuidad; no observación del calzado real de las fotografías."
+        "reason": "Synthetic fixture."
       },
       "anatomicalSide": null
     },
     {
-      "id": "photo-marks",
+      "id": "fixture-observation-5",
       "kind": "observation",
       "subject": "appearance-details",
-      "statement": "Se observan pequeñas marcas en rostro/cuello/pecho en algunas referencias.",
-      "evidenceIds": ["F2", "F3", "F5"],
+      "statement": "Synthetic fixture.",
+      "evidenceIds": [
+        "F2",
+        "F3",
+        "F5"
+      ],
       "method": "visual-inspection",
       "uncertainty": {
         "status": "unquantified",
         "lower": null,
         "upper": null,
-        "reason": "Posiciones anatómicas, persistencia y selección para el diseño requieren revisión; no se clasifican como cicatrices o tatuajes."
+        "reason": "Synthetic fixture."
       },
       "anatomicalSide": null
     }
   ],
   "designDecisions": [
     {
-      "id": "top",
+      "id": "fixture-decision-0",
       "kind": "design-decision",
-      "selection": "black-triangular-hem-top",
-      "statement": "Top negro con terminación triangular inspirado en F1.",
-      "evidenceIds": ["F1"],
-      "observationIds": ["photo-outfit"],
+      "selection": "synthetic-choice-0",
+      "statement": "Synthetic fixture.",
+      "evidenceIds": [
+        "F1"
+      ],
+      "observationIds": [
+        "fixture-observation-1"
+      ],
       "status": "approved",
       "review": {
         "status": "approved",
         "method": "human",
-        "reviewedBy": "user",
+        "reviewedBy": "fixture-reviewer",
         "approval": {
-          "path": "docs/characters/laura/p10-design-approval.json",
-          "sha256": "7f8e815fe3f89aa4156aaaa09cb627a7e4435617479fd7878878e474000b9488"
+          "path": "tests/fixtures/character-authoring/approval.json",
+          "sha256": "02396832871bb83a3d1434d74e01c554de7a5956ac22f19e087e62243fd5c1df"
         }
       }
     },
     {
-      "id": "skirt",
+      "id": "fixture-decision-1",
       "kind": "design-decision",
-      "selection": "white-ruffled-skirt",
-      "statement": "Falda blanca de volantes inspirada en F1.",
-      "evidenceIds": ["F1"],
-      "observationIds": ["photo-outfit"],
+      "selection": "synthetic-choice-1",
+      "statement": "Synthetic fixture.",
+      "evidenceIds": [
+        "F1"
+      ],
+      "observationIds": [
+        "fixture-observation-1"
+      ],
       "status": "approved",
       "review": {
         "status": "approved",
         "method": "human",
-        "reviewedBy": "user",
+        "reviewedBy": "fixture-reviewer",
         "approval": {
-          "path": "docs/characters/laura/p10-design-approval.json",
-          "sha256": "7f8e815fe3f89aa4156aaaa09cb627a7e4435617479fd7878878e474000b9488"
+          "path": "tests/fixtures/character-authoring/approval.json",
+          "sha256": "02396832871bb83a3d1434d74e01c554de7a5956ac22f19e087e62243fd5c1df"
         }
       }
     },
     {
-      "id": "hair",
+      "id": "fixture-decision-2",
       "kind": "design-decision",
-      "selection": "loose-curly-hair",
-      "statement": "Cabello rizado y suelto basado principalmente en F1/F5.",
-      "evidenceIds": ["F1", "F5"],
-      "observationIds": ["photo-hair"],
+      "selection": "synthetic-choice-2",
+      "statement": "Synthetic fixture.",
+      "evidenceIds": [
+        "F1",
+        "F5"
+      ],
+      "observationIds": [
+        "fixture-observation-2"
+      ],
       "status": "approved",
       "review": {
         "status": "approved",
         "method": "human",
-        "reviewedBy": "user",
+        "reviewedBy": "fixture-reviewer",
         "approval": {
-          "path": "docs/characters/laura/p10-design-approval.json",
-          "sha256": "7f8e815fe3f89aa4156aaaa09cb627a7e4435617479fd7878878e474000b9488"
+          "path": "tests/fixtures/character-authoring/approval.json",
+          "sha256": "02396832871bb83a3d1434d74e01c554de7a5956ac22f19e087e62243fd5c1df"
         }
       }
     },
     {
-      "id": "necklace",
+      "id": "fixture-decision-3",
       "kind": "design-decision",
-      "selection": "red-white-necklace",
-      "statement": "Collar rojo/blanco visible en F5.",
-      "evidenceIds": ["F5"],
-      "observationIds": ["photo-accessories"],
+      "selection": "synthetic-choice-3",
+      "statement": "Synthetic fixture.",
+      "evidenceIds": [
+        "F5"
+      ],
+      "observationIds": [
+        "fixture-observation-3"
+      ],
       "status": "approved",
       "review": {
         "status": "approved",
         "method": "human",
-        "reviewedBy": "user",
+        "reviewedBy": "fixture-reviewer",
         "approval": {
-          "path": "docs/characters/laura/p10-design-approval.json",
-          "sha256": "7f8e815fe3f89aa4156aaaa09cb627a7e4435617479fd7878878e474000b9488"
+          "path": "tests/fixtures/character-authoring/approval.json",
+          "sha256": "02396832871bb83a3d1434d74e01c554de7a5956ac22f19e087e62243fd5c1df"
         }
       }
     },
     {
-      "id": "belt-chain",
+      "id": "fixture-decision-4",
       "kind": "design-decision",
-      "selection": "decorative-belt-with-chain",
-      "statement": "Cinturón decorativo con cadena.",
-      "evidenceIds": ["F1"],
-      "observationIds": ["photo-accessories"],
+      "selection": "synthetic-choice-4",
+      "statement": "Synthetic fixture.",
+      "evidenceIds": [
+        "F1"
+      ],
+      "observationIds": [
+        "fixture-observation-3"
+      ],
       "status": "approved",
       "review": {
         "status": "approved",
         "method": "human",
-        "reviewedBy": "user",
+        "reviewedBy": "fixture-reviewer",
         "approval": {
-          "path": "docs/characters/laura/p10-design-approval.json",
-          "sha256": "7f8e815fe3f89aa4156aaaa09cb627a7e4435617479fd7878878e474000b9488"
+          "path": "tests/fixtures/character-authoring/approval.json",
+          "sha256": "02396832871bb83a3d1434d74e01c554de7a5956ac22f19e087e62243fd5c1df"
         }
       }
     },
     {
-      "id": "armlet",
+      "id": "fixture-decision-5",
       "kind": "design-decision",
-      "selection": "single-armlet",
-      "statement": "Un brazalete, sin lado anatómico asignado.",
-      "evidenceIds": ["F1"],
-      "observationIds": ["photo-accessories"],
+      "selection": "synthetic-choice-5",
+      "statement": "Synthetic fixture.",
+      "evidenceIds": [
+        "F1"
+      ],
+      "observationIds": [
+        "fixture-observation-3"
+      ],
       "status": "approved",
       "review": {
         "status": "approved",
         "method": "human",
-        "reviewedBy": "user",
+        "reviewedBy": "fixture-reviewer",
         "approval": {
-          "path": "docs/characters/laura/p10-design-approval.json",
-          "sha256": "7f8e815fe3f89aa4156aaaa09cb627a7e4435617479fd7878878e474000b9488"
+          "path": "tests/fixtures/character-authoring/approval.json",
+          "sha256": "02396832871bb83a3d1434d74e01c554de7a5956ac22f19e087e62243fd5c1df"
         }
       }
     },
     {
-      "id": "scrunchie",
+      "id": "fixture-decision-6",
       "kind": "design-decision",
-      "selection": "single-scrunchie",
-      "statement": "Un scrunchie, sin lado anatómico asignado.",
-      "evidenceIds": ["F1"],
-      "observationIds": ["photo-accessories"],
+      "selection": "synthetic-choice-6",
+      "statement": "Synthetic fixture.",
+      "evidenceIds": [
+        "F1"
+      ],
+      "observationIds": [
+        "fixture-observation-3"
+      ],
       "status": "approved",
       "review": {
         "status": "approved",
         "method": "human",
-        "reviewedBy": "user",
+        "reviewedBy": "fixture-reviewer",
         "approval": {
-          "path": "docs/characters/laura/p10-design-approval.json",
-          "sha256": "7f8e815fe3f89aa4156aaaa09cb627a7e4435617479fd7878878e474000b9488"
+          "path": "tests/fixtures/character-authoring/approval.json",
+          "sha256": "02396832871bb83a3d1434d74e01c554de7a5956ac22f19e087e62243fd5c1df"
         }
       }
     },
     {
-      "id": "exclude-green-band",
+      "id": "fixture-decision-7",
       "kind": "design-decision",
-      "selection": "exclude-circumstantial-green-band",
-      "statement": "Excluir la pulsera verde como elemento circunstancial.",
-      "evidenceIds": ["F1"],
-      "observationIds": ["photo-accessories"],
+      "selection": "synthetic-choice-7",
+      "statement": "Synthetic fixture.",
+      "evidenceIds": [
+        "F1"
+      ],
+      "observationIds": [
+        "fixture-observation-3"
+      ],
       "status": "approved",
       "review": {
         "status": "approved",
         "method": "human",
-        "reviewedBy": "user",
+        "reviewedBy": "fixture-reviewer",
         "approval": {
-          "path": "docs/characters/laura/p10-design-approval.json",
-          "sha256": "7f8e815fe3f89aa4156aaaa09cb627a7e4435617479fd7878878e474000b9488"
+          "path": "tests/fixtures/character-authoring/approval.json",
+          "sha256": "02396832871bb83a3d1434d74e01c554de7a5956ac22f19e087e62243fd5c1df"
         }
       }
     },
     {
-      "id": "rear-construction",
+      "id": "fixture-decision-8",
       "kind": "design-decision",
-      "selection": "pending",
-      "statement": "Definir parte posterior del conjunto con revisión humana.",
+      "selection": "synthetic-choice-8",
+      "statement": "Synthetic fixture.",
       "evidenceIds": [],
       "observationIds": [],
       "status": "pending",
@@ -542,10 +607,10 @@
       }
     },
     {
-      "id": "closures",
+      "id": "fixture-decision-9",
       "kind": "design-decision",
-      "selection": "pending",
-      "statement": "Definir cierres y detalles no visibles.",
+      "selection": "synthetic-choice-9",
+      "statement": "Synthetic fixture.",
       "evidenceIds": [],
       "observationIds": [],
       "status": "pending",
@@ -557,10 +622,10 @@
       }
     },
     {
-      "id": "accessory-laterality",
+      "id": "fixture-decision-10",
       "kind": "design-decision",
-      "selection": "pending",
-      "statement": "Confirmar o decidir explícitamente la lateralidad anatómica de accesorios.",
+      "selection": "synthetic-choice-10",
+      "statement": "Synthetic fixture.",
       "evidenceIds": [],
       "observationIds": [],
       "status": "pending",
@@ -572,10 +637,10 @@
       }
     },
     {
-      "id": "shoe-details",
+      "id": "fixture-decision-11",
       "kind": "design-decision",
-      "selection": "pending",
-      "statement": "Definir el modelo y detalles de los tenis claros.",
+      "selection": "synthetic-choice-11",
+      "statement": "Synthetic fixture.",
       "evidenceIds": [],
       "observationIds": [],
       "status": "pending",
@@ -587,10 +652,10 @@
       }
     },
     {
-      "id": "design-anatomy",
+      "id": "fixture-decision-12",
       "kind": "design-decision",
-      "selection": "pending",
-      "statement": "Aprobar proporciones de diseño sin afirmar medidas reales de la persona.",
+      "selection": "synthetic-choice-12",
+      "statement": "Synthetic fixture.",
       "evidenceIds": [],
       "observationIds": [],
       "status": "pending",
@@ -602,10 +667,10 @@
       }
     },
     {
-      "id": "design-stature",
+      "id": "fixture-decision-13",
       "kind": "design-decision",
-      "selection": "pending",
-      "statement": "Aprobar altura visual en unidades de juego sin inferir estatura real.",
+      "selection": "synthetic-choice-13",
+      "statement": "Synthetic fixture.",
       "evidenceIds": [],
       "observationIds": [],
       "status": "pending",
@@ -617,10 +682,10 @@
       }
     },
     {
-      "id": "camera-projection",
+      "id": "fixture-decision-14",
       "kind": "design-decision",
-      "selection": "pending",
-      "statement": "Validar visualmente cámara/proyección común sin asumir ortográfica.",
+      "selection": "synthetic-choice-14",
+      "statement": "Synthetic fixture.",
       "evidenceIds": [],
       "observationIds": [],
       "status": "pending",
@@ -632,10 +697,10 @@
       }
     },
     {
-      "id": "palette-swatches",
+      "id": "fixture-decision-15",
       "kind": "design-decision",
-      "selection": "pending",
-      "statement": "Aprobar paleta de diseño separada de muestras fotográficas.",
+      "selection": "synthetic-choice-15",
+      "statement": "Synthetic fixture.",
       "evidenceIds": [],
       "observationIds": [],
       "status": "pending",
@@ -649,20 +714,25 @@
   ],
   "adaptations": [
     {
-      "id": "light-sneakers",
+      "id": "fixture-adaptation-0",
       "kind": "adaptation",
-      "selection": "legacy-inspired-light-sneakers",
-      "statement": "Tenis claros inspirados en el diseño legacy: adaptación artística aprobada por continuidad, no observación de las fotografías.",
-      "evidenceIds": ["legacy-base", "legacy-grab"],
-      "observationIds": ["legacy-shoes"],
+      "selection": "synthetic-choice-16",
+      "statement": "Synthetic fixture.",
+      "evidenceIds": [
+        "legacy-base",
+        "legacy-grab"
+      ],
+      "observationIds": [
+        "fixture-observation-4"
+      ],
       "status": "approved",
       "review": {
         "status": "approved",
         "method": "human",
-        "reviewedBy": "user",
+        "reviewedBy": "fixture-reviewer",
         "approval": {
-          "path": "docs/characters/laura/p10-design-approval.json",
-          "sha256": "7f8e815fe3f89aa4156aaaa09cb627a7e4435617479fd7878878e474000b9488"
+          "path": "tests/fixtures/character-authoring/approval.json",
+          "sha256": "02396832871bb83a3d1434d74e01c554de7a5956ac22f19e087e62243fd5c1df"
         }
       }
     }
@@ -702,112 +772,121 @@
   "appearance": {
     "components": [
       {
-        "id": "top",
+        "id": "fixture-decision-0",
         "category": "clothing",
-        "decisionId": "top",
+        "decisionId": "fixture-decision-0",
         "quantity": null,
         "laterality": {
           "status": "not-applicable",
           "anatomicalSide": null,
-          "reason": "Esta selección no asigna un detalle unilateral anatómico."
+          "reason": "Synthetic fixture."
         }
       },
       {
-        "id": "skirt",
+        "id": "fixture-decision-1",
         "category": "clothing",
-        "decisionId": "skirt",
+        "decisionId": "fixture-decision-1",
         "quantity": null,
         "laterality": {
           "status": "not-applicable",
           "anatomicalSide": null,
-          "reason": "Esta selección no asigna un detalle unilateral anatómico."
+          "reason": "Synthetic fixture."
         }
       },
       {
-        "id": "hair",
+        "id": "fixture-decision-2",
         "category": "hair",
-        "decisionId": "hair",
+        "decisionId": "fixture-decision-2",
         "quantity": null,
         "laterality": {
           "status": "not-applicable",
           "anatomicalSide": null,
-          "reason": "Esta selección no asigna un detalle unilateral anatómico."
+          "reason": "Synthetic fixture."
         }
       },
       {
-        "id": "necklace",
+        "id": "fixture-decision-3",
         "category": "accessory",
-        "decisionId": "necklace",
+        "decisionId": "fixture-decision-3",
         "quantity": null,
         "laterality": {
           "status": "not-applicable",
           "anatomicalSide": null,
-          "reason": "Esta selección no asigna un detalle unilateral anatómico."
+          "reason": "Synthetic fixture."
         }
       },
       {
-        "id": "belt-chain",
+        "id": "fixture-decision-4",
         "category": "accessory",
-        "decisionId": "belt-chain",
+        "decisionId": "fixture-decision-4",
         "quantity": null,
         "laterality": {
           "status": "unknown",
           "anatomicalSide": null,
-          "reason": "No se demuestra lateralidad anatómica; screen-left/right no establece left/right."
+          "reason": "Synthetic fixture."
         }
       },
       {
-        "id": "armlet",
+        "id": "fixture-decision-5",
         "category": "accessory",
-        "decisionId": "armlet",
+        "decisionId": "fixture-decision-5",
         "quantity": 1,
         "laterality": {
           "status": "unknown",
           "anatomicalSide": null,
-          "reason": "No se demuestra lateralidad anatómica; screen-left/right no establece left/right."
+          "reason": "Synthetic fixture."
         }
       },
       {
-        "id": "scrunchie",
+        "id": "fixture-decision-6",
         "category": "accessory",
-        "decisionId": "scrunchie",
+        "decisionId": "fixture-decision-6",
         "quantity": 1,
         "laterality": {
           "status": "unknown",
           "anatomicalSide": null,
-          "reason": "No se demuestra lateralidad anatómica; screen-left/right no establece left/right."
+          "reason": "Synthetic fixture."
         }
       },
       {
-        "id": "light-sneakers",
+        "id": "fixture-adaptation-0",
         "category": "footwear",
-        "decisionId": "light-sneakers",
+        "decisionId": "fixture-adaptation-0",
         "quantity": null,
         "laterality": {
           "status": "not-applicable",
           "anatomicalSide": null,
-          "reason": "Esta selección no asigna un detalle unilateral anatómico."
+          "reason": "Synthetic fixture."
         }
       }
     ],
-    "excludedDecisionIds": ["exclude-green-band"],
+    "excludedDecisionIds": [
+      "fixture-decision-7"
+    ],
     "asymmetries": [
       {
-        "id": "hair-parting",
-        "evidenceIds": ["F1", "F5"],
+        "id": "fixture-asymmetry-0",
+        "evidenceIds": [
+          "F1",
+          "F5"
+        ],
         "laterality": {
           "status": "unknown",
           "anatomicalSide": null,
-          "reason": "No se demuestra lateralidad anatómica; screen-left/right no establece left/right."
+          "reason": "Synthetic fixture."
         }
       },
       {
-        "id": "small-visible-marks",
-        "evidenceIds": ["F2", "F3", "F5"],
+        "id": "fixture-asymmetry-1",
+        "evidenceIds": [
+          "F2",
+          "F3",
+          "F5"
+        ],
         "laterality": {
           "status": "unknown",
           "anatomicalSide": null,
-          "reason": "No se demuestra lateralidad anatómica; screen-left/right no establece left/right."
+          "reason": "Synthetic fixture."
         }
       }
     ]
@@ -816,58 +895,83 @@
     "status": "families-only-pending-design-palette",
     "families": [
       {
-        "id": "hair",
-        "description": "Oscuro con variaciones cálidas visibles; no color calibrado.",
-        "evidenceIds": ["F1", "F3", "F5"],
+        "id": "fixture-decision-2",
+        "description": "Synthetic fixture.",
+        "evidenceIds": [
+          "F1",
+          "F3",
+          "F5"
+        ],
         "basis": "photographic-observation",
         "canonicalColor": null
       },
       {
-        "id": "top",
-        "description": "Negro aparente bajo iluminación fotográfica.",
-        "evidenceIds": ["F1", "F5"],
+        "id": "fixture-decision-0",
+        "description": "Synthetic fixture.",
+        "evidenceIds": [
+          "F1",
+          "F5"
+        ],
         "basis": "photographic-observation",
         "canonicalColor": null
       },
       {
-        "id": "skirt",
-        "description": "Blanco con variación cálida por iluminación.",
-        "evidenceIds": ["F1"],
+        "id": "fixture-decision-1",
+        "description": "Synthetic fixture.",
+        "evidenceIds": [
+          "F1"
+        ],
         "basis": "photographic-observation",
         "canonicalColor": null
       },
       {
         "id": "decorative-metal",
-        "description": "Apariencia dorada; material real no demostrado.",
-        "evidenceIds": ["F1", "F5"],
+        "description": "Synthetic fixture.",
+        "evidenceIds": [
+          "F1",
+          "F5"
+        ],
         "basis": "photographic-observation",
         "canonicalColor": null
       },
       {
-        "id": "necklace",
-        "description": "Rojo y blanco en motivos visibles.",
-        "evidenceIds": ["F5"],
+        "id": "fixture-decision-3",
+        "description": "Synthetic fixture.",
+        "evidenceIds": [
+          "F5"
+        ],
         "basis": "photographic-observation",
         "canonicalColor": null
       },
       {
-        "id": "scrunchie",
-        "description": "Claro con matiz rosado/lila aparente.",
-        "evidenceIds": ["F1"],
+        "id": "fixture-decision-6",
+        "description": "Synthetic fixture.",
+        "evidenceIds": [
+          "F1"
+        ],
         "basis": "photographic-observation",
         "canonicalColor": null
       },
       {
         "id": "skin",
-        "description": "Apariencia de tono medio/cálido variable; sin color exacto aprobado.",
-        "evidenceIds": ["F1", "F2", "F3", "F4", "F5"],
+        "description": "Synthetic fixture.",
+        "evidenceIds": [
+          "F1",
+          "F2",
+          "F3",
+          "F4",
+          "F5"
+        ],
         "basis": "photographic-observation",
         "canonicalColor": null
       },
       {
         "id": "footwear",
-        "description": "Tenis claros elegidos por continuidad artística.",
-        "evidenceIds": ["legacy-base", "legacy-grab"],
+        "description": "Synthetic fixture.",
+        "evidenceIds": [
+          "legacy-base",
+          "legacy-grab"
+        ],
         "basis": "legacy-continuity-adaptation",
         "canonicalColor": null
       }
@@ -905,7 +1009,7 @@
     "views": [
       {
         "id": "front-neutral-full-body",
-        "purpose": "Proporciones aprobadas y distribución bilateral del diseño.",
+        "purpose": "Synthetic fixture.",
         "status": "pending",
         "artifact": null,
         "review": {
@@ -917,7 +1021,7 @@
       },
       {
         "id": "three-quarter-full-body",
-        "purpose": "Vista principal coherente con el futuro lenguaje del juego.",
+        "purpose": "Synthetic fixture.",
         "status": "pending",
         "artifact": null,
         "review": {
@@ -929,7 +1033,7 @@
       },
       {
         "id": "side-full-body",
-        "purpose": "Perfil, profundidad de diseño, cabello y calzado.",
+        "purpose": "Synthetic fixture.",
         "status": "pending",
         "artifact": null,
         "review": {
@@ -941,7 +1045,7 @@
       },
       {
         "id": "back-full-body",
-        "purpose": "Parte posterior pendiente de decisiones artísticas.",
+        "purpose": "Synthetic fixture.",
         "status": "pending",
         "artifact": null,
         "review": {
@@ -953,7 +1057,7 @@
       },
       {
         "id": "head-front",
-        "purpose": "Identidad facial neutral.",
+        "purpose": "Synthetic fixture.",
         "status": "pending",
         "artifact": null,
         "review": {
@@ -965,7 +1069,7 @@
       },
       {
         "id": "head-three-quarter",
-        "purpose": "Identidad facial desde tres cuartos.",
+        "purpose": "Synthetic fixture.",
         "status": "pending",
         "artifact": null,
         "review": {
@@ -977,7 +1081,7 @@
       },
       {
         "id": "approved-details",
-        "purpose": "Collar, cadena, brazalete, scrunchie y calzado aprobado.",
+        "purpose": "Synthetic fixture.",
         "status": "pending",
         "artifact": null,
         "review": {
@@ -989,7 +1093,7 @@
       },
       {
         "id": "technical-overlay",
-        "purpose": "Overlay separado de landmarks, pelvis, pivot, suelo y contactos cuando estén definidos.",
+        "purpose": "Synthetic fixture.",
         "status": "pending",
         "artifact": null,
         "review": {
@@ -1024,7 +1128,12 @@
     "canonicalStatus": "pending",
     "masterApprovalApprovesResources": false,
     "newResourceIds": false,
-    "reserveIds": ["base_03", "base_06", "base_09", "base_12"]
+    "reserveIds": [
+      "base_03",
+      "base_06",
+      "base_09",
+      "base_12"
+    ]
   },
   "ownership": {
     "p05": "legacy-evidence-and-resource-catalog",

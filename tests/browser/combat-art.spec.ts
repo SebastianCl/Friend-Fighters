@@ -89,79 +89,13 @@ test("Sebastian tiene alfa real y 24 regiones completas sin recortes", async ({
   }
 });
 
-test("Laura usa el nuevo atlas y tres poses de agarre completas", async ({
-  page,
-}) => {
-  await page.goto("/");
-  await expect(page.locator("#app")).toHaveAttribute("data-ready", "true", {
-    timeout: 15000,
-  });
-  const character = visualCharacter("laura");
-  expect(character.sprite).toBe("/art/characters/laura/guard.png");
-  expect(character.portrait).toBe("/art/characters/laura/portrait.png");
-  const metrics = await page.evaluate(async (asset) => {
-    const sheets: Record<string, { pixels: Uint8ClampedArray; width: number }> =
-      {};
-    for (const [sheet, url] of Object.entries(asset.sheets)) {
-      const img = new Image();
-      img.src = url;
-      await img.decode();
-      const canvas = document.createElement("canvas");
-      canvas.width = img.width;
-      canvas.height = img.height;
-      const context = canvas.getContext("2d")!;
-      context.drawImage(img, 0, 0);
-      sheets[sheet] = {
-        pixels: context.getImageData(0, 0, canvas.width, canvas.height).data,
-        width: canvas.width,
-      };
-    }
-    return asset.regions.map((region) => {
-      const sheet = sheets[region.sheet];
-      let count = 0,
-        edge = 0,
-        top = region.height,
-        bottom = 0;
-      for (let y = 0; y < region.height; y++)
-        for (let x = 0; x < region.width; x++) {
-          if (
-            sheet.pixels[
-              ((region.y + y) * sheet.width + region.x + x) * 4 + 3
-            ] > 128
-          ) {
-            count++;
-            top = Math.min(top, y);
-            bottom = Math.max(bottom, y + 1);
-            if (
-              x === 0 ||
-              y === 0 ||
-              x === region.width - 1 ||
-              y === region.height - 1
-            )
-              edge++;
-          }
-        }
-      return { key: region.key, count, edge, top, bottom };
-    });
-  }, character);
-  expect(metrics).toHaveLength(24);
-  for (const frame of metrics) {
-    expect(frame.count, frame.key).toBeGreaterThan(1500);
-    expect(frame.edge, `${frame.key} toca el borde`).toBe(0);
-  }
-  const guard = metrics.find((frame) => frame.key === "guard")!;
-  const breathe = metrics.find((frame) => frame.key === "breathe")!;
-  expect(Math.abs(guard.bottom - breathe.bottom)).toBeLessThanOrEqual(8);
-  expect(Math.abs(guard.top - breathe.top)).toBeLessThanOrEqual(8);
-});
-
-test("Laura respira en guardia con altura constante", async ({ page }) => {
+test("Sebastian respira en guardia con altura constante", async ({ page }) => {
   await page.goto("/");
   await expect(page.locator("#app")).toHaveAttribute("data-ready", "true");
   await page.getByRole("button", { name: "ENTRAR A PRÁCTICA" }).click();
   await page.getByRole("button", { name: "PRACTICAR", exact: false }).click();
   const canvas = page.locator("canvas");
-  await expect(canvas).toHaveAttribute("data-p1-character", "laura");
+  await expect(canvas).toHaveAttribute("data-p1-character", "sebastian");
   await expect(canvas).toHaveAttribute("data-p1-animation", "breathe", {
     timeout: 3000,
   });
@@ -265,32 +199,32 @@ test("poses reales de combate, cámara fija, pausa y pantalla completa", async (
   await page.setViewportSize({ width: 1280, height: 720 });
   await page.goto("/");
   await expect(page.locator("#app")).toHaveAttribute("data-ready", "true");
-  await page.screenshot({ path: "docs/combat-v2/menu.png" });
+  await page.screenshot({ path: "test-results/combat-menu.png" });
   await page.getByRole("button", { name: "ENTRAR A PRÁCTICA" }).click();
-  await page.screenshot({ path: "docs/combat-v2/selection.png" });
+  await page.screenshot({ path: "test-results/combat-selection.png" });
   await page.getByRole("button", { name: "PRACTICAR", exact: false }).click();
   const canvas = page.locator("canvas");
-  await page.screenshot({ path: "docs/combat-v2/guard.png" });
+  await page.screenshot({ path: "test-results/combat-guard.png" });
   await page.keyboard.down("KeyD");
   await expect(canvas).toHaveAttribute("data-p1-animation", /walk-/);
   await page.waitForTimeout(1250);
   await page.keyboard.up("KeyD");
   await page.keyboard.press("KeyG");
   await expect(canvas).toHaveAttribute("data-p1-animation", "kick-hit");
-  await page.screenshot({ path: "docs/combat-v2/kick.png" });
+  await page.screenshot({ path: "test-results/combat-kick.png" });
   await expect(
     page.getByRole("progressbar", { name: "Vida jugador 2" }),
   ).not.toHaveAttribute("aria-valuenow", "100");
   await page.waitForTimeout(650);
   await page.keyboard.down("KeyS");
   await expect(canvas).toHaveAttribute("data-p1-animation", "crouch");
-  await page.screenshot({ path: "docs/combat-v2/crouch.png" });
+  await page.screenshot({ path: "test-results/combat-crouch.png" });
   await page.keyboard.up("KeyS");
   await page.keyboard.press("KeyW");
   await expect(canvas).toHaveAttribute("data-p1-animation", /rise|land/);
   await page.waitForTimeout(140);
   expect(Number(await canvas.getAttribute("data-camera-zoom"))).toBe(1);
-  await page.screenshot({ path: "docs/combat-v2/jump.png" });
+  await page.screenshot({ path: "test-results/combat-jump.png" });
   await page.waitForTimeout(650);
   await page.keyboard.press("KeyH");
   await expect(canvas).toHaveAttribute("data-p1-animation", "special-wind");
@@ -298,7 +232,7 @@ test("poses reales de combate, cámara fija, pausa y pantalla completa", async (
     () =>
       document.querySelector("canvas")?.dataset.p1Animation === "special-hit",
   );
-  await page.screenshot({ path: "docs/combat-v2/special.png" });
+  await page.screenshot({ path: "test-results/combat-special.png" });
   await page.keyboard.press("Escape");
   await expect(page.locator(".pause-panel")).toBeVisible();
   const frozen = await canvas.getAttribute("data-p1-animation");

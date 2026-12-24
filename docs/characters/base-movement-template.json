@@ -7,12 +7,12 @@
     "global": {
       "path": "docs/characters/pipeline-config.json",
       "schemaVersion": 1,
-      "sha256": "be3feb5e118f0f9598385cfd1c5b5e68c22a3980f0749e5aa18e8227864afc2d"
+      "sha256": "63e8babd256e18fbd5c9264811d94d212011cdee36f8952948c27190aa6ff7ed"
     },
     "semantics": {
       "path": "docs/characters/pose-semantics.json",
       "schemaVersion": 1,
-      "sha256": "e050421ebafb05f1c983f9445895a4bb522b804e9a967df82992595af91b6359"
+      "sha256": "2ef785b5645e67ad9ebdc19d66de39af6fedac70a499fb922dc724d8dd31ea02"
     },
     "geometry": {
       "path": "docs/characters/geometry-profile.json",
@@ -32,7 +32,11 @@
     "additionalActorTransform": false,
     "neutralPelvisReference": "per-character-anatomical-reference",
     "aerialPelvis": "shared-neutral-pelvis-reference",
-    "aerialResources": ["base_07", "base_22", "base_23"],
+    "aerialResources": [
+      "base_07",
+      "base_22",
+      "base_23"
+    ],
     "worldTrajectory": "simulation-only",
     "groundContacts": "surface-points-at-nominal-ground",
     "lyingPlacement": "relative-to-character-pelvis-reference-no-bounds-centering",
@@ -83,7 +87,10 @@
     "runtimeAnimationChange": false
   },
   "mannequin": {
-    "derivation": ["character-proportions", "base-movement-template"],
+    "derivation": [
+      "character-proportions",
+      "base-movement-template"
+    ],
     "generationInputs": [
       "character-spec",
       "master-character-reference",

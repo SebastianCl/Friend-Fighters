@@ -360,19 +360,6 @@ export function validateGrabVisualTemplate(
     report.errors.push("wrong P03/gesture contract reference");
   if (!same(resolver.readJson(d.references.handGestures.path), gestureSchema))
     report.errors.push("incompatible gesture schema");
-  const legacy = resolver.readJson(d.references.legacyGrab.path) as
-    | {
-        schemaVersion?: number;
-        characterId?: string;
-        geometryProfileId?: string;
-      }
-    | undefined;
-  if (
-    legacy?.schemaVersion !== 1 ||
-    legacy.characterId !== "laura" ||
-    legacy.geometryProfileId !== geometryProfile.id
-  )
-    report.errors.push("incompatible P07 evidence");
   if (
     !sameSet(
       d.poses.map((p) => p.resourceId),

@@ -1,6 +1,7 @@
 import { describe, it, expect } from "vitest";
 import { Combat, idle, moves, combatSpace } from "../src/combat";
-import { animationFor, animationRegions, attackPhase } from "../src/animation";
+import { animationFor, attackPhase } from "../src/animation";
+import { sebastianRegions as animationRegions } from "../src/visual-assets";
 
 describe("animaciones sincronizadas con el combate", () => {
   it("no muestra una pose de pie cuando el golpe termina y se mantiene abajo", () => {
@@ -85,8 +86,8 @@ describe("animaciones sincronizadas con el combate", () => {
   it("tiene regiones válidas para todas las poses nuevas", () => {
     expect(new Set(animationRegions.map((r) => r.key)).size).toBe(21);
     for (const r of animationRegions) {
-      expect(r.x + r.width).toBeLessThanOrEqual(1800);
-      expect(r.y + r.height).toBeLessThanOrEqual(1280);
+      expect(r.x + r.width).toBeLessThanOrEqual(1024);
+      expect(r.y + r.height).toBeLessThanOrEqual(1536);
       expect(r.anchorX).toBeGreaterThan(0);
       expect(r.anchorX).toBeLessThan(r.width);
     }
