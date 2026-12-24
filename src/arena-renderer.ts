@@ -1,29 +1,19 @@
 import Phaser from "phaser";
-import {
-  animationFor,
-  attackPhase,
-  type AnimationKey,
-  type AnimationRegion,
-} from "./animation";
+import { animationFor, attackPhase, type AnimationKey } from "./animation";
 import { type Hit } from "./combat";
 import type { CombatState } from "./combat-state";
+import { effects } from "./effects/visual-effects-manager";
 import { cameraShakeForHit } from "./effects/camera-shake";
 import {
   LANDING_DUST_ANIMATION,
   LANDING_DUST_CONFIG,
 } from "./effects/landing-dust";
-import {
-  visualCharacter,
-  visualCharacters,
-  type CharacterId,
-  type VisualSheetKey,
-} from "./visual-assets";
+import { visualCharacters, type CharacterId } from "./visual-assets";
 import { stageById, stages, type StageId } from "./stages";
+import { drawTechnique } from "./effects/techniques";
+import { renderPose, guardPortrait } from "./fighter-render";
 
-interface FrameArt extends AnimationRegion {
-  footY: number;
-  bounds: { left: number; top: number; right: number; bottom: number };
-}
+type FrameArt = Omit<ReturnType<typeof renderPose>, "canvas">;
 export interface ArenaState {
   combat: CombatState;
   screen: "menu" | "select" | "fight" | "result";
@@ -34,7 +24,7 @@ export interface ArenaState {
 interface ArenaHooks {
   state: () => ArenaState;
   advance: (delta: number) => void;
-  ready: (scene: Phaser.Scene) => void;
+  ready: (scene: Phaser.Scene, portraits: Map<CharacterId, string>) => void;
   error: () => void;
 }
 export const presentation = {
@@ -53,6 +43,8 @@ export function makeArena(hooks: ArenaHooks) {
     rings: Phaser.GameObjects.Ellipse[] = [];
     markers: Phaser.GameObjects.Text[] = [];
     energy!: Phaser.GameObjects.Graphics;
+    private impacts!: Phaser.GameObjects.Group;
+    private lastFighters?: CombatState["fighters"];
     clock = 0;
     lastPose = ["", ""];
     poseSince = [0, 0];
@@ -60,9 +52,8 @@ export function makeArena(hooks: ArenaHooks) {
     appliedStage: StageId | null = null;
     preload() {
       for (const character of visualCharacters) {
-        for (const [sheet, source] of Object.entries(character.sheets))
-          this.load.image(`${character.id}-${sheet}`, source);
-        this.load.image(`${character.id}-portrait`, character.portrait);
+        this.load.image(character.id + "-base", character.sprite);
+        this.load.image(character.id + "-grab", character.sheets.grab);
       }
       this.load.image("landing-dust-source", "/art/combat-v2/landing-dust.png");
       // Backgrounds are CSS layers; loading them here warms the cache and
@@ -100,72 +91,27 @@ export function makeArena(hooks: ArenaHooks) {
           frameRate: LANDING_DUST_CONFIG.frameRate,
           repeat: 0,
         });
+        const portraits = new Map<CharacterId, string>();
         for (const character of visualCharacters) {
-          const pixels = new Map<
-            VisualSheetKey,
-            { data: Uint8ClampedArray; width: number }
-          >();
-          for (const sheet of [
-            "guard",
-            "breathe",
-            "motion",
-            "air",
-            "grab",
-          ] as const) {
-            const img = this.textures
-              .get(`${character.id}-${sheet}`)
-              .getSourceImage() as HTMLImageElement;
-            const c = document.createElement("canvas");
-            c.width = img.width;
-            c.height = img.height;
-            const ctx = c.getContext("2d", { willReadFrequently: true })!;
-            ctx.drawImage(img, 0, 0);
-            pixels.set(sheet, {
-              data: ctx.getImageData(0, 0, c.width, c.height).data,
-              width: c.width,
-            });
-          }
           const characterArt = new Map<AnimationKey, FrameArt>();
           for (const region of character.regions) {
-            const source = pixels.get(region.sheet)!;
-            let left = region.width,
-              top = region.height,
-              right = 0,
-              bottom = 0;
-            for (let y = 0; y < region.height; y++)
-              for (let x = 0; x < region.width; x++) {
-                if (
-                  source.data[
-                    ((region.y + y) * source.width + region.x + x) * 4 + 3
-                  ] > 128
-                ) {
-                  left = Math.min(left, x);
-                  top = Math.min(top, y);
-                  right = Math.max(right, x + 1);
-                  bottom = Math.max(bottom, y + 1);
-                }
-              }
-            if (bottom === 0)
-              throw new Error(`Empty animation ${character.id}:${region.key}`);
-            this.textures
-              .get(`${character.id}-${region.sheet}`)
-              .add(
-                region.key,
-                0,
-                region.x,
-                region.y,
-                region.width,
-                region.height,
-              );
-            characterArt.set(region.key, {
-              ...region,
-              footY: bottom,
-              bounds: { left, top, right, bottom },
-            });
+            const sheet = region.sheet === "grab" ? "grab" : "base";
+            const source = this.textures
+              .get(character.id + "-" + sheet)
+              .getSourceImage() as HTMLImageElement;
+            const pose = renderPose(source, region);
+            if (region.key === "guard")
+              portraits.set(character.id, guardPortrait(pose));
+            const { canvas, ...art } = pose;
+            this.textures.addCanvas(
+              character.id + "-pose-" + region.key,
+              canvas,
+            );
+            characterArt.set(region.key, art);
           }
           this.art.set(character.id, characterArt);
         }
-        // Background is a fixed CSS layer: the combat camera can pull back during jumps.
+        // Keep the background fixed while the camera shakes on impact.
         const shade = this.add.graphics();
         shade.fillStyle(0x09041f, 0.16);
         shade.fillRect(-400, -400, 2080, 1520);
@@ -182,7 +128,7 @@ export function makeArena(hooks: ArenaHooks) {
           );
           this.shadows.push(this.add.ellipse(0, 612, 190, 18, 0x08021a, 0.56));
           this.sprites.push(
-            this.add.image(0, 0, "sebastian-guard", "guard").setDepth(2),
+            this.add.image(0, 0, "sebastian-pose-guard").setDepth(2),
           );
           this.markers.push(
             this.add
@@ -198,12 +144,13 @@ export function makeArena(hooks: ArenaHooks) {
               .setDepth(5),
           );
         });
+        this.impacts = this.add.group();
         this.energy = this.add.graphics().setDepth(4);
         this.cameras.main.setZoom(1).centerOn(640, 360);
         this.applyStage(hooks.state().stage);
         this.game.canvas.dataset.cameraZoom = "1.000";
         this.game.canvas.dataset.ready = "true";
-        hooks.ready(this);
+        hooks.ready(this, portraits);
       } catch (error) {
         console.error(error);
         this.loadFailed = true;
@@ -224,7 +171,16 @@ export function makeArena(hooks: ArenaHooks) {
       if (!this.energy) return;
       const x = hit.x * 2,
         y = presentation.groundY - hit.y * 2;
-      const color = hit.blocked ? 0x76eaff : hit.special ? 0xff70e3 : 0xfff396;
+      const specialColor = {
+        sebastian: 0x59fff5,
+        rata: 0xffc535,
+        mariana: 0xff70e3,
+      }[hooks.state().characters[hit.attacker]];
+      const color = hit.blocked
+        ? 0x76eaff
+        : hit.special
+          ? specialColor
+          : 0xfff396;
       const flash = this.add
         .star(x, y, 7, 8, hit.special ? 46 : 28, color, 1)
         .setDepth(6);
@@ -232,6 +188,7 @@ export function makeArena(hooks: ArenaHooks) {
         .circle(x, y, hit.special ? 30 : 18)
         .setStrokeStyle(3, color)
         .setDepth(6);
+      this.impacts.addMultiple([flash, ring]);
       this.tweens.add({
         targets: [flash, ring],
         scale: 1.8,
@@ -247,6 +204,16 @@ export function makeArena(hooks: ArenaHooks) {
     }
     update(_time: number, delta: number) {
       if (this.loadFailed || !this.energy) return;
+      // A new roster array marks a fresh match, round or practice reset.
+      const fighters = hooks.state().combat.fighters;
+      if (fighters !== this.lastFighters) {
+        this.lastFighters = fighters;
+        this.tweens.killTweensOf(this.impacts.getChildren());
+        this.impacts.clear(true, true);
+        this.cameras.main.resetFX();
+        effects.clear();
+        this.lastPose = ["", ""];
+      }
       hooks.advance(Math.min(delta, 100));
       const state = hooks.state();
       this.applyStage(state.stage);
@@ -281,7 +248,7 @@ export function makeArena(hooks: ArenaHooks) {
             ? "guard"
             : animationFor(f, this.clock, this.clock - this.poseSince[i]);
         const characterId = state.characters[i];
-        const character = visualCharacter(characterId);
+
         const art = this.art.get(characterId)!.get(key)!;
         const scale = presentation.fighterHeight / art.referenceHeight;
         let x = f.x * presentation.unit;
@@ -307,7 +274,7 @@ export function makeArena(hooks: ArenaHooks) {
         }
         const image = this.sprites[i];
         image
-          .setTexture(`${character.id}-${art.sheet}`, key)
+          .setTexture(characterId + "-pose-" + key)
           .setOrigin(art.anchorX / art.width, art.footY / art.height)
           .setScale(scale * f.facing, scale)
           .setPosition(Math.round(x), Math.round(y));
@@ -334,25 +301,10 @@ export function makeArena(hooks: ArenaHooks) {
           Math.abs(image.scaleY) *
           this.cameras.main.zoom
         ).toFixed(3);
-        if (f.attack?.kind === "special" && show) {
-          const phase = attackPhase(f),
-            radius =
-              phase === "startup"
-                ? 10 + f.attack.frame
-                : phase === "active"
-                  ? 52
-                  : 0;
-          if (radius) {
-            const ex = x + f.facing * (phase === "startup" ? 65 : 185),
-              ey = y - (f.attack.crouched ? 180 : 300);
-            this.energy.fillStyle(i === 0 ? 0x57e7ff : 0xff55d8, 0.28);
-            this.energy.fillCircle(ex, ey, radius);
-            this.energy.lineStyle(3, i === 0 ? 0x96ffff : 0xffbcf4, 0.95);
-            this.energy.strokeCircle(ex, ey, radius * 0.7);
-            this.energy.fillStyle(0xfff9d0, 0.8);
-            this.energy.fillCircle(ex, ey, radius * 0.24);
-          }
-        }
+        this.game.canvas.dataset[`p${i + 1}Technique`] =
+          f.attack?.move.technique ?? (f.escapeFrames ? "escape" : "none");
+        if (show && state.combat.phase === "fight" && state.screen === "fight")
+          drawTechnique(this.energy, f, x, y, presentation.groundY);
       });
     }
   };

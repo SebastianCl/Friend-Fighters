@@ -1,8 +1,12 @@
-# Amigos y Rivales — Distrito Neón
+# Amigos y Rivales v2
 
-Juego de pelea 2D para dos personas en un mismo computador, con pixel art detallado basado en la ilustración aprobada. Incluye versus local, práctica, teclado reasignable, mandos estándar, sonido y pantalla completa.
+Juego de pelea 2D con versus local, rival CPU, torneo y práctica. Se puede jugar con teclado reasignable o mando.
 
 La versión jugable incluye a **Sebastian**, **Rata** y **Mariana**. Cada jugador puede elegir cualquiera de los tres, incluidos combates espejo, sin cuentas ni servidor de aplicación.
+
+## Novedades de combate
+
+Los especiales hacen 18 de daño, cuestan 3 segundos de recarga y tienen distintas trayectorias. Consulta la [guía de técnicas y capturas de la versión 2](docs/amigos-y-rivales-v2.md).
 
 ## Ejecutar
 
@@ -33,16 +37,19 @@ npm run preview
 | Patada    | G         | K         |
 | Especial  | H         | L         |
 | Bloqueo   | E         | I         |
+| Agarre    | C         | M         |
 
-- Mantén **Bloqueo** para defender de pie; Agacharse + Bloqueo activa la guardia baja. Izquierda y derecha sirven únicamente para moverse. No puedes bloquear en el aire, atacando, recuperándote de un ataque o durante hit stun.
+- De pie, pulsa **atrás + puño** para interceptar un salto o **adelante + patada** para superar la guardia baja. Adelante apunta al rival.
+- Pulsa **Agarre** a corta distancia para lanzar al rival. Si te atrapa, pulsa Agarre durante los primeros seis cuadros para soltarte.
+- Mantén **Bloqueo** para defender de pie o **Agacharse + Bloqueo** para defender abajo. No puedes bloquear en el aire, atacando, recuperándote de un ataque o durante el aturdimiento de un golpe.
 - Los altos se bloquean de pie y se evaden agachado; los medios se bloquean en ambas posturas; los bajos solo agachado; los overhead solo de pie. Los imbloqueables nunca se bloquean. Sin contacto físico no hay daño ni bloqueo.
-- Puño de pie: alto. Patada y especial de pie: medios. Puño agachado: medio. Patada y especial agachados: bajos. Ataques aéreos: overhead (su tipo se conserva al aterrizar).
+- El puño de pie es alto. La patada sin avance y el especial de pie son medios. Puño agachado: medio. Patada y especial agachados: bajos. Ataques aéreos: overhead (su tipo se conserva al aterrizar).
 - Bloquear evita el daño normal. Solo los especiales producen chip: 2 puntos, sin reducir la vida por debajo de 1.
 - El guard stun dura 8 frames para puño, 12 para patada y 18 para especial, a 60 Hz. Impide moverse, saltar y atacar; permite cambiar de postura. Debes mantener Bloqueo y elegir la guardia correcta ante cada nuevo golpe. Soltar Bloqueo permite recibir daño. Las pulsaciones durante stun no se almacenan: suelta y vuelve a pulsar para saltar o atacar.
 - Suelta y vuelve a pulsar para repetir un ataque. El especial recarga durante tres segundos.
 - **Esc** o **Start** pausa. **R** reinicia la práctica. Cambiar de pestaña/ventana o desconectar un mando asignado pausa el juego.
 - **Guía de controles** permite cambiar y guardar teclas en este navegador. Escape, R, Tab, Enter y Espacio están reservados; no se admiten duplicados.
-- Mandos estándar: cruceta/stick para moverse; A/✕ para puño, B/○ para patada, X/□ para especial y Y/△ para bloqueo. Pulsa un botón para que el navegador detecte el mando y asígnalo en la selección. Los menús se operan con ratón/teclado.
+- En el Switch Pro usa la cruceta o el stick para moverte, B para puño, A para patada, L para agarre, R para bloqueo y ZL para especial. Pulsa un botón para que el navegador detecte el mando y asígnalo en la selección.
 - Admitidos: teclado compartido, dos mandos, teclado + mando. Las pulsaciones simultáneas en teclado dependen de su capacidad física.
 - El icono de la esquina superior derecha activa la pantalla completa.
 - **SONIDO** controla los efectos y **MÚSICA** controla por separado los temas chiptune. Ambas preferencias se guardan en el navegador. La música comienza con el primer clic o tecla, se atenúa durante la pausa y se retoma desde el mismo compás al volver a activarla.
@@ -58,7 +65,10 @@ El piloto separa la coordinación de partidas del navegador. Consulta la [decisi
 - `src/combat-state.ts`: vista de lectura del combate para sus consumidores.
 
 - `src/combat.ts`: simulación independiente a 60 pasos por segundo, ataques, colisiones, rounds y `combatSpace` para la geometría.
-- `src/animation.ts`: atlas de 21 poses y selección de fotograma según el estado y la fase real del ataque.
+- `src/techniques.ts` define los especiales y las técnicas direccionales.
+- `src/animation.ts` selecciona entre 21 poses base y 3 de agarre por luchador.
+- `src/fighter-render.ts` aplica una escala y un tratamiento de color comunes al cargar las hojas.
+- `src/effects/techniques.ts` dibuja los efectos según el fotograma del ataque.
 - `src/arena-renderer.ts`: carga de ilustraciones, anclajes, cámara, efectos y presentación en Phaser Canvas 2D.
 - `src/input.ts`: teclado, mandos y preferencias de teclas.
 - `src/main.ts` y `src/game.css`: flujo de menús, interfaz y conexión con el motor.
@@ -89,4 +99,4 @@ En Linux, Chromium puede requerir dependencias del sistema (`npx playwright inst
 - [ ] Diez partidas humanas seguidas sin bloqueos ni puntuaciones incorrectas.
 - [ ] Sesión con amigos para ajustar alcance, respuesta y claridad de las poses.
 
-Las pruebas automatizadas no sustituyen estas comprobaciones. No incluye todavía online, controles táctiles, rival con IA ni personajes adicionales basados en fotos.
+Las pruebas automatizadas no sustituyen estas comprobaciones. Quedan fuera de esta versión el juego en línea y los controles táctiles.

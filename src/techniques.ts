@@ -1,0 +1,103 @@
+import type {
+  AttackContext,
+  InputFrame,
+  Move,
+  MoveSetDefinition,
+} from "./combat";
+
+export type CharacterId = "sebastian" | "rata" | "mariana";
+export type MatchCharacters = readonly [CharacterId, CharacterId];
+export type Technique = "pulse" | "rush" | "cyclone" | "intercept" | "axe";
+
+export const signatures = {
+  sebastian: {
+    technique: "pulse",
+    name: "Pulso de tinta",
+    hint: "Proyectil de largo alcance",
+  },
+  rata: {
+    technique: "rush",
+    name: "Rayo fugaz",
+    hint: "Avanza y golpea de cerca",
+  },
+  mariana: {
+    technique: "cyclone",
+    name: "Ciclón rosa",
+    hint: "Patada amplia que aleja al rival",
+  },
+} as const;
+
+export const rushFrames = 6;
+export const rushSpeed = 14;
+const pulseStart = 72;
+const pulseSpeed = 12;
+const pulseFrames = 20;
+
+// At close range the pulse leaves the hands. At distance it skims the floor
+// so a timed jump can clear it, including its last active frame.
+export function pulseHeight(launch: number, activeFrame: number) {
+  const t = Math.max(0, Math.min(1, (activeFrame - 3) / 12));
+  return launch + (44 - launch) * t * t * (3 - 2 * t);
+}
+export function pulseDistance(activeFrame: number) {
+  return pulseStart + activeFrame * pulseSpeed;
+}
+
+// Damage, chip, guard type and recharge come from the shared special in each stance.
+const profiles = {
+  pulse: {
+    startup: 16,
+    active: pulseFrames,
+    recovery: 23,
+    reach: pulseDistance(pulseFrames - 1),
+  },
+  rush: { startup: 14, active: 6, recovery: 33, reach: 110 },
+  cyclone: { startup: 11, active: 13, recovery: 27, reach: 132, push: 42 },
+  intercept: {
+    startup: 5,
+    active: 7,
+    recovery: 23,
+    reach: 96,
+    contactHeight: 192,
+    attackType: "high",
+    damage: 9,
+    hitStun: 21,
+    push: 24,
+  },
+  axe: {
+    startup: 19,
+    active: 5,
+    recovery: 24,
+    reach: 111,
+    contactHeight: 132,
+    attackType: "overhead",
+    damage: 13,
+    hitStun: 24,
+    push: 20,
+  },
+} satisfies Record<Technique, Partial<Move>>;
+
+export function techniqueMove(
+  character: CharacterId | undefined,
+  kind: keyof MoveSetDefinition,
+  stance: AttackContext,
+  input: InputFrame,
+  facing: number,
+  base: Move,
+): Move {
+  const direction = (Number(input.right) - Number(input.left)) * facing;
+  let technique: Technique | undefined;
+  if (kind === "special" && character)
+    technique = signatures[character].technique;
+  if (stance === "standing") {
+    if (kind === "punch" && direction < 0) technique = "intercept";
+    if (kind === "kick" && direction > 0) technique = "axe";
+  }
+  if (!technique) return base;
+  return { ...base, ...profiles[technique], technique };
+}
+
+export function specialReach(character: CharacterId) {
+  const key = signatures[character].technique;
+  return profiles[key].reach + (key === "rush" ? rushFrames * rushSpeed : 0);
+}

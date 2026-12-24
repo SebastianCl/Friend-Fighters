@@ -1,3 +1,13 @@
+import {
+  pulseHeight,
+  pulseDistance,
+  rushFrames,
+  rushSpeed,
+  techniqueMove,
+  type MatchCharacters,
+  type Technique,
+} from "./techniques";
+
 export type Action =
   | "left"
   | "right"
@@ -65,6 +75,7 @@ export const guardCompatibility: Record<AttackType, readonly Stance[]> = {
   unblockable: [],
 };
 export interface Move {
+  technique?: Technique;
   attackType: AttackType;
   contactHeight: number;
   chipDamage: number;
@@ -186,7 +197,10 @@ export const combatSpace = {
   startX: [180, 460] as const,
 };
 export function hitHeight(f: Fighter): number {
-  return f.y + (f.attack?.move.contactHeight ?? combatSpace.punchHeight);
+  const a = f.attack;
+  return a?.launchHeight !== undefined
+    ? pulseHeight(a.launchHeight, a.frame - a.move.startup)
+    : f.y + (a?.move.contactHeight ?? combatSpace.punchHeight);
 }
 export interface Fighter {
   x: number;
@@ -204,6 +218,7 @@ export interface Fighter {
     kind: keyof MoveSetDefinition;
     frame: number;
     hit: boolean;
+    launchHeight?: number;
     crouched: boolean;
     move: Move;
   };
@@ -211,6 +226,7 @@ export interface Fighter {
   grabbedBy: number | null;
   throwFlight: null | { attacker: number; attackId: number; vx: number };
   landingRecovery: number;
+  escapeFrames: number;
 }
 export interface ComboState {
   id: number;
@@ -289,6 +305,7 @@ const makeFighter = (x: number, facing: 1 | -1): Fighter => ({
   grabbedBy: null,
   throwFlight: null,
   landingRecovery: 0,
+  escapeFrames: 0,
 });
 export class Combat {
   fighters: [Fighter, Fighter] = [
@@ -345,6 +362,7 @@ export class Combat {
   constructor(
     public practice = false,
     public moveSet: MoveSetDefinition = moves,
+    public readonly characters?: MatchCharacters,
   ) {}
   resetPositions() {
     this.grab = null;
@@ -370,6 +388,23 @@ export class Combat {
         if (this.roundWinner >= 0) this.round++;
       }
       return;
+    }
+    if (this.grab) {
+      const { attacker, defender, remaining } = this.grab;
+      const victim = this.fighters[defender];
+      if (remaining > 4 && inputs[defender].grab && !victim.previous.grab) {
+        const source = this.fighters[attacker];
+        source.attack = null;
+        victim.grabbedBy = null;
+        source.hitStun = victim.hitStun = 0;
+        source.escapeFrames = victim.escapeFrames = 10;
+        // The provisional grab in the counter never dealt damage.
+        const combo = this.combos[attacker];
+        combo.hits--;
+        combo.displayHits = combo.hits >= 2 ? combo.hits : 0;
+        this.endCombo(attacker);
+        this.grab = null;
+      }
     }
     if (this.grab) {
       const hold = this.grab;
@@ -424,6 +459,17 @@ export class Combat {
       }
       if (f.grabbedBy !== null) {
         f.pose = "hurt";
+        f.previous = { ...input };
+        continue;
+      }
+      if (f.escapeFrames > 0) {
+        f.escapeFrames--;
+        f.stance = "standing";
+        f.pose = f.escapeFrames ? "block" : "idle";
+        f.x = Math.max(
+          combatSpace.minX,
+          Math.min(combatSpace.maxX, f.x - f.facing * 3),
+        );
         f.previous = { ...input };
         continue;
       }
@@ -503,7 +549,14 @@ export class Combat {
             continue;
           const context: AttackContext =
             f.y > 0 || f.vy > 0 ? "airborne" : f.stance;
-          const move = resolveMove(this.moveSet[kind], context);
+          const move = techniqueMove(
+            this.characters?.[i],
+            kind,
+            context,
+            input,
+            f.facing,
+            resolveMove(this.moveSet[kind], context),
+          );
           if (move.cooldown === 0 || f.cooldown === 0) {
             f.attack = {
               id: this.nextAttackId++,
@@ -528,6 +581,19 @@ export class Combat {
       f.previous = { ...input };
     }
     const [a, b] = this.fighters;
+    // Both rushes use the same pre-movement gap, even in a mirror match.
+    const rushing = this.fighters.map(
+      ({ attack }) =>
+        attack?.move.technique === "rush" &&
+        attack.frame >= attack.move.startup - rushFrames &&
+        attack.frame < attack.move.startup,
+    );
+    const gap = Math.max(0, Math.abs(b.x - a.x) - combatSpace.separation);
+    const stride = Math.min(rushSpeed, gap / (rushing.every(Boolean) ? 2 : 1));
+    this.fighters.forEach((f, i) => {
+      if (rushing[i] && (this.fighters[1 - i].x - f.x) * f.facing > 0)
+        f.x += f.facing * stride;
+    });
     if (
       Math.abs(a.x - b.x) < combatSpace.separation &&
       a.y === 0 &&
@@ -565,7 +631,15 @@ export class Combat {
       if (!attack || wasStunned[i]) return;
       const move = attack.move,
         target = this.fighters[1 - i];
+      const pulse = move.technique === "pulse";
+      if (pulse && attack.frame === move.startup)
+        attack.launchHeight = f.y + move.contactHeight;
       const attackY = hitHeight(f);
+      const distance = (target.x - f.x) * f.facing;
+      const inReach = pulse
+        ? Math.abs(distance - pulseDistance(attack.frame - move.startup)) <=
+          combatSpace.bodyHalfWidth
+        : distance <= move.reach + combatSpace.bodyHalfWidth;
       const targetHeight =
         target.stance === "crouching"
           ? combatSpace.crouchingHeight
@@ -574,8 +648,8 @@ export class Combat {
         !attack.hit &&
         attack.frame >= move.startup &&
         attack.frame < move.startup + move.active &&
-        (target.x - f.x) * f.facing > 0 &&
-        Math.abs(target.x - f.x) <= move.reach + combatSpace.bodyHalfWidth &&
+        distance > 0 &&
+        inReach &&
         attackY >= target.y - 5 &&
         attackY <= target.y + targetHeight &&
         target.grabbedBy === null &&
@@ -638,6 +712,7 @@ export class Combat {
         t.stance = "standing";
       }
       t.attack = null;
+      const contactX = t.x - f.facing * combatSpace.bodyHalfWidth;
       t.x = Math.max(
         combatSpace.minX,
         Math.min(combatSpace.maxX, t.x + f.facing * result.push),
@@ -647,7 +722,7 @@ export class Combat {
         defender: 1 - i,
         attackId,
         attackKind,
-        x: t.x - f.facing * combatSpace.bodyHalfWidth,
+        x: contactX,
         y: hitY,
         blocked,
         special,

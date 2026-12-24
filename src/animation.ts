@@ -71,6 +71,32 @@ export function animationFor(
       phase === "active" ||
       (phase === "recovery" &&
         f.attack.frame < f.attack.move.startup + f.attack.move.active + 5);
+    const technique = f.attack.move.technique;
+    if (technique === "intercept")
+      return contact ? "punch-hit" : phase === "startup" ? "crouch" : "guard";
+    if (technique === "axe")
+      return contact ? "kick-hit" : phase === "startup" ? "kick-wind" : "guard";
+    if (technique === "rush" || technique === "cyclone") {
+      if (phase === "recovery" && !contact)
+        return f.y > 0 ? "land" : f.attack.crouched ? "crouch" : "guard";
+      if (!contact) {
+        if (f.y > 0) return "rise";
+        if (f.attack.crouched) return "crouch";
+        if (technique === "rush") return "punch-wind";
+        return f.attack.frame > f.attack.move.startup - 3
+          ? "kick-wind"
+          : "special-wind";
+      }
+      if (technique === "rush")
+        return f.y > 0
+          ? "air-punch"
+          : f.attack.crouched
+            ? "low-punch"
+            : "punch-hit";
+      if (f.attack.crouched) return "low-kick";
+      if (f.y > 0) return "air-kick";
+      return phase === "active" ? "kick-hit" : "kick-wind";
+    }
     if (f.y > 0)
       return contact
         ? kind === "kick"

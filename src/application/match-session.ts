@@ -1,5 +1,6 @@
 import { Combat, idle, type InputFrame } from "../combat";
 import type { CombatState } from "../combat-state";
+import type { MatchCharacters } from "../techniques";
 
 export const MATCH_STEP_MS = 1000 / 60;
 export type PlayerIndex = 0 | 1;
@@ -13,6 +14,7 @@ export interface StepObserver {
   afterStep(combat: CombatState, stepMs: number): void;
 }
 export interface MatchOptions {
+  characters?: MatchCharacters;
   practice?: boolean;
   inputs?: readonly [PlayerInput, PlayerInput];
 }
@@ -40,8 +42,12 @@ export class MatchSession {
     return this.suspended;
   }
 
-  start({ practice = false, inputs = [idle, idle] }: MatchOptions = {}): void {
-    this.current = new Combat(practice);
+  start({
+    practice = false,
+    inputs = [idle, idle],
+    characters,
+  }: MatchOptions = {}): void {
+    this.current = new Combat(practice, undefined, characters);
     this.sources = inputs;
     this.accumulator = 0;
     this.suspended = false;

@@ -1,7 +1,8 @@
 import { defaultStage } from "./stages";
 import { type AnimationKey, type AnimationRegion } from "./animation";
 
-export type CharacterId = "sebastian" | "rata" | "mariana";
+import type { CharacterId } from "./techniques";
+export type { CharacterId } from "./techniques";
 export type VisualSheetKey = AnimationRegion["sheet"];
 
 /** Visual-only contract. Coordinates are source pixels, independent of combat units. */

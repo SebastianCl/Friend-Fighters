@@ -76,6 +76,14 @@ export class VisualEffectsManager {
     return effect;
   }
 
+  clear(): void {
+    for (const effect of this._active) {
+      effect.destroy();
+      this._pool.push(effect);
+    }
+    this._active.length = 0;
+  }
+
   update(delta: number): void {
     for (let i = this._active.length - 1; i >= 0; i--) {
       const effect = this._active[i];

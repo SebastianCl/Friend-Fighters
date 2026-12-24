@@ -27,6 +27,7 @@ it("compiles the application with ECMAScript alone and only domain dependencies"
   // New domain modules must be explicitly admitted; presentation stays outside.
   const domain = new Set([
     resolve("src/combat.ts"),
+    resolve("src/techniques.ts"),
     resolve("src/combat-state.ts"),
   ]);
   const application = resolve("src/application") + sep;

@@ -270,20 +270,25 @@
 }
 .character-options {
   display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 9px;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
 }
 .character-card {
   display: flex;
-  min-width: 0;
+  flex-direction: column;
   align-items: center;
-  gap: 9px;
-  padding: 7px;
-  border: 1px solid #564071;
-  background: #170d2d;
-  color: #f8efff;
-  text-align: left;
-  cursor: pointer;
+  justify-content: flex-end;
+  position: relative;
+  min-width: 0;
+  padding: 0;
+  border: 1px solid #594075;
+  color: #eee6fc;
+  overflow: hidden;
+  background: repeating-linear-gradient(
+    -50deg,
+    #221739 0 8px,
+    #1c1232 8px 16px
+  );
 }
 .character-card:hover,
 .character-card:focus-visible {
@@ -299,29 +304,89 @@
   box-shadow: inset 0 0 0 1px #ff7cda;
 }
 .character-card img {
-  width: 62px;
-  height: 62px;
-  flex: 0 0 62px;
-  object-fit: cover;
-  object-position: top center;
+  width: 100%;
+  height: 100px;
+  object-fit: contain;
+  object-position: bottom;
   image-rendering: pixelated;
-  background: #0a0618;
 }
-.character-card span {
-  min-width: 0;
+.character-card[aria-pressed="true"] img {
+  background: radial-gradient(ellipse at bottom, #22aed4a8, transparent 75%);
+}
+.player-selection:nth-child(2) .character-card[aria-pressed="true"] img {
+  background: radial-gradient(ellipse at bottom, #ff47c57d, transparent 75%);
 }
 .character-card strong {
   display: block;
-  font-size: 11px;
+  text-align: center;
+  width: 100%;
+  padding: 7px 0;
+  font-size: 12px;
+  letter-spacing: 1px;
+  background: #0b061bd9;
+}
+.character-card[aria-pressed="true"] strong {
+  background: #64e5ff;
+  color: #140b27;
+}
+.player-selection:nth-child(2) .character-card[aria-pressed="true"] strong {
+  background: #ff7cda;
+}
+.player-selection:nth-child(2) .character-card img {
+  transform: scaleX(-1);
+}
+.devices {
+  display: flex;
+  gap: 12px;
+}
+.devices label {
+  min-width: 0;
+  flex: 1;
+}
+.signature {
+  margin-top: 14px;
+  padding: 3px 10px;
+  border-left: 3px solid currentColor;
+  color: #68fff0;
+}
+.signature[data-move="rush"] {
+  color: #ffca53;
+}
+.signature[data-move="cyclone"] {
+  color: #ff82cc;
+}
+.signature b {
+  font-size: 15px;
+  text-transform: uppercase;
   letter-spacing: 1px;
 }
-.character-card small {
+.signature span {
   display: block;
-  margin-top: 5px;
-  color: #bfa2d1;
-  font-size: 6px;
-  line-height: 1.35;
-  letter-spacing: 0.5px;
+  font:
+    14px/1.5 Arial,
+    sans-serif;
+  color: #eee5ff;
+}
+.health .meter-name {
+  font-size: 11px;
+  letter-spacing: 1px;
+  padding: 3px 7px;
+  background: #100723da;
+  color: #fff;
+}
+.technique-guide {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  padding: 14px;
+  background: #110a23;
+  font:
+    13px/1.4 Arial,
+    sans-serif;
+}
+.technique-guide b {
+  display: block;
+  color: #fff258;
 }
 .fighter-profile {
   display: flex;
@@ -351,8 +416,8 @@
   display: block;
   font-size: 8px;
   letter-spacing: 2px;
-  margin-top: 22px;
-  color: #b3a0c7;
+  margin-top: 14px;
+  color: #c9b5dc;
 }
 .selections select {
   display: block;
@@ -648,8 +713,10 @@
 .stage-card small {
   display: block;
   margin-top: 3px;
-  color: #bfa2d1;
-  font-size: 6px;
+  color: #d5c5e4;
+  font:
+    10px Arial,
+    sans-serif;
   line-height: 1.35;
   letter-spacing: 0.5px;
 }

@@ -34,6 +34,28 @@ describe("VisualEffectsManager", () => {
     expect(graphics.destroy).toHaveBeenCalledOnce();
   });
 
+  it("descarta los efectos de la pelea anterior antes de reutilizar el grupo", () => {
+    const manager = new VisualEffectsManager();
+    manager.init({} as Phaser.Scene);
+    const graphic = {
+      setPosition: vi.fn().mockReturnThis(),
+      setDepth: vi.fn().mockReturnThis(),
+      destroy: vi.fn(),
+    };
+    const update = vi.fn();
+    manager.registerType("spark", {
+      create: (effect) => {
+        effect.graphics = graphic as unknown as Phaser.GameObjects.Graphics;
+      },
+      update,
+    });
+    manager.spawn("spark", { x: 10, y: 15 });
+    manager.clear();
+    manager.update(40);
+    expect(graphic.destroy).toHaveBeenCalledOnce();
+    expect(update).not.toHaveBeenCalled();
+  });
+
   it("reinicia Screen Flash con la intensidad más reciente y omite bloqueos", () => {
     const manager = new VisualEffectsManager();
     const flash = vi.fn();

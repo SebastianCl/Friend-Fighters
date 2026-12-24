@@ -1,3 +1,4 @@
+import { specialReach, rushFrames, rushSpeed } from "./techniques";
 import type { CombatState } from "./combat-state";
 import { combatSpace, idle, type InputFrame } from "./combat";
 
@@ -42,6 +43,8 @@ export class CpuController {
     if (
       self.hp <= 0 ||
       self.hitStun > 0 ||
+      self.guardStun > 0 ||
+      self.escapeFrames > 0 ||
       self.attack ||
       self.grabbedBy !== null ||
       self.throwFlight ||
@@ -53,7 +56,11 @@ export class CpuController {
     if (
       threat &&
       !threat.hit &&
-      distance <= threat.move.reach + combatSpace.bodyHalfWidth + 25 &&
+      distance <=
+        threat.move.reach +
+          combatSpace.bodyHalfWidth +
+          25 +
+          (threat.move.technique === "rush" ? rushFrames * rushSpeed : 0) &&
       this.random() < 0.55
     ) {
       if (threat.move.attackType === "unblockable") {
@@ -68,7 +75,31 @@ export class CpuController {
       return;
     }
 
+    const character = combat.characters?.[index];
+    const range = character
+      ? specialReach(character) + combatSpace.bodyHalfWidth
+      : 145;
+    if (
+      character &&
+      self.y === 0 &&
+      opponent.y > 20 &&
+      distance < 123 &&
+      this.random() < 0.55
+    ) {
+      this.held[away] = true;
+      this.pulse.punch = true;
+      return;
+    }
     if (distance > 145) {
+      if (
+        self.cooldown === 0 &&
+        self.y === 0 &&
+        distance <= range &&
+        this.random() < 0.4
+      ) {
+        this.pulse.special = true;
+        return;
+      }
       this.held[toward] = true;
       if (distance < 225 && self.y === 0 && this.random() < 0.1)
         this.pulse.up = true;
@@ -91,9 +122,22 @@ export class CpuController {
       this.random() < 0.16
     ) {
       this.pulse.grab = true;
-    } else if (self.cooldown === 0 && distance <= 145 && this.random() < 0.16) {
+    } else if (
+      self.cooldown === 0 &&
+      distance <= range &&
+      this.random() < 0.16
+    ) {
       this.pulse.special = true;
     } else if (distance <= 135 && this.random() < 0.6) {
+      if (
+        character &&
+        opponent.stance === "crouching" &&
+        self.y === 0 &&
+        this.random() < 0.5
+      ) {
+        this.held.down = false;
+        this.held[toward] = true;
+      }
       this.pulse.kick = true;
     } else if (distance <= 112) {
       this.pulse.punch = true;
