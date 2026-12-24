@@ -35,15 +35,16 @@ import { MusicPlayer } from "./music";
 import { createTournament, type Tournament } from "./tournament";
 import { createTournamentParticipants } from "./tournament-setup";
 import { renderTournamentBracket } from "./tournament-view";
+import { assetUrl } from "./asset-url";
 
 const app = document.querySelector<HTMLDivElement>("#app")!;
-app.innerHTML = `<div class="game-viewport"><section class="arena arcade-stage"><div id="game"></div><header class="arena-header"><a class="arcade-brand brand" href="#" aria-label="Menú principal"><span class="brand-icon">AR</span> AMIGOS Y <b>RIVALES</b></a><div class="header-actions"><button id="sound" aria-label="Silenciar sonido">SONIDO ON</button><button id="music" aria-label="Silenciar música" aria-pressed="true">MÚSICA ON</button><button id="fullscreen" aria-label="Pantalla completa" aria-pressed="false"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M7 2H2v5M13 2h5v5M18 13v5h-5M7 18H2v-5"/></svg></button></div></header><div id="hud" hidden></div><div id="overlay"></div><footer class="arena-toolbar game-toolbar"><span id="mode-label">VERSUS LOCAL / EDICIÓN NEÓN</span><div id="fight-tools" hidden><button id="pause-button">Ⅱ PAUSA</button><button id="reset-practice" hidden>↺ REINICIAR PRÁCTICA</button></div><nav><button id="controls-top">GUÍA DE CONTROLES</button><a class="visual-preview-link" href="/visual-preview.html">NUEVO ESTILO VISUAL ↗</a></nav></footer></section></div><p id="asset-status" class="asset-status" role="status">Cargando la arena y las animaciones…</p><p id="fullscreen-status" class="sr-only" role="status"></p><dialog id="controls-dialog" aria-labelledby="controls-title"></dialog>`;
+app.innerHTML = `<div class="game-viewport"><section class="arena arcade-stage"><div id="game"></div><header class="arena-header"><a class="arcade-brand brand" href="#" aria-label="Menú principal"><span class="brand-icon">AR</span> AMIGOS Y <b>RIVALES</b></a><div class="header-actions"><button id="sound" aria-label="Silenciar sonido">SONIDO ON</button><button id="music" aria-label="Silenciar música" aria-pressed="true">MÚSICA ON</button><button id="fullscreen" aria-label="Pantalla completa" aria-pressed="false"><svg viewBox="0 0 20 20"><path d="M7 2H2v5M13 2h5v5M18 13v5h-5M7 18H2v-5"/></svg></button></div></header><div id="hud" hidden></div><div id="overlay"></div><footer class="arena-toolbar game-toolbar"><span id="mode-label">VERSUS LOCAL / EDICIÓN NEÓN</span><div id="fight-tools" hidden><button id="pause-button">Ⅱ PAUSA</button><button id="reset-practice" hidden>↺ REINICIAR PRÁCTICA</button></div><nav><button id="controls-top">GUÍA DE CONTROLES</button><a class="visual-preview-link" href="${assetUrl("/visual-preview.html")}">NUEVO ESTILO VISUAL ↗</a></nav></footer></section></div><p id="asset-status" class="asset-status" role="status">Cargando la arena y las animaciones…</p><p id="fullscreen-status" class="sr-only" role="status"></p><dialog id="controls-dialog" aria-labelledby="controls-title"></dialog>`;
 let assetsReady = false;
 let portraits = new Map<CharacterId, string>();
 
 function characterCard(id: CharacterId) {
   const fighter = visualCharacter(id);
-  return `<img src="${portraits.get(id) ?? fighter.portrait}" alt=""/><strong>${fighter.name}</strong>`;
+  return `<img src="${portraits.get(id) ?? assetUrl(fighter.portrait)}" alt=""/><strong>${fighter.name}</strong>`;
 }
 function specialInfo(id: CharacterId) {
   const special = signatures[id];
@@ -92,7 +93,7 @@ const gameLayer = document.querySelector<HTMLDivElement>("#game")!;
 function applyStage() {
   gameLayer.style.setProperty(
     "--stage-background",
-    stageBackgroundCss(stageById(stageId)),
+    stageBackgroundCss(assetUrl(stageById(stageId).background)),
   );
 }
 applyStage();
@@ -104,7 +105,7 @@ function chooseStage(id: StageId) {
   applyStage();
 }
 function stageOptionsMarkup() {
-  return `<div class="stage-selection"><h3>ESCENARIO</h3><div class="stage-options">${stages.map((stage) => `<button class="stage-card" data-stage="${stage.id}" aria-label="Elegir escenario ${stage.name}" aria-pressed="${stageId === stage.id}"><img src="${stage.background}" alt=""/><span><strong>${stage.name}</strong><small>${stage.title}</small></span></button>`).join("")}</div></div>`;
+  return `<div class="stage-selection"><h3>ESCENARIO</h3><div class="stage-options">${stages.map((stage) => `<button class="stage-card" data-stage="${stage.id}" aria-label="Elegir escenario ${stage.name}" aria-pressed="${stageId === stage.id}"><img src="${assetUrl(stage.background)}" alt=""/><span><strong>${stage.name}</strong><small>${stage.title}</small></span></button>`).join("")}</div></div>`;
 }
 function bindStageOptions(rerender: () => void) {
   document.querySelectorAll<HTMLButtonElement>("[data-stage]").forEach(
@@ -824,3 +825,4 @@ document.querySelector<HTMLAnchorElement>(".brand")!.onclick = (e) => {
   }
 };
 menu();
+
