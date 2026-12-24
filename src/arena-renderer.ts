@@ -12,6 +12,7 @@ import { visualCharacters, type CharacterId } from "./visual-assets";
 import { stageById, stages, type StageId } from "./stages";
 import { drawTechnique } from "./effects/techniques";
 import { renderPose, guardPortrait } from "./fighter-render";
+import { assetUrl } from "./asset-url";
 
 type FrameArt = Omit<ReturnType<typeof renderPose>, "canvas">;
 export interface ArenaState {
@@ -52,14 +53,17 @@ export function makeArena(hooks: ArenaHooks) {
     appliedStage: StageId | null = null;
     preload() {
       for (const character of visualCharacters) {
-        this.load.image(character.id + "-base", character.sprite);
-        this.load.image(character.id + "-grab", character.sheets.grab);
+        this.load.image(character.id + "-base", assetUrl(character.sprite));
+        this.load.image(character.id + "-grab", assetUrl(character.sheets.grab));
       }
-      this.load.image("landing-dust-source", "/art/combat-v2/landing-dust.png");
+      this.load.image(
+        "landing-dust-source",
+        assetUrl("/art/combat-v2/landing-dust.png"),
+      );
       // Backgrounds are CSS layers; loading them here warms the cache and
       // surfaces missing files through the same error path as the sprites.
       for (const stage of stages)
-        this.load.image(`stage-${stage.id}`, stage.background);
+        this.load.image(`stage-${stage.id}`, assetUrl(stage.background));
       this.load.on("loaderror", () => {
         this.loadFailed = true;
         hooks.error();
@@ -309,3 +313,4 @@ export function makeArena(hooks: ArenaHooks) {
     }
   };
 }
+
