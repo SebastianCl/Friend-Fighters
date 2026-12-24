@@ -2,16 +2,17 @@ import {
   visualFighter as fighter,
   visualStage as scene,
 } from "./visual-assets";
+import { assetUrl } from "./asset-url";
 import "./visual-preview.css";
 
 const app = document.querySelector<HTMLElement>("#visual-app")!;
 app.innerHTML = `
   <div class="viewport">
     <section class="arena" aria-label="Dos vistas del mismo luchador en Distrito Neón">
-      <img class="backdrop" src="${scene.background}" alt="Calle nocturna de pixel art iluminada por letreros cian, magenta y amarillos" fetchpriority="high" />
+      <img class="backdrop" src="${assetUrl(scene.background)}" alt="Calle nocturna de pixel art iluminada por letreros cian, magenta y amarillos" fetchpriority="high" />
       <div class="atmosphere" aria-hidden="true"></div>
       <header class="arena-header">
-        <a class="arcade-brand" href="/" aria-label="Volver al juego"><span class="brand-icon">AR</span>AMIGOS Y <b>RIVALES</b></a>
+        <a class="arcade-brand" href="${assetUrl("/")}" aria-label="Volver al juego"><span class="brand-icon">AR</span>AMIGOS Y <b>RIVALES</b></a>
         <p class="edition"><span></span> NUEVA DIRECCIÓN VISUAL <i>/</i> VOL. 02</p>
         <button class="menu-toggle" data-dialog="menu">☰ <span>MENÚ</span></button>
       </header>
@@ -31,8 +32,8 @@ app.innerHTML = `
       <div class="stage-label"><span>ESCENARIO 01</span><strong>DISTRITO NEÓN</strong><i>00:24 AM / AFTER HOURS</i></div>
       <div class="ground-shadow shadow-one" aria-hidden="true"></div>
       <div class="ground-shadow shadow-two" aria-hidden="true"></div>
-      <img class="fighter fighter-one" src="${fighter.sprite}" alt="Sebastián en posición de guardia" fetchpriority="high" />
-      <img class="fighter fighter-two" src="${fighter.sprite}" alt="El mismo luchador reflejado, mirando hacia su rival" />
+      <img class="fighter fighter-one" src="${assetUrl(fighter.sprite)}" alt="Sebastián en posición de guardia" fetchpriority="high" />
+      <img class="fighter fighter-two" src="${assetUrl(fighter.sprite)}" alt="El mismo luchador reflejado, mirando hacia su rival" />
       <div class="corner-label corner-one"><b>01</b><span>SEBASTIAN<small>PERSONAJE DE REFERENCIA</small></span></div>
       <div class="corner-label corner-two"><span>SEBASTIAN<small>PRUEBA ESTÁTICA · OTRA ESQUINA</small></span><b>02</b></div>
       <footer class="arena-toolbar">
@@ -49,15 +50,15 @@ app.innerHTML = `
   <p id="fullscreen-status" class="sr-only" role="status"></p>
   <dialog id="portrait-dialog" class="art-dialog" aria-labelledby="portrait-title">
     <header class="dialog-heading"><div><p>FIGHTER FILE / 001</p><h2 id="portrait-title">LA IDENTIDAD<br>ESTÁ EN LOS DETALLES.</h2></div><button class="close-dialog" aria-label="Cerrar retrato">×</button></header>
-    <div class="portrait-layout"><img class="portrait-art" src="${fighter.portrait}" alt="Retrato de Sebastián" /><div class="portrait-copy"><span class="tiny-label">SEBASTIAN</span><h3>MISMA MIRADA.<br>NUEVA ARENA.</h3><p>Rostro, peinado y proporciones basados en la ilustración que compartiste.</p><dl><div><dt>ESTILO</dt><dd>Ilustración de combate detallada</dd></div><div><dt>APARIENCIA</dt><dd>Conservada de la referencia</dd></div><div><dt>ESTADO</dt><dd>Guardia · prueba estática</dd></div></dl><a class="asset-link" href="${fighter.portrait}" target="_blank" rel="noopener">ABRIR RETRATO ORIGINAL ↗</a></div></div>
+    <div class="portrait-layout"><img class="portrait-art" src="${assetUrl(fighter.portrait)}" alt="Retrato de Sebastián" /><div class="portrait-copy"><span class="tiny-label">SEBASTIAN</span><h3>MISMA MIRADA.<br>NUEVA ARENA.</h3><p>Rostro, peinado y proporciones basados en la ilustración que compartiste.</p><dl><div><dt>ESTILO</dt><dd>Ilustración de combate detallada</dd></div><div><dt>APARIENCIA</dt><dd>Conservada de la referencia</dd></div><div><dt>ESTADO</dt><dd>Guardia · prueba estática</dd></div></dl><a class="asset-link" href="${assetUrl(fighter.portrait)}" target="_blank" rel="noopener">ABRIR RETRATO ORIGINAL ↗</a></div></div>
     <p class="dialog-note">El parecido se compara con la ilustración aportada. Las animaciones y las fotos originales de tus amigos corresponden a la siguiente etapa.</p>
   </dialog>
   <dialog id="compare-dialog" class="art-dialog comparison-dialog" aria-labelledby="compare-title">
     <header class="dialog-heading"><div><p>REFERENCIA / ADAPTACIÓN</p><h2 id="compare-title">RECONOCER ANTES<br>DE ANIMAR.</h2></div><button class="close-dialog" aria-label="Cerrar comparación">×</button></header>
-    <div class="compare-grid"><figure><figcaption><b>01</b> TU REFERENCIA</figcaption><div class="compare-image reference-image"><img src="${scene.reference}" alt="Ilustración original proporcionada como referencia" /></div></figure><figure><figcaption><b>02</b> ATLAS DE MOVIMIENTOS</figcaption><div class="compare-image transparency-grid"><img src="${fighter.sprite}" alt="Atlas de movimientos sobre una cuadrícula que muestra su transparencia" /></div></figure><figure><figcaption><b>03</b> ROSTRO EN DETALLE</figcaption><div class="compare-image portrait-image"><img src="${fighter.portrait}" alt="Retrato generado para comparar los rasgos con la referencia" /></div></figure></div>
+    <div class="compare-grid"><figure><figcaption><b>01</b> TU REFERENCIA</figcaption><div class="compare-image reference-image"><img src="${assetUrl(scene.reference)}" alt="Ilustración original proporcionada como referencia" /></div></figure><figure><figcaption><b>02</b> ATLAS DE MOVIMIENTOS</figcaption><div class="compare-image transparency-grid"><img src="${assetUrl(fighter.sprite)}" alt="Atlas de movimientos sobre una cuadrícula que muestra su transparencia" /></div></figure><figure><figcaption><b>03</b> ROSTRO EN DETALLE</figcaption><div class="compare-image portrait-image"><img src="${assetUrl(fighter.portrait)}" alt="Retrato generado para comparar los rasgos con la referencia" /></div></figure></div>
     <p class="dialog-note">Compara forma del rostro, peinado, silueta y ropa. En la arena usamos el mismo sprite en ambos lados para evaluar escala y legibilidad.</p>
   </dialog>
-  <dialog id="menu-dialog" class="menu-dialog" aria-labelledby="menu-title"><button class="close-dialog" aria-label="Cerrar menú">×</button><p class="tiny-label">Amigos y Rivales / VOL. 02</p><h2 id="menu-title">UNA NUEVA<br>ESQUINA.</h2><p>Una prueba de estilo, antes del próximo round.</p><button class="menu-primary close-menu">VOLVER A LA ARENA <span>→</span></button><button class="menu-secondary" data-switch="portrait">EXPLORAR PERSONAJE <span>↗</span></button><button class="menu-secondary" data-switch="compare">COMPARAR REFERENCIA <span>↗</span></button><a class="original-link" href="/">IR AL JUEGO</a><small>Esta pantalla es una prueba visual estática.<br>Las mecánicas y las animaciones están disponibles en el juego.</small></dialog>
+  <dialog id="menu-dialog" class="menu-dialog" aria-labelledby="menu-title"><button class="close-dialog" aria-label="Cerrar menú">×</button><p class="tiny-label">Amigos y Rivales / VOL. 02</p><h2 id="menu-title">UNA NUEVA<br>ESQUINA.</h2><p>Una prueba de estilo, antes del próximo round.</p><button class="menu-primary close-menu">VOLVER A LA ARENA <span>→</span></button><button class="menu-secondary" data-switch="portrait">EXPLORAR PERSONAJE <span>↗</span></button><button class="menu-secondary" data-switch="compare">COMPARAR REFERENCIA <span>↗</span></button><a class="original-link" href="${assetUrl("/")}">IR AL JUEGO</a><small>Esta pantalla es una prueba visual estática.<br>Las mecánicas y las animaciones están disponibles en el juego.</small></dialog>
 `;
 
 const arena = document.querySelector<HTMLElement>(".arena")!;
@@ -167,3 +168,4 @@ Promise.all(
       "No se pudo cargar una ilustración. Recarga la página para volver a intentarlo.";
     status.classList.add("load-error");
   });
+
