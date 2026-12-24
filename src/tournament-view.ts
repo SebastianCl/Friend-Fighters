@@ -4,6 +4,7 @@ import type {
   TournamentParticipant,
 } from "./tournament";
 import { visualCharacter, type CharacterId } from "./visual-assets";
+import { assetUrl } from "./asset-url";
 
 function roundLabel(round: number, totalRounds: number): string {
   if (round === totalRounds) return "FINAL";
@@ -35,7 +36,7 @@ function participantMarkup(
 
   const character = visualCharacter(participant.character);
   const winner = participant.id === winnerId;
-  return `<div class="tournament-slot${winner ? " tournament-slot-winner" : ""}"><img src="${character.portrait}" alt=""/><span class="tournament-slot-text"><strong>${escapeHtml(participant.id)}</strong><small>${character.name}</small></span>${winner ? '<span class="tournament-winner-label">GANADOR</span>' : ""}</div>`;
+  return `<div class="tournament-slot${winner ? " tournament-slot-winner" : ""}"><img src="${assetUrl(character.portrait)}" alt=""/><span class="tournament-slot-text"><strong>${escapeHtml(participant.id)}</strong><small>${character.name}</small></span>${winner ? '<span class="tournament-winner-label">GANADOR</span>' : ""}</div>`;
 }
 
 function matchMarkup(
@@ -70,3 +71,4 @@ export function renderTournamentBracket(
     "",
   )}</div></div><div class="tournament-actions"><p>${currentMatch ? `SIGUIENTE COMBATE: RONDA ${currentMatch.round} · ${currentMatch.participants.map(({ id }) => escapeHtml(id)).join(" VS ")}` : "TORNEO FINALIZADO"}</p><div>${currentMatch ? '<button class="primary" id="tournament-start" data-requires-assets>PELEAR SIGUIENTE COMBATE →</button>' : ""}<button class="secondary" id="tournament-back">VOLVER AL MENÚ</button></div></div></div>`;
 }
+
