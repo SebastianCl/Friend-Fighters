@@ -15,10 +15,6 @@ Usar GitHub Pages mediante GitHub Actions. El repositorio ya está en GitHub, pu
 
 Netlify o Cloudflare Pages serían alternativas válidas si se priorizan previews de pull requests, configuración de dominio más guiada o una CDN adicional. Vercel también encaja, aunque aporta menos valor para este sitio estático que para una aplicación con rutas dinámicas o backend.
 
-## Decisiones abiertas
-
-- Confirmar si los teléfonos deben poder jugar mediante controles táctiles o solo abrir la página.
-
 ## Decisiones tomadas
 
 - El repositorio será público.
