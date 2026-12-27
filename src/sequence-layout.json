@@ -1,0 +1,27 @@
+{
+  "width": 448,
+  "height": 352,
+  "pivotX": 224,
+  "pivotY": 328,
+  "referenceHeight": 280,
+  "columns": 8,
+  "actions": {
+    "guard": 4,
+    "walk": 6,
+    "jump": 4,
+    "punch": 5,
+    "kick": 6,
+    "special": 7,
+    "low-punch": 3,
+    "low-kick": 3,
+    "low-special": 5,
+    "air-punch": 3,
+    "air-kick": 3,
+    "air-special": 5,
+    "crouch": 1,
+    "block": 1,
+    "hurt": 2,
+    "fall": 2,
+    "grab": 4
+  }
+}

@@ -324,6 +324,8 @@ export class Combat {
   ];
   wins = [0, 0];
   ticks: number | null;
+  /** Elapsed simulation steps, including in practice and untimed matches. */
+  elapsedTicks = 0;
   private readonly roundTicks: number | null;
   phase: "fight" | "round" | "over" = "fight";
   transition = 0;
@@ -381,6 +383,7 @@ export class Combat {
     this.ticks = this.roundTicks;
   }
   resetPositions() {
+    this.elapsedTicks = 0;
     this.grab = null;
     this.clearCombos();
     this.fighters = [
@@ -393,6 +396,7 @@ export class Combat {
     this.transition = 0;
   }
   step(inputs: [InputFrame, InputFrame]) {
+    this.elapsedTicks++;
     this.hits = [];
     for (const combo of this.combos) {
       if (combo.displayFrames > 0 && --combo.displayFrames === 0)

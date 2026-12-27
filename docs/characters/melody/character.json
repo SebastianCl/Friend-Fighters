@@ -1,0 +1,17 @@
+{
+  "id": "melody",
+  "name": "Melody",
+  "design": {
+    "image": "design-v1.png",
+    "prompt": "design-v1.md",
+    "referenceHeight": 1280,
+    "anchorX": 594,
+    "face": [321, 0, 455, 455],
+    "approvedHash": "798061cbeeb6d23dabd453841e3f597153504e4f3227b1c0e902c3257c9097e3"
+  },
+  "appearance": "Cabello negro largo y ondulado, aros plateados, top deportivo blanco, shorts negros y zapatillas blancas. Rama de flores en el brazo derecho, cerca del codo.",
+  "special": {
+    "name": "Flor ascendente",
+    "description": "Golpe de palma con el brazo tatuado y estela de pétalos. De pie intercepta saltos cercanos y pasa por encima de un rival agachado."
+  }
+}

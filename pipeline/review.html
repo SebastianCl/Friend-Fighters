@@ -1,0 +1,230 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Revisión de personaje</title>
+    <link rel="stylesheet" href="/src/game.css" />
+    <style>
+      body {
+        margin: 0;
+        background: #100c20;
+        color: #fff9ee;
+        font:
+          16px "Segoe UI",
+          sans-serif;
+      }
+      main {
+        width: 1280px;
+        padding: 32px;
+        margin: auto;
+      }
+      header,
+      section,
+      footer,
+      .detail {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+      }
+      header {
+        padding-bottom: 22px;
+      }
+      h1 {
+        font:
+          italic 900 52px/1 Arial,
+          sans-serif;
+        text-transform: uppercase;
+        margin: 7px 0 0;
+        letter-spacing: -2px;
+      }
+      small,
+      figcaption,
+      .label {
+        font:
+          bold 14px/1.2 "Courier New",
+          monospace;
+        letter-spacing: 2px;
+        text-transform: uppercase;
+        color: #75e8ff;
+      }
+      header div:last-child {
+        text-align: right;
+      }
+      h2 {
+        margin: 6px 0 0;
+        font-size: 28px;
+      }
+      header div:last-child small {
+        color: #ff90dd;
+      }
+      figure {
+        width: 882px;
+        height: 540px;
+        position: relative;
+        margin: 0;
+        overflow: hidden;
+        background: center -130px/1280px 720px no-repeat;
+        border: 1px solid #47365e;
+      }
+      figure::before {
+        position: absolute;
+        inset: 0;
+        content: "";
+        background: linear-gradient(
+          #120b228c,
+          #160e2522 26%,
+          #160e2533 83%,
+          #110b22dc
+        );
+      }
+      figure canvas {
+        position: absolute;
+        transform-origin: 0 0;
+        image-rendering: pixelated;
+      }
+      figcaption {
+        position: absolute;
+        width: 100%;
+        bottom: 14px;
+        display: flex;
+        justify-content: space-around;
+        color: white;
+        text-shadow: 0 1px 4px #0a061a;
+      }
+      aside {
+        width: 312px;
+        height: 540px;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+      }
+      #face {
+        width: 312px;
+        height: 312px;
+        background: linear-gradient(135deg, #eee0ff, #b2c1f5);
+        display: block;
+      }
+      .detail {
+        padding: 20px 0 0;
+        border-top: 1px solid #493665;
+      }
+      .character-card {
+        width: 140px;
+      }
+      .detail span {
+        font: 14px monospace;
+        color: #b6adcf;
+      }
+      footer {
+        margin-top: 18px;
+        color: #c8bfd9;
+        font-size: 16px;
+      }
+      footer b {
+        color: #fff258;
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <header>
+        <div>
+          <small>Amigos y Rivales &nbsp; / &nbsp; Diseño de personaje</small>
+          <h1></h1>
+        </div>
+        <div>
+          <small>Ataque especial</small>
+          <h2></h2>
+        </div>
+      </header>
+      <section>
+        <figure>
+          <figcaption><span></span><span>Mariana</span></figcaption>
+        </figure>
+        <aside>
+          <small>Detalle del rostro</small
+          ><canvas id="face" width="624" height="624"></canvas>
+          <div class="detail">
+            <div><small>Selección</small><br /><span>100 × 100 px</span></div>
+            <div class="character-card" aria-pressed="true">
+              <img alt="Miniatura de selección" /><strong></strong>
+            </div>
+          </div>
+        </aside>
+      </section>
+      <footer>
+        <span
+          ><b>Guardia</b> &nbsp;·&nbsp; Escala de combate en Distrito Neón</span
+        ><span id="version"></span>
+      </footer>
+    </main>
+    <script type="module">
+      import { guardPortrait, renderPose } from "/src/fighter-render.ts";
+      import { visualCharacter } from "/src/visual-assets.ts";
+      import { defaultStage } from "/src/stages.ts";
+      const $ = (selector) => document.querySelector(selector);
+      async function load(src) {
+        const image = new Image();
+        image.src = src;
+        await image.decode();
+        return image;
+      }
+      async function review() {
+        const id = new URLSearchParams(location.search).get("id");
+        if (!/^[a-z][a-z0-9-]*$/.test(id ?? ""))
+          throw Error("Falta el parámetro id.");
+        const base = "/docs/characters/" + id + "/";
+        const { design, name, special } = await (
+          await fetch(base + "character.json")
+        ).json();
+        const rival = visualCharacter("mariana");
+        const [source, other, backdrop] = await Promise.all([
+          load(base + design.image),
+          load(rival.sheets.guard),
+          load(defaultStage.background),
+        ]);
+        $("figure").style.backgroundImage = "url(" + backdrop.src + ")";
+        const pose = renderPose(source, {
+          x: 0,
+          y: 0,
+          width: source.width,
+          height: source.height,
+          anchorX: design.anchorX,
+          referenceHeight: design.referenceHeight,
+        });
+        const comparison = renderPose(
+          other,
+          rival.regions.find((r) => r.key === "guard"),
+        );
+        for (const [art, x, sign] of [
+          [pose, 220, 1],
+          [comparison, 660, -1],
+        ]) {
+          const scale = rival.displayHeight / art.referenceHeight;
+          Object.assign(art.canvas.style, {
+            left: x - sign * art.anchorX * scale + "px",
+            top: defaultStage.groundY - 130 - art.footY * scale + "px",
+            transform: "scale(" + sign * scale + "," + scale + ")",
+          });
+          $("figure").append(art.canvas);
+        }
+        $("#face")
+          .getContext("2d")
+          .drawImage(source, ...design.face, 0, 0, 624, 624);
+        $("h1").textContent =
+          $("figcaption span").textContent =
+          $("strong").textContent =
+            name.toUpperCase();
+        $("h2").textContent = special.name;
+        $("#version").textContent = design.image;
+        $("img").src = guardPortrait(pose);
+        await $("img").decode();
+        document.body.dataset.ready = "yes";
+      }
+      review().catch((error) => {
+        document.body.dataset.error = error.message;
+        console.error(error);
+      });
+    </script>
+  </body>
+</html>

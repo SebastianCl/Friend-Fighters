@@ -1,5 +1,7 @@
 import { defaultStage } from "./stages";
 import { type AnimationKey, type AnimationRegion } from "./animation";
+import { sequenceRegions, sequenceSize } from "./fighter-sequence";
+import layout from "./sequence-layout.json" with { type: "json" };
 
 import type { CharacterId } from "./techniques";
 export type { CharacterId } from "./techniques";
@@ -7,6 +9,7 @@ export type VisualSheetKey = AnimationRegion["sheet"];
 
 /** Visual-only contract. Coordinates are source pixels, independent of combat units. */
 export interface VisualCharacterAsset {
+  sequenced?: boolean;
   id: CharacterId;
   name: string;
   title: string;
@@ -175,6 +178,39 @@ export const marianaRegions: readonly AnimationRegion[] = [
   marianaRegion("low-special", "air", 0, 1600, 320, 320),
 ];
 
+export function sequenceCharacter(
+  id: CharacterId,
+  name: string,
+  title: string,
+): VisualCharacterAsset {
+  const sprite = "/art/characters/" + id + "/animation-atlas.png";
+  return {
+    id,
+    name,
+    title,
+    sprite,
+    sequenced: true,
+    portrait: "/art/characters/" + id + "/avatar.png",
+    sheets: {
+      guard: sprite,
+      breathe: sprite,
+      motion: sprite,
+      air: sprite,
+      grab: sprite,
+    },
+    regions: sequenceRegions,
+    sourceSize: sequenceSize,
+    visibleBounds: {
+      left: 0,
+      top: layout.pivotY - layout.referenceHeight,
+      right: layout.width,
+      bottom: layout.pivotY,
+    },
+    groundAnchor: { x: layout.pivotX, y: layout.pivotY },
+    displayHeight: 420,
+    facing: "right",
+  };
+}
 export const visualCharacters: readonly VisualCharacterAsset[] = [
   {
     id: "sebastian",
@@ -236,6 +272,7 @@ export const visualCharacters: readonly VisualCharacterAsset[] = [
     displayHeight: 420,
     facing: "right",
   },
+  sequenceCharacter("melody", "MELODY", "Flor ascendente"),
 ];
 
 export const visualFighter = visualCharacters[0];

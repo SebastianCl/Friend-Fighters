@@ -1,0 +1,388 @@
+{
+  "designHash": "798061cbeeb6d23dabd453841e3f597153504e4f3227b1c0e902c3257c9097e3",
+  "frames": {
+    "guard-1": {
+      "file": "design-v1.png",
+      "referenceHeight": 1280,
+      "root": [594, 1296]
+    },
+    "guard-2": {
+      "file": "sheet-1.png",
+      "rect": [0, 0, 443, 443],
+      "root": [239, 414],
+      "referenceHeight": 393
+    },
+    "guard-3": {
+      "file": "sheet-1.png",
+      "rect": [443, 0, 443, 443],
+      "root": [679, 414],
+      "referenceHeight": 393
+    },
+    "guard-4": {
+      "file": "sheet-1.png",
+      "rect": [887, 0, 443, 443],
+      "root": [1119, 414],
+      "referenceHeight": 393
+    },
+    "walk-1": {
+      "file": "sheet-1.png",
+      "rect": [1330, 0, 443, 443],
+      "root": [1530, 414],
+      "referenceHeight": 393
+    },
+    "walk-2": {
+      "file": "sheet-1.png",
+      "rect": [0, 443, 443, 443],
+      "root": [224, 861],
+      "referenceHeight": 393
+    },
+    "walk-3": {
+      "file": "sheet-2.png",
+      "rect": [0, 0, 443, 443],
+      "root": [225, 414],
+      "referenceHeight": 393
+    },
+    "walk-4": {
+      "file": "sheet-2.png",
+      "rect": [443, 0, 443, 443],
+      "root": [664, 414],
+      "referenceHeight": 393
+    },
+    "walk-5": {
+      "file": "sheet-2.png",
+      "rect": [887, 0, 443, 443],
+      "root": [1105, 414],
+      "referenceHeight": 393
+    },
+    "walk-6": {
+      "file": "sheet-2.png",
+      "rect": [1330, 0, 443, 443],
+      "root": [1561, 414],
+      "referenceHeight": 393
+    },
+    "jump-1": {
+      "file": "sheet-2.png",
+      "rect": [0, 443, 443, 443],
+      "root": [218, 861],
+      "referenceHeight": 410
+    },
+    "jump-2": {
+      "file": "sheet-2.png",
+      "rect": [443, 443, 443, 443],
+      "root": [668, 836],
+      "referenceHeight": 395
+    },
+    "jump-3": {
+      "file": "sheet-2.png",
+      "rect": [887, 443, 443, 443],
+      "root": [1100, 841],
+      "referenceHeight": 395
+    },
+    "jump-4": {
+      "file": "sheet-2.png",
+      "rect": [1330, 443, 443, 443],
+      "root": [1551, 866],
+      "referenceHeight": 399
+    },
+    "punch-1": {
+      "file": "sheet-3.png",
+      "rect": [0, 0, 443, 443],
+      "root": [220, 419],
+      "referenceHeight": 400
+    },
+    "punch-2": {
+      "file": "sheet-3.png",
+      "rect": [443, 0, 443, 443],
+      "root": [659, 419],
+      "referenceHeight": 400
+    },
+    "punch-3": {
+      "file": "sheet-3.png",
+      "rect": [887, 0, 443, 443],
+      "root": [1105, 419],
+      "referenceHeight": 400
+    },
+    "punch-4": {
+      "file": "sheet-3.png",
+      "rect": [1330, 0, 443, 443],
+      "root": [1550, 419],
+      "referenceHeight": 400
+    },
+    "punch-5": {
+      "file": "sheet-3.png",
+      "rect": [0, 443, 443, 443],
+      "root": [220, 863],
+      "referenceHeight": 400
+    },
+    "kick-1": {
+      "file": "sheet-1.png",
+      "rect": [443, 443, 443, 443],
+      "root": [650, 861],
+      "referenceHeight": 393
+    },
+    "kick-2": {
+      "file": "sheet-1.png",
+      "rect": [887, 443, 443, 443],
+      "root": [1052, 861],
+      "referenceHeight": 393
+    },
+    "kick-3": {
+      "file": "sheet-1.png",
+      "rect": [1330, 443, 443, 443],
+      "root": [1460, 861],
+      "referenceHeight": 393
+    },
+    "kick-4": {
+      "file": "sheet-3.png",
+      "rect": [443, 443, 443, 443],
+      "root": [600, 863],
+      "referenceHeight": 400
+    },
+    "kick-5": {
+      "file": "sheet-3.png",
+      "rect": [887, 443, 443, 443],
+      "root": [1056, 863],
+      "referenceHeight": 400
+    },
+    "kick-6": {
+      "file": "sheet-3.png",
+      "rect": [1330, 443, 443, 443],
+      "root": [1545, 863],
+      "referenceHeight": 400
+    },
+    "special-1": {
+      "file": "sheet-4.png",
+      "rect": [0, 0, 443, 435],
+      "root": [225, 428],
+      "referenceHeight": 403
+    },
+    "special-2": {
+      "file": "sheet-4.png",
+      "rect": [443, 0, 443, 443],
+      "root": [672, 428],
+      "referenceHeight": 403
+    },
+    "special-3": {
+      "file": "sheet-4.png",
+      "rect": [887, 0, 443, 443],
+      "root": [1099, 428],
+      "referenceHeight": 403
+    },
+    "special-4": {
+      "file": "sheet-4.png",
+      "rect": [1330, 0, 443, 443],
+      "root": [1544, 428],
+      "referenceHeight": 403
+    },
+    "special-5": {
+      "file": "sheet-4.png",
+      "rect": [0, 435, 443, 452],
+      "root": [224, 872],
+      "referenceHeight": 403
+    },
+    "special-6": {
+      "file": "sheet-4.png",
+      "rect": [443, 443, 443, 443],
+      "root": [666, 872],
+      "referenceHeight": 403
+    },
+    "special-7": {
+      "file": "sheet-4.png",
+      "rect": [887, 443, 443, 443],
+      "root": [1107, 872],
+      "referenceHeight": 403
+    },
+    "low-punch-1": {
+      "file": "sheet-5.png",
+      "rect": [443, 0, 443, 443],
+      "root": [663, 430],
+      "referenceHeight": 535
+    },
+    "low-punch-2": {
+      "file": "sheet-5.png",
+      "rect": [887, 0, 443, 443],
+      "root": [1095, 430],
+      "referenceHeight": 535
+    },
+    "low-punch-3": {
+      "file": "sheet-5.png",
+      "rect": [1330, 0, 443, 443],
+      "root": [1550, 430],
+      "referenceHeight": 535
+    },
+    "low-kick-1": {
+      "file": "sheet-5.png",
+      "rect": [0, 443, 443, 443],
+      "root": [211, 857],
+      "referenceHeight": 485
+    },
+    "low-kick-2": {
+      "file": "sheet-5.png",
+      "rect": [442, 443, 500, 444],
+      "root": [625, 857],
+      "referenceHeight": 485
+    },
+    "low-kick-3": {
+      "file": "sheet-5.png",
+      "rect": [942, 443, 388, 444],
+      "root": [1105, 857],
+      "referenceHeight": 485
+    },
+    "low-special-1": {
+      "file": "sheet-6.png",
+      "rect": [0, 0, 443, 443],
+      "root": [215, 412],
+      "referenceHeight": 548
+    },
+    "low-special-2": {
+      "file": "sheet-6.png",
+      "rect": [443, 0, 443, 443],
+      "root": [654, 411],
+      "referenceHeight": 548
+    },
+    "low-special-3": {
+      "file": "sheet-6.png",
+      "rect": [887, 0, 443, 443],
+      "root": [1088, 411],
+      "referenceHeight": 548
+    },
+    "low-special-4": {
+      "file": "sheet-6.png",
+      "rect": [1330, 0, 443, 443],
+      "root": [1534, 411],
+      "referenceHeight": 548
+    },
+    "low-special-5": {
+      "file": "sheet-6.png",
+      "rect": [0, 443, 443, 443],
+      "root": [218, 861],
+      "referenceHeight": 548
+    },
+    "air-punch-1": {
+      "file": "sheet-6.png",
+      "rect": [443, 443, 443, 443],
+      "root": [658, 935],
+      "referenceHeight": 503
+    },
+    "air-punch-2": {
+      "file": "sheet-6.png",
+      "rect": [887, 443, 443, 443],
+      "root": [1080, 939],
+      "referenceHeight": 503
+    },
+    "air-punch-3": {
+      "file": "sheet-6.png",
+      "rect": [1330, 443, 443, 443],
+      "root": [1533, 926],
+      "referenceHeight": 503
+    },
+    "air-kick-1": {
+      "file": "sheet-7.png",
+      "rect": [0, 0, 443, 443],
+      "root": [210, 495],
+      "referenceHeight": 505
+    },
+    "air-kick-2": {
+      "file": "sheet-7.png",
+      "rect": [443, 0, 500, 443],
+      "root": [625, 511],
+      "referenceHeight": 505
+    },
+    "air-kick-3": {
+      "file": "sheet-7.png",
+      "rect": [943, 0, 385, 443],
+      "root": [1100, 499],
+      "referenceHeight": 505
+    },
+    "air-special-1": {
+      "file": "sheet-7.png",
+      "rect": [1330, 0, 443, 443],
+      "root": [1519, 495],
+      "referenceHeight": 515
+    },
+    "air-special-2": {
+      "file": "sheet-7.png",
+      "rect": [0, 443, 443, 443],
+      "root": [215, 953],
+      "referenceHeight": 510
+    },
+    "air-special-3": {
+      "file": "sheet-7.png",
+      "rect": [443, 443, 443, 443],
+      "root": [640, 954],
+      "referenceHeight": 510
+    },
+    "air-special-4": {
+      "file": "sheet-7.png",
+      "rect": [887, 443, 443, 443],
+      "root": [1115, 948],
+      "referenceHeight": 510
+    },
+    "air-special-5": {
+      "file": "sheet-7.png",
+      "rect": [1330, 443, 443, 443],
+      "root": [1549, 933],
+      "referenceHeight": 510
+    },
+    "crouch-1": {
+      "file": "sheet-5.png",
+      "rect": [0, 0, 443, 443],
+      "root": [221, 430],
+      "referenceHeight": 535
+    },
+    "block-1": {
+      "file": "sheet-4.png",
+      "rect": [1330, 443, 443, 443],
+      "root": [1546, 872],
+      "referenceHeight": 403
+    },
+    "hurt-1": {
+      "file": "sheet-8.png",
+      "rect": [0, 0, 443, 443],
+      "root": [222, 425],
+      "referenceHeight": 400
+    },
+    "hurt-2": {
+      "file": "sheet-8.png",
+      "rect": [443, 0, 443, 443],
+      "root": [674, 425],
+      "referenceHeight": 400
+    },
+    "fall-1": {
+      "file": "sheet-8.png",
+      "rect": [887, 0, 443, 443],
+      "root": [1098, 386],
+      "referenceHeight": 400
+    },
+    "fall-2": {
+      "file": "sheet-8.png",
+      "rect": [1330, 0, 443, 443],
+      "root": [1548, 422],
+      "referenceHeight": 400
+    },
+    "grab-1": {
+      "file": "sheet-8.png",
+      "rect": [0, 443, 443, 443],
+      "root": [201, 870],
+      "referenceHeight": 397
+    },
+    "grab-2": {
+      "file": "sheet-8.png",
+      "rect": [443, 443, 443, 443],
+      "root": [663, 870],
+      "referenceHeight": 397
+    },
+    "grab-3": {
+      "file": "sheet-8.png",
+      "rect": [887, 443, 443, 443],
+      "root": [1107, 870],
+      "referenceHeight": 397
+    },
+    "grab-4": {
+      "file": "sheet-8.png",
+      "rect": [1330, 443, 443, 443],
+      "root": [1516, 870],
+      "referenceHeight": 397
+    }
+  }
+}

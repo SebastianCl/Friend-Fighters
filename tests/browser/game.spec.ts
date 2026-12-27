@@ -1,4 +1,5 @@
 import { test, expect } from "@playwright/test";
+import { signatures } from "../../src/techniques";
 
 test("el control de sonido se guarda y restaura", async ({ page }) => {
   await page.goto("/");
@@ -156,7 +157,9 @@ test("Sebastian, Rata y Mariana se eligen por esquina y permiten combate espejo"
   await page.goto("/");
   await page.getByRole("button", { name: "JUGAR VERSUS" }).click();
 
-  await expect(page.locator("[data-character]")).toHaveCount(6);
+  await expect(page.locator("[data-character]")).toHaveCount(
+    Object.keys(signatures).length * 2,
+  );
   await expect(
     page.getByRole("button", { name: "Elegir SEBASTIAN para jugador 1" }),
   ).toHaveAttribute("aria-pressed", "true");

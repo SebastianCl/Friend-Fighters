@@ -1,5 +1,6 @@
 import Phaser from "phaser";
-import { animationFor, attackPhase, type AnimationKey } from "./animation";
+import { animationFor, attackPhase, type AnimationRegion } from "./animation";
+import { sequenceFrame } from "./fighter-sequence";
 import { type Hit } from "./combat";
 import type { CombatState } from "./combat-state";
 import { effects } from "./effects/visual-effects-manager";
@@ -8,7 +9,11 @@ import {
   LANDING_DUST_ANIMATION,
   LANDING_DUST_CONFIG,
 } from "./effects/landing-dust";
-import { visualCharacters, type CharacterId } from "./visual-assets";
+import {
+  visualCharacters,
+  visualCharacter,
+  type CharacterId,
+} from "./visual-assets";
 import { stageById, stages, type StageId } from "./stages";
 import { drawTechnique } from "./effects/techniques";
 import { renderPose, guardPortrait } from "./fighter-render";
@@ -38,7 +43,7 @@ export const presentation = {
 
 export function makeArena(hooks: ArenaHooks) {
   return class NeonArena extends Phaser.Scene {
-    art = new Map<CharacterId, Map<AnimationKey, FrameArt>>();
+    art = new Map<CharacterId, Map<AnimationRegion["key"], FrameArt>>();
     sprites: Phaser.GameObjects.Image[] = [];
     shadows: Phaser.GameObjects.Ellipse[] = [];
     rings: Phaser.GameObjects.Ellipse[] = [];
@@ -49,12 +54,17 @@ export function makeArena(hooks: ArenaHooks) {
     clock = 0;
     lastPose = ["", ""];
     poseSince = [0, 0];
+    sequenceSince = [0, 0];
     loadFailed = false;
     appliedStage: StageId | null = null;
     preload() {
       for (const character of visualCharacters) {
         this.load.image(character.id + "-base", assetUrl(character.sprite));
-        this.load.image(character.id + "-grab", assetUrl(character.sheets.grab));
+        if (!character.sequenced)
+          this.load.image(
+            character.id + "-grab",
+            assetUrl(character.sheets.grab),
+          );
       }
       this.load.image(
         "landing-dust-source",
@@ -97,14 +107,14 @@ export function makeArena(hooks: ArenaHooks) {
         });
         const portraits = new Map<CharacterId, string>();
         for (const character of visualCharacters) {
-          const characterArt = new Map<AnimationKey, FrameArt>();
+          const characterArt = new Map<AnimationRegion["key"], FrameArt>();
           for (const region of character.regions) {
             const sheet = region.sheet === "grab" ? "grab" : "base";
             const source = this.textures
               .get(character.id + "-" + sheet)
               .getSourceImage() as HTMLImageElement;
             const pose = renderPose(source, region);
-            if (region.key === "guard")
+            if (region.key === "guard" || region.key === "guard-1")
               portraits.set(character.id, guardPortrait(pose));
             const { canvas, ...art } = pose;
             this.textures.addCanvas(
@@ -179,6 +189,7 @@ export function makeArena(hooks: ArenaHooks) {
         sebastian: 0x59fff5,
         rata: 0xffc535,
         mariana: 0xff70e3,
+        melody: 0xffacaa,
       }[hooks.state().characters[hit.attacker]];
       const color = hit.blocked
         ? 0x76eaff
@@ -208,8 +219,10 @@ export function makeArena(hooks: ArenaHooks) {
     }
     update(_time: number, delta: number) {
       if (this.loadFailed || !this.energy) return;
+      hooks.advance(Math.min(delta, 100));
+      const state = hooks.state();
       // A new roster array marks a fresh match, round or practice reset.
-      const fighters = hooks.state().combat.fighters;
+      const fighters = state.combat.fighters;
       if (fighters !== this.lastFighters) {
         this.lastFighters = fighters;
         this.tweens.killTweensOf(this.impacts.getChildren());
@@ -218,8 +231,6 @@ export function makeArena(hooks: ArenaHooks) {
         effects.clear();
         this.lastPose = ["", ""];
       }
-      hooks.advance(Math.min(delta, 100));
-      const state = hooks.state();
       this.applyStage(state.stage);
       this.game.canvas.dataset.cameraShakeActive = String(
         this.cameras.main.shakeEffect.isRunning,
@@ -246,6 +257,7 @@ export function makeArena(hooks: ArenaHooks) {
         if (pose !== this.lastPose[i]) {
           this.lastPose[i] = pose;
           this.poseSince[i] = this.clock;
+          this.sequenceSince[i] = state.combat.elapsedTicks;
         }
         const key =
           state.combat.phase !== "fight" && f.hp > 0
@@ -253,7 +265,21 @@ export function makeArena(hooks: ArenaHooks) {
             : animationFor(f, this.clock, this.clock - this.poseSince[i]);
         const characterId = state.characters[i];
 
-        const art = this.art.get(characterId)!.get(key)!;
+        // The last knockout finishes animating even after MatchSession stops stepping.
+        const age =
+          f.hp === 0
+            ? this.clock - this.poseSince[i]
+            : state.combat.elapsedTicks - this.sequenceSince[i];
+        const preview =
+          state.screen === "menu" ||
+          state.screen === "select" ||
+          (state.combat.phase !== "fight" && f.hp > 0);
+        const frame = !visualCharacter(characterId).sequenced
+          ? key
+          : preview
+            ? "guard-1"
+            : sequenceFrame(f, fighters[1 - i], age);
+        const art = this.art.get(characterId)!.get(frame)!;
         const scale = presentation.fighterHeight / art.referenceHeight;
         let x = f.x * presentation.unit;
         const airborneOffset =
@@ -278,7 +304,7 @@ export function makeArena(hooks: ArenaHooks) {
         }
         const image = this.sprites[i];
         image
-          .setTexture(characterId + "-pose-" + key)
+          .setTexture(characterId + "-pose-" + frame)
           .setOrigin(art.anchorX / art.width, art.footY / art.height)
           .setScale(scale * f.facing, scale)
           .setPosition(Math.round(x), Math.round(y));
@@ -298,6 +324,7 @@ export function makeArena(hooks: ArenaHooks) {
         this.game.canvas.dataset[`p${i + 1}GuardStun`] = String(f.guardStun);
         this.game.canvas.dataset[`p${i + 1}Y`] = String(f.y);
         this.game.canvas.dataset[`p${i + 1}Animation`] = key;
+        this.game.canvas.dataset[`p${i + 1}Frame`] = frame;
         this.game.canvas.dataset[`p${i + 1}Character`] = characterId;
         this.game.canvas.dataset[`p${i + 1}X`] = String(Math.round(x));
         this.game.canvas.dataset[`p${i + 1}RenderedHeight`] = (

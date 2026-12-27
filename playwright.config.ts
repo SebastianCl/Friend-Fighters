@@ -4,14 +4,16 @@ export default defineConfig({
   timeout: 90000,
   workers: 1,
   use: {
-    baseURL: "http://127.0.0.1:5173",
+    baseURL: "http://127.0.0.1:5193",
     headless: true,
+    channel: process.env.PLAYWRIGHT_CHANNEL || undefined,
     viewport: { width: 1440, height: 1100 },
     launchOptions: { args: ["--no-sandbox"] },
   },
   webServer: {
-    command: "npm run dev -- --port 5173",
-    url: "http://127.0.0.1:5173",
+    command:
+      "node node_modules/vite/bin/vite.js --host 127.0.0.1 --port 5193 --strictPort --base /",
+    url: "http://127.0.0.1:5193",
     reuseExistingServer: true,
   },
 });

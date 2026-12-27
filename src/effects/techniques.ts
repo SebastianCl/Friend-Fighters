@@ -29,7 +29,7 @@ export function drawTechnique(
     a.launchHeight === undefined
       ? y - contactHeight * 2
       : ground - pulseHeight(a.launchHeight, t) * 2;
-  if (t >= active || frame < 0) return;
+  if (t >= active + (technique === "bloom" ? 8 : 0) || frame < 0) return;
   const charge = Math.min(1, (frame + 1) / startup);
   const line = (
     points: number[][],
@@ -97,7 +97,54 @@ export function drawTechnique(
       py = v;
     }
   };
-  if (technique === "pulse") {
+  if (technique === "bloom") {
+    // Palm positions on the three active drawings, in unmirrored arena pixels.
+    const high = a.move.attackType === "high";
+    const contact = high
+      ? [
+          [140, -315],
+          [157, -404],
+          [60, -435],
+        ][Math.min(2, Math.floor((t * 3) / active))]
+      : a.crouched
+        ? [149, -159]
+        : [154, -238];
+    const [dx, dy] =
+      t < 0 ? [a.crouched ? -53 : -70, a.crouched ? -122 : -170] : contact;
+    const fade = t < active ? 1 : 1 - (t - active) / 8;
+    const bloom = t < 0 ? charge * 0.26 : Math.min(1, (t + 2) / 6);
+    if (t >= 0 && t < active) {
+      const end = y + dy - cy;
+      const path = Array.from({ length: 14 }, (_, i) => {
+        const u = i / 13;
+        return [
+          dx - 122 * (1 - u) + Math.sin(u * Math.PI) * 49,
+          end + (1 - u) * (high ? 157 : 55),
+        ];
+      });
+      line(path, 18, 0xff6284, 0.38);
+      line(path, 5, 0xffdeda, 0.87);
+    }
+    for (let j = 0; j < 12; j++) {
+      const angle = (j * Math.PI) / 6 + 0.11 * frame;
+      const radius =
+        (23 + ((j * 29) % 76) + Math.max(0, t - active) * 6) * bloom;
+      const px = dx + Math.cos(angle) * radius;
+      const py =
+        y + dy + Math.sin(angle) * radius + Math.max(0, t - active) ** 2 * 0.4;
+      const size = (12 + (j % 4)) * bloom;
+      const sx = Math.cos(angle) * size,
+        sy = Math.sin(angle) * size;
+      g.fillStyle([0xff6884, 0xffb1bf, 0xfff3e1][j % 3], fade);
+      g.beginPath();
+      g.moveTo(cx(px - sx), py - sy);
+      g.lineTo(cx(px + sy * 0.48), py - sx * 0.48);
+      g.lineTo(cx(px + sx), py + sy);
+      g.lineTo(cx(px - sy * 0.48), py + sx * 0.48);
+      g.closePath();
+      g.fillPath();
+    }
+  } else if (technique === "pulse") {
     if (a.hit) return;
     const dx = t < 0 ? 74 : pulseDistance(t) * 2;
     const r = t < 0 ? 8 + charge * 28 : 39;

@@ -1,4 +1,5 @@
 import { type Fighter } from "./combat";
+import type { SequenceKey } from "./fighter-sequence";
 export type AnimationKey =
   | "guard"
   | "breathe"
@@ -25,13 +26,14 @@ export type AnimationKey =
   | "grab-hold"
   | "grab-throw";
 export interface AnimationRegion {
-  key: AnimationKey;
+  key: AnimationKey | SequenceKey;
   sheet: "motion" | "air" | "guard" | "breathe" | "grab";
   x: number;
   y: number;
   width: number;
   height: number;
   anchorX: number;
+  anchorY?: number;
   referenceHeight: number;
 }
 export function attackPhase(

@@ -74,7 +74,10 @@ export function renderPose(source: HTMLImageElement, region: AnimationRegion) {
     width,
     height,
     anchorX: margin + Math.round(region.anchorX * ratio),
-    footY: bottom + 1,
+    footY:
+      region.anchorY === undefined
+        ? bottom + 1
+        : margin + Math.round(region.anchorY * ratio),
     referenceHeight: gridHeight,
     bounds: { left, top, right, bottom },
   };

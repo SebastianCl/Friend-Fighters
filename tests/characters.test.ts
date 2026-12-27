@@ -3,11 +3,12 @@ import { sebastianRegions as animationRegions } from "../src/visual-assets";
 import { visualCharacter, visualCharacters } from "../src/visual-assets";
 
 describe("catálogo visual de personajes", () => {
-  it("registra a Sebastian, Rata y Mariana con IDs, nombres y retratos únicos", () => {
+  it("registra a los luchadores con IDs, nombres y retratos únicos", () => {
     expect(visualCharacters.map(({ id, name }) => ({ id, name }))).toEqual([
       { id: "sebastian", name: "SEBASTIAN" },
       { id: "rata", name: "RATA" },
       { id: "mariana", name: "MARIANA" },
+      { id: "melody", name: "MELODY" },
     ]);
     expect(
       new Set(visualCharacters.map((character) => character.id)).size,
@@ -17,7 +18,7 @@ describe("catálogo visual de personajes", () => {
     ).toBe(visualCharacters.length);
   });
 
-  it("ofrece 24 poses y la hoja de agarre para cada personaje", () => {
+  it("conserva el formato clásico y admite secuencias completas", () => {
     const expectedKeys = [
       ...animationRegions.map((region) => region.key),
       "grab-reach",
@@ -32,27 +33,22 @@ describe("catálogo visual de personajes", () => {
         "guard",
         "motion",
       ]);
-      expect(character.regions.map((region) => region.key).sort()).toEqual(
-        expectedKeys,
-      );
+      const keys = character.regions.map((region) => region.key);
+      if (character.sequenced) {
+        expect(keys).toHaveLength(64);
+        expect(new Set(keys).size).toBe(64);
+        expect(keys).toContain("grab-4");
+      } else expect(keys.sort()).toEqual(expectedKeys);
     }
   });
 
   it("mantiene todas las regiones dentro de sus hojas y con anclajes válidos", () => {
     for (const character of visualCharacters) {
       for (const region of character.regions) {
-        const width =
+        const { width, height } =
           region.sheet === "grab"
-            ? 2400
-            : character.id === "mariana"
-              ? 1280
-              : 1024;
-        const height =
-          region.sheet === "grab"
-            ? 800
-            : character.id === "mariana"
-              ? 1920
-              : 1536;
+            ? { width: 2400, height: 800 }
+            : character.sourceSize;
         expect(region.x).toBeGreaterThanOrEqual(0);
         expect(region.y).toBeGreaterThanOrEqual(0);
         expect(region.x + region.width).toBeLessThanOrEqual(width);

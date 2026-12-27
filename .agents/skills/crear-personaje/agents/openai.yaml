@@ -1,0 +1,4 @@
+interface:
+  display_name: "Crear personaje"
+  short_description: "Crea luchadores desde fotos y valida sus animaciones"
+  default_prompt: "Usa $crear-personaje para crear un luchador a partir de una carpeta de fotos en Fighter Friends."

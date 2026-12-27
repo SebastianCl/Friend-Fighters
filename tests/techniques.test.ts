@@ -26,7 +26,7 @@ function run(
   return hits;
 }
 
-for (const id of ["sebastian", "rata", "mariana"] as const) {
+for (const id of Object.keys(signatures) as CharacterId[]) {
   describe(id, () => {
     for (const attacker of [0, 1] as const) {
       it(
@@ -53,7 +53,7 @@ for (const id of ["sebastian", "rata", "mariana"] as const) {
       const distance = specialReach(id) + 30;
       for (const extra of [0, 1]) {
         const c = duel(id, distance + extra);
-        expect(new CpuController(() => 0.2).frame(c, 1).special).toBe(
+        expect(new CpuController(() => 0.15).frame(c, 1).special).toBe(
           extra === 0,
         );
         expect(run(c, 60, { special: true }).length).toBe(extra === 0 ? 1 : 0);
@@ -64,7 +64,7 @@ for (const id of ["sebastian", "rata", "mariana"] as const) {
         const c = duel(id);
         run(c, 1, { special: true, down });
         expect(c.fighters[0].attack?.move.attackType).toBe(
-          down ? "low" : "mid",
+          down ? "low" : id === "melody" ? "high" : "mid",
         );
         expect(run(c, 60, {}, { block: true, down })).toMatchObject([
           { blocked: true },

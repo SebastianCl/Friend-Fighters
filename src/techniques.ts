@@ -5,9 +5,10 @@ import type {
   MoveSetDefinition,
 } from "./combat";
 
-export type CharacterId = "sebastian" | "rata" | "mariana";
+export type CharacterId = keyof typeof signatures;
 export type MatchCharacters = readonly [CharacterId, CharacterId];
-export type Technique = "pulse" | "rush" | "cyclone" | "intercept" | "axe";
+export type Technique =
+  "pulse" | "rush" | "cyclone" | "bloom" | "intercept" | "axe";
 
 export const signatures = {
   sebastian: {
@@ -24,6 +25,11 @@ export const signatures = {
     technique: "cyclone",
     name: "Ciclón rosa",
     hint: "Patada amplia que aleja al rival",
+  },
+  melody: {
+    technique: "bloom",
+    name: "Flor ascendente",
+    hint: "Palma alta que intercepta saltos cercanos",
   },
 } as const;
 
@@ -53,6 +59,14 @@ const profiles = {
   },
   rush: { startup: 14, active: 6, recovery: 33, reach: 110 },
   cyclone: { startup: 11, active: 13, recovery: 27, reach: 132, push: 42 },
+  bloom: {
+    startup: 8,
+    active: 8,
+    recovery: 30,
+    reach: 105,
+    attackType: "high",
+    contactHeight: 192,
+  },
   intercept: {
     startup: 5,
     active: 7,
@@ -94,6 +108,8 @@ export function techniqueMove(
     if (kind === "kick" && direction > 0) technique = "axe";
   }
   if (!technique) return base;
+  if (technique === "bloom" && stance !== "standing")
+    return { ...base, technique };
   return { ...base, ...profiles[technique], technique };
 }
 

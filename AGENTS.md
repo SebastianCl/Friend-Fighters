@@ -32,6 +32,10 @@ Recent history uses short imperative commits in Spanish and occasional Conventio
 
 The game should run without external runtime services. Do not commit local browser state, generated reports, or machine-specific configuration. Keep new assets deterministic and documented in `docs/` when prompts or art decisions matter.
 
+## Character creation
+
+When adding a fighter from photos or resuming a character, follow [`$crear-personaje`](.agents/skills/crear-personaje/SKILL.md). Keep personal photos in the external source folder. Wait for explicit design approval before producing animation drawings. Use the saved character record to resume work across sessions.
+
 ## graphify
 
 This project has a knowledge graph at graphify-out/ with god nodes, community structure, and cross-file relationships.

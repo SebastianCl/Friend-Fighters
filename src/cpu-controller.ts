@@ -83,9 +83,14 @@ export class CpuController {
       character &&
       self.y === 0 &&
       opponent.y > 20 &&
-      distance < 123 &&
+      (distance < 123 ||
+        (character === "melody" && self.cooldown === 0 && distance <= range)) &&
       this.random() < 0.55
     ) {
+      if (character === "melody" && self.cooldown === 0) {
+        this.pulse.special = true;
+        return;
+      }
       this.held[away] = true;
       this.pulse.punch = true;
       return;

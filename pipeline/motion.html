@@ -1,0 +1,295 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Revisión de movimiento · Fighter Friends</title>
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        background: #0d0b19;
+        color: #fff8ee;
+        font:
+          16px system-ui,
+          sans-serif;
+        margin: 0;
+      }
+      main {
+        max-width: 1040px;
+        margin: 4vh auto;
+        padding: 20px;
+      }
+      header,
+      footer,
+      section {
+        display: flex;
+        gap: 12px;
+        align-items: center;
+        justify-content: space-between;
+        flex-wrap: wrap;
+      }
+      h1 {
+        margin: 0;
+        text-transform: uppercase;
+        font:
+          bold italic 38px Arial,
+          sans-serif;
+        letter-spacing: -1px;
+      }
+      small,
+      output {
+        font: 700 14px monospace;
+        letter-spacing: 1px;
+        color: #79ebff;
+      }
+      section {
+        align-items: stretch;
+        margin: 22px 0;
+        gap: 22px;
+      }
+      nav {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 5px;
+        flex: 1 1 280px;
+      }
+      button,
+      select {
+        color: inherit;
+        font: inherit;
+        background: #211c36;
+        border: 1px solid #48415e;
+        padding: 9px;
+        cursor: pointer;
+      }
+      nav button {
+        font-size: 14px;
+      }
+      button:hover,
+      button:focus-visible,
+      select:focus-visible {
+        border-color: #ffee75;
+      }
+      button[aria-pressed="true"] {
+        color: #130f26;
+        background: #7bedff;
+      }
+      button#play {
+        color: #130f26;
+        background: #ffe856;
+        min-width: 110px;
+        font-weight: bold;
+      }
+      figure {
+        position: relative;
+        margin: 0;
+        align-self: center;
+        max-width: 100%;
+        background: radial-gradient(ellipse at bottom, #655076, #201939 82%);
+        outline: 1px solid #48415e;
+      }
+      canvas {
+        display: block;
+        max-width: 100%;
+        height: auto;
+      }
+      figure:before,
+      figure:after {
+        content: "";
+        position: absolute;
+      }
+      figure:before {
+        left: var(--origin);
+        top: 0;
+        bottom: 0;
+        border-left: 1px dashed #ffffff42;
+      }
+      figure:after {
+        top: var(--ground);
+        left: 0;
+        right: 0;
+        border-top: 1px solid #82f5ff99;
+      }
+      figcaption {
+        position: absolute;
+        top: 14px;
+        left: 16px;
+      }
+      p {
+        margin-top: 20px;
+        color: #bfb7da;
+        font-size: 14px;
+      }
+      @media (max-width: 920px) {
+        section {
+          flex-direction: column;
+        }
+        nav {
+          order: 1;
+          flex-basis: auto;
+          grid-template-columns: repeat(auto-fit, minmax(94px, 1fr));
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <header>
+        <div>
+          <small>FIGHTER FRIENDS &nbsp; / &nbsp; ANIMACIÓN</small>
+          <h1></h1>
+        </div>
+        <output id="index"></output>
+      </header>
+      <section>
+        <nav aria-label="Acciones"></nav>
+        <figure>
+          <canvas aria-label="Dibujo actual"></canvas>
+          <figcaption><output id="frame"></output></figcaption>
+        </figure>
+      </section>
+      <footer>
+        <button id="prev" aria-label="Dibujo anterior">←</button>
+        <button id="play">Pausar</button>
+        <button id="next" aria-label="Dibujo siguiente">→</button>
+        <button id="flip" aria-pressed="false">Invertir lado</button>
+        <label
+          >Velocidad
+          <select>
+            <option value="3">3 fps</option>
+            <option value="6" selected>6 fps</option>
+            <option value="12">12 fps</option>
+          </select></label
+        >
+      </footer>
+      <p>
+        La cruz marca el pivote. Revisa los apoyos contra la línea de suelo. Usa
+        las flechas para avanzar por dibujos y la barra espaciadora para pausar.
+        El visor muestra intervalos uniformes. En combate, cada fase sigue los
+        tiempos del movimiento.
+      </p>
+    </main>
+    <script type="application/json" id="manifest">
+      {}
+    </script>
+    <script>
+      const $ = (selector) => document.querySelector(selector);
+      const { id, width, height, pivotX, pivotY, columns, actions } =
+        JSON.parse($("#manifest").textContent);
+      const names = {
+        guard: "Guardia",
+        walk: "Marcha",
+        jump: "Salto",
+        punch: "Puño",
+        kick: "Patada",
+        special: "Especial",
+        "low-punch": "Puño bajo",
+        "low-kick": "Patada baja",
+        "low-special": "Especial bajo",
+        "air-punch": "Puño aéreo",
+        "air-kick": "Patada aérea",
+        "air-special": "Especial aéreo",
+        crouch: "Agacharse",
+        block: "Bloqueo",
+        hurt: "Reacción",
+        fall: "Caída",
+        grab: "Agarre",
+      };
+      const canvas = $("canvas"),
+        ctx = canvas.getContext("2d"),
+        image = new Image();
+      canvas.width = width * 1.5;
+      canvas.height = height * 1.5;
+      $("figure").style.setProperty("--origin", (100 * pivotX) / width + "%");
+      $("figure").style.setProperty("--ground", (100 * pivotY) / height + "%");
+      $("h1").textContent = id;
+      const total = Object.values(actions).reduce((sum, n) => sum + n, 0);
+      let action = "guard",
+        frame = 0,
+        flip = false,
+        timer;
+      function draw() {
+        const n = Object.keys(actions)
+          .slice(0, Object.keys(actions).indexOf(action))
+          .reduce((sum, k) => sum + actions[k], frame);
+        $("#index").textContent =
+          String(n + 1).padStart(2, "0") + " / " + total;
+        $("#frame").textContent = action + "-" + (frame + 1);
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        ctx.save();
+        ctx.scale(1.5, 1.5);
+        if (flip) {
+          ctx.translate(2 * pivotX, 0);
+          ctx.scale(-1, 1);
+        }
+        ctx.drawImage(
+          image,
+          (n % columns) * width,
+          Math.floor(n / columns) * height,
+          width,
+          height,
+          0,
+          0,
+          width,
+          height,
+        );
+        ctx.restore();
+      }
+      function move(delta) {
+        frame = (frame + delta + actions[action]) % actions[action];
+        draw();
+      }
+      function play(running) {
+        clearInterval(timer);
+        timer = running
+          ? setInterval(() => move(1), 1000 / Number($("select").value))
+          : null;
+        $("#play").textContent = running ? "Pausar" : "Reproducir";
+      }
+      function step(delta) {
+        play(false);
+        move(delta);
+      }
+      for (const key of Object.keys(actions)) {
+        const button = document.createElement("button");
+        button.textContent = names[key] || key;
+        button.ariaPressed = String(action === key);
+        button.onclick = () => {
+          $("nav [aria-pressed=true]").ariaPressed = "false";
+          button.ariaPressed = "true";
+          action = key;
+          frame = 0;
+          draw();
+        };
+        $("nav").append(button);
+      }
+      $("#prev").onclick = () => step(-1);
+      $("#next").onclick = () => step(1);
+      $("#play").onclick = () => play(!timer);
+      $("#flip").onclick = () => {
+        flip = !flip;
+        $("#flip").ariaPressed = String(flip);
+        draw();
+      };
+      $("select").onchange = () => play(Boolean(timer));
+      document.onkeydown = (e) => {
+        if (e.target.tagName === "SELECT") return;
+        if (e.code === "ArrowLeft") step(-1);
+        else if (e.code === "ArrowRight") step(1);
+        else if (e.code === "Space" && e.target.tagName !== "BUTTON")
+          play(!timer);
+        else return;
+        e.preventDefault();
+      };
+      image.onload = () => {
+        draw();
+        play(true);
+      };
+      image.onerror = () =>
+        ($("#frame").textContent = "Falta animation-atlas.png");
+      image.src = "animation-atlas.png";
+    </script>
+  </body>
+</html>
