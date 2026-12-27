@@ -8,6 +8,16 @@ import {
   type Technique,
 } from "./techniques";
 
+export const COMBAT_TICKS_PER_SECOND = 60;
+export const DEFAULT_ROUND_DURATION = 60;
+export const ROUND_DURATIONS = [
+  null,
+  DEFAULT_ROUND_DURATION,
+  120,
+  180,
+] as const;
+export type RoundDuration = (typeof ROUND_DURATIONS)[number];
+
 export type Action =
   | "left"
   | "right"
@@ -313,7 +323,8 @@ export class Combat {
     makeFighter(combatSpace.startX[1], -1),
   ];
   wins = [0, 0];
-  ticks = 3600;
+  ticks: number | null;
+  private readonly roundTicks: number | null;
   phase: "fight" | "round" | "over" = "fight";
   transition = 0;
   round = 1;
@@ -363,7 +374,12 @@ export class Combat {
     public practice = false,
     public moveSet: MoveSetDefinition = moves,
     public readonly characters?: MatchCharacters,
-  ) {}
+    roundDuration: RoundDuration = DEFAULT_ROUND_DURATION,
+  ) {
+    this.roundTicks =
+      roundDuration === null ? null : roundDuration * COMBAT_TICKS_PER_SECOND;
+    this.ticks = this.roundTicks;
+  }
   resetPositions() {
     this.grab = null;
     this.clearCombos();
@@ -371,7 +387,7 @@ export class Combat {
       makeFighter(combatSpace.startX[0], 1),
       makeFighter(combatSpace.startX[1], -1),
     ];
-    this.ticks = 3600;
+    this.ticks = this.roundTicks;
     this.phase = "fight";
     this.hits = [];
     this.transition = 0;
@@ -795,7 +811,7 @@ export class Combat {
       });
       return;
     }
-    this.ticks = Math.max(0, this.ticks - 1);
+    if (this.ticks !== null) this.ticks = Math.max(0, this.ticks - 1);
     if (a.hp === 0 || b.hp === 0 || this.ticks === 0) {
       this.combos.forEach((_, i) => this.endCombo(i));
       const winner = a.hp === b.hp ? -1 : a.hp > b.hp ? 0 : 1;

@@ -46,11 +46,14 @@ test("el menú abre el cuadro informativo del torneo y permite volver", async ({
   expect(errors).toEqual([]);
 });
 
-async function winCurrentFight(page: Page) {
+async function winCurrentFight(page: Page, duration: number) {
   const start = page.getByRole("button", { name: "PELEAR SIGUIENTE COMBATE" });
   await expect(start).toBeEnabled();
   await start.click();
   await expect(page.locator("#hud")).toBeVisible();
+  await expect(page.locator(".round-clock strong")).toHaveText(
+    String(duration),
+  );
 
   for (let round = 0; round < 2; round++) {
     await page.keyboard.down("KeyD");
@@ -84,9 +87,12 @@ test("tres combates reales avanzan semifinales y final hasta el campeón", async
   page.on("pageerror", (error) => errors.push(error.message));
   await page.goto("/");
   await page.getByRole("button", { name: "VER TORNEO" }).click();
+  const duration = page.getByLabel("Duración de la ronda");
+  await expect(duration).toHaveValue("60");
+  await duration.selectOption("120");
   await page.getByRole("button", { name: "CREAR TORNEO" }).click();
 
-  await winCurrentFight(page);
+  await winCurrentFight(page, 120);
   await expect(page.locator(".result-panel")).toContainText("PLAYER");
   await page.getByRole("button", { name: "VER CUADRO ACTUALIZADO" }).click();
   await expect(
@@ -96,7 +102,7 @@ test("tres combates reales avanzan semifinales y final hasta el campeón", async
     "CPU 2 VS CPU 3",
   );
 
-  await winCurrentFight(page);
+  await winCurrentFight(page, 120);
   await expect(page.locator(".result-panel")).toContainText("CPU 2");
   await page.getByRole("button", { name: "VER CUADRO ACTUALIZADO" }).click();
   await expect(page.locator('.tournament-match[data-round="2"]')).toContainText(
@@ -106,7 +112,7 @@ test("tres combates reales avanzan semifinales y final hasta el campeón", async
     "CPU 2",
   );
 
-  await winCurrentFight(page);
+  await winCurrentFight(page, 120);
   await expect(page.locator(".tournament-champion")).toContainText(
     "PLAYER · SEBASTIAN",
   );

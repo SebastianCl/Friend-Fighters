@@ -419,7 +419,8 @@
   margin-top: 14px;
   color: #c9b5dc;
 }
-.selections select {
+.selections select,
+.round-duration select {
   display: block;
   width: 100%;
   margin-top: 8px;
@@ -431,6 +432,20 @@
 }
 .selections select:disabled {
   opacity: 0.55;
+}
+.round-duration {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-top: 12px;
+  font-size: 10px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: #fff258;
+}
+.round-duration select {
+  width: auto;
+  margin-top: 0;
 }
 .selection-hint {
   font-size: 10px;

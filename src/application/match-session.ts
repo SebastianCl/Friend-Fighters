@@ -1,8 +1,14 @@
-import { Combat, idle, type InputFrame } from "../combat";
+import {
+  COMBAT_TICKS_PER_SECOND,
+  Combat,
+  idle,
+  type InputFrame,
+  type RoundDuration,
+} from "../combat";
 import type { CombatState } from "../combat-state";
 import type { MatchCharacters } from "../techniques";
 
-export const MATCH_STEP_MS = 1000 / 60;
+export const MATCH_STEP_MS = 1000 / COMBAT_TICKS_PER_SECOND;
 export type PlayerIndex = 0 | 1;
 /** Called once per simulation step, in player order, with the pre-step state. */
 export type PlayerInput = (
@@ -16,6 +22,7 @@ export interface StepObserver {
 export interface MatchOptions {
   characters?: MatchCharacters;
   practice?: boolean;
+  roundDuration?: RoundDuration;
   inputs?: readonly [PlayerInput, PlayerInput];
 }
 
@@ -46,8 +53,9 @@ export class MatchSession {
     practice = false,
     inputs = [idle, idle],
     characters,
+    roundDuration,
   }: MatchOptions = {}): void {
-    this.current = new Combat(practice, undefined, characters);
+    this.current = new Combat(practice, undefined, characters, roundDuration);
     this.sources = inputs;
     this.accumulator = 0;
     this.suspended = false;

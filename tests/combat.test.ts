@@ -112,18 +112,45 @@ describe("motor de combate", () => {
     advance(c, 7, frame({ punch: true }), frame({ punch: true }));
     expect(c.fighters.map((f) => f.hp)).toEqual([93, 93]);
   });
-  it("el cronómetro concede round a quien conserve más vida", () => {
-    const c = new Combat();
+  it.each([60, 120, 180] as const)(
+    "una ronda de %i segundos concede la victoria por vida y restaura el reloj",
+    (duration) => {
+      const c = new Combat(false, undefined, undefined, duration);
+      const roundTicks = duration * 60;
+      c.fighters[1].hp = 90;
+      expect(c.ticks).toBe(roundTicks);
+      advance(c, roundTicks - 1);
+      expect(c.ticks).toBe(1);
+      expect(c.phase).toBe("fight");
+      advance(c, 1);
+      expect(c.phase).toBe("round");
+      expect(c.wins).toEqual([1, 0]);
+      advance(c, 150);
+      expect(c.phase).toBe("fight");
+      expect(c.round).toBe(2);
+      expect(c.ticks).toBe(roundTicks);
+      expect(c.fighters.map((f) => f.hp)).toEqual([100, 100]);
+    },
+  );
+  it("sin límite conserva el KO y la victoria al ganar dos rondas", () => {
+    const c = new Combat(false, undefined, undefined, null);
     c.fighters[1].hp = 90;
-    c.ticks = 1;
+    advance(c, 180 * 60 + 1);
+    expect(c.phase).toBe("fight");
+    expect(c.ticks).toBeNull();
+    expect(c.wins).toEqual([0, 0]);
+    c.fighters[1].hp = 0;
     advance(c, 1);
     expect(c.phase).toBe("round");
     expect(c.wins).toEqual([1, 0]);
     advance(c, 150);
     expect(c.phase).toBe("fight");
     expect(c.round).toBe(2);
-    expect(c.ticks).toBe(3600);
-    expect(c.fighters.map((f) => f.hp)).toEqual([100, 100]);
+    expect(c.ticks).toBeNull();
+    c.fighters[1].hp = 0;
+    advance(c, 1);
+    expect(c.phase).toBe("over");
+    expect(c.wins).toEqual([2, 0]);
   });
   it("repite empate sin conceder puntos", () => {
     const c = new Combat();

@@ -317,28 +317,31 @@ test("el mando navega menús con cruceta, confirma con B y vuelve con X", async 
   await page.goto("/");
   await expect(page.locator("#versus")).toBeEnabled();
   await expect(page.locator("#versus")).toHaveClass(/menu-selected/);
+  await page.clock.install();
+  await page.clock.pauseAt(await page.evaluate(() => Date.now() + 1000));
 
   async function press(button: number) {
     await page.evaluate((index) => {
       (window as any).menuTestPad.buttons[index].pressed = true;
     }, button);
-    await page.waitForTimeout(80);
+    await page.clock.runFor(80);
     await page.evaluate((index) => {
       (window as any).menuTestPad.buttons[index].pressed = false;
     }, button);
-    await page.waitForTimeout(80);
+    await page.clock.runFor(80);
   }
 
   await page.evaluate(() => {
     (window as any).menuTestPad.buttons[13].pressed = true;
   });
+  await page.clock.runFor(80);
   await expect(page.locator("#practice")).toHaveClass(/menu-selected/);
-  await page.waitForTimeout(350);
+  await page.clock.runFor(350);
   await expect(page.locator("#practice")).toHaveClass(/menu-selected/);
   await page.evaluate(() => {
     (window as any).menuTestPad.buttons[13].pressed = false;
   });
-  await page.waitForTimeout(80);
+  await page.clock.runFor(80);
 
   await press(0);
   await expect(page.locator(".selection-panel")).toBeVisible();
@@ -356,6 +359,15 @@ test("el mando navega menús con cruceta, confirma con B y vuelve con X", async 
   await expect(page.locator("button[data-stage]").first()).toHaveClass(
     /menu-selected/,
   );
+  await press(13);
+  await expect(page.locator("#tournament-selection-back")).toHaveClass(
+    /menu-selected/,
+  );
+  await press(12);
+  const duration = page.getByLabel("Duración de la ronda");
+  await expect(duration).toHaveClass(/menu-selected/);
+  await press(0);
+  await expect(duration).toHaveValue("120");
   await press(13);
   await expect(page.locator("#tournament-selection-back")).toHaveClass(
     /menu-selected/,
