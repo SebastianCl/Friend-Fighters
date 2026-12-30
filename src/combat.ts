@@ -246,6 +246,24 @@ export interface Fighter {
   landingRecovery: number;
   escapeFrames: number;
 }
+
+export function nearestOpponent<T extends { x: number; hp: number }>(
+  fighters: readonly T[],
+  teams: readonly number[],
+  index: number,
+): T | undefined {
+  const self = fighters[index];
+  let closest: T | undefined;
+  let distance = Infinity;
+  fighters.forEach((fighter, slot) => {
+    if (teams[slot] === teams[index] || fighter.hp <= 0) return;
+    const gap = Math.abs(fighter.x - self.x);
+    if (gap >= distance) return;
+    closest = fighter;
+    distance = gap;
+  });
+  return closest;
+}
 export interface ComboState {
   id: number;
   defender: number;
@@ -326,10 +344,8 @@ const makeFighter = (x: number, facing: 1 | -1): Fighter => ({
   escapeFrames: 0,
 });
 export class Combat {
-  fighters: [Fighter, Fighter] = [
-    makeFighter(combatSpace.startX[0], 1),
-    makeFighter(combatSpace.startX[1], -1),
-  ];
+  readonly teams: readonly (0 | 1)[];
+  fighters: Fighter[];
   wins = [0, 0];
   ticks: number | null;
   /** Elapsed simulation steps, including in practice and untimed matches. */
@@ -341,18 +357,31 @@ export class Combat {
   roundWinner = -1;
   message = "";
   hits: Hit[] = [];
-  combos: [ComboState, ComboState] = [makeCombo(1), makeCombo(0)];
+  combos: ComboState[];
   private nextAttackId = 1;
   private nextComboId = 1;
-  private grab: null | {
+  private grabs: {
     attacker: number;
     defender: number;
     attackId: number;
     remaining: number;
-  } = null;
+  }[] = [];
+
+  private startingFighters() {
+    return this.teams.map((team, slot) => {
+      const facing = team === 0 ? 1 : -1;
+      const rear = this.teams[slot - 1] === team;
+      return makeFighter(
+        combatSpace.startX[team] - (rear ? facing * combatSpace.separation : 0),
+        facing,
+      );
+    });
+  }
 
   clearCombos() {
-    this.combos = [makeCombo(1), makeCombo(0)];
+    this.combos = this.teams.map((team) =>
+      makeCombo(this.teams.findIndex((other) => other !== team)),
+    );
   }
   private endCombo(i: number) {
     const combo = this.combos[i];
@@ -361,12 +390,17 @@ export class Combat {
     combo.remaining = 0;
     if (combo.hits >= 2) combo.displayFrames = comboDisplayFrames;
   }
-  private registerComboHit(i: number, move: Move, continues: boolean) {
+  private registerComboHit(
+    i: number,
+    defender: number,
+    move: Move,
+    continues: boolean,
+  ) {
     const combo = this.combos[i];
-    if (!continues) {
+    if (!continues || combo.defender !== defender) {
       this.endCombo(i);
       combo.id = this.nextComboId++;
-      combo.defender = 1 - i;
+      combo.defender = defender;
       combo.hits = 0;
     }
     combo.active = true;
@@ -386,24 +420,25 @@ export class Combat {
     public readonly characters?: MatchCharacters,
     roundDuration: RoundDuration = DEFAULT_ROUND_DURATION,
   ) {
+    this.teams = characters?.length === 4 ? [0, 0, 1, 1] : [0, 1];
+    this.fighters = this.startingFighters();
+    this.combos = [];
+    this.clearCombos();
     this.roundTicks =
       roundDuration === null ? null : roundDuration * COMBAT_TICKS_PER_SECOND;
     this.ticks = this.roundTicks;
   }
   resetPositions() {
     this.elapsedTicks = 0;
-    this.grab = null;
+    this.grabs = [];
     this.clearCombos();
-    this.fighters = [
-      makeFighter(combatSpace.startX[0], 1),
-      makeFighter(combatSpace.startX[1], -1),
-    ];
+    this.fighters = this.startingFighters();
     this.ticks = this.roundTicks;
     this.phase = "fight";
     this.hits = [];
     this.transition = 0;
   }
-  step(inputs: [InputFrame, InputFrame]) {
+  step(inputs: readonly InputFrame[]) {
     this.elapsedTicks++;
     this.hits = [];
     for (const combo of this.combos) {
@@ -417,8 +452,8 @@ export class Combat {
       }
       return;
     }
-    if (this.grab) {
-      const { attacker, defender, remaining } = this.grab;
+    this.grabs = this.grabs.filter((hold) => {
+      const { attacker, defender, remaining } = hold;
       const victim = this.fighters[defender];
       if (remaining > 4 && inputs[defender].grab && !victim.previous.grab) {
         const source = this.fighters[attacker];
@@ -431,52 +466,49 @@ export class Combat {
         combo.hits--;
         combo.displayHits = combo.hits >= 2 ? combo.hits : 0;
         this.endCombo(attacker);
-        this.grab = null;
+        return false;
       }
-    }
-    if (this.grab) {
-      const hold = this.grab;
-      const attacker = this.fighters[hold.attacker];
-      const defender = this.fighters[hold.defender];
-      defender.x = Math.max(
+      const source = this.fighters[attacker];
+      victim.x = Math.max(
         combatSpace.minX,
         Math.min(
           combatSpace.maxX,
-          attacker.x + attacker.facing * combatSpace.separation,
+          source.x + source.facing * combatSpace.separation,
         ),
       );
       if (--hold.remaining === 0) {
-        defender.grabbedBy = null;
-        defender.throwFlight = {
+        victim.grabbedBy = null;
+        victim.throwFlight = {
           attacker: hold.attacker,
           attackId: hold.attackId,
-          vx: attacker.facing * 3,
+          vx: source.facing * 3,
         };
-        defender.vy = 8.5;
-        defender.pose = "fall";
-        this.grab = null;
+        victim.vy = 8.5;
+        victim.pose = "fall";
+        return false;
       }
-    }
+      return true;
+    });
     const wasStunned = this.fighters.map((f) => f.hitStun > 0);
     // Eligibility belongs to the start of the tick, just like guard eligibility.
     const continues = this.combos.map(
-      (combo, i) =>
+      (combo) =>
         combo.active &&
-        combo.defender === 1 - i &&
         combo.remaining > 0 &&
-        wasStunned[1 - i] &&
-        this.fighters[1 - i].hp > 0,
+        wasStunned[combo.defender] &&
+        this.fighters[combo.defender].hp > 0,
     );
     this.combos.forEach((combo, i) => {
       if (!continues[i]) this.endCombo(i);
       if (combo.active) combo.remaining--;
     });
-    for (let i = 0; i < 2; i++) {
+    for (let i = 0; i < this.fighters.length; i++) {
       const f = this.fighters[i],
-        opponent = this.fighters[1 - i],
+        opponent = nearestOpponent(this.fighters, this.teams, i),
         input = inputs[i];
       f.cooldown = Math.max(0, f.cooldown - 1);
-      if (!f.attack && f.hitStun === 0) f.facing = opponent.x >= f.x ? 1 : -1;
+      if (opponent && !f.attack && f.hitStun === 0)
+        f.facing = opponent.x >= f.x ? 1 : -1;
       if (f.hp <= 0) {
         f.pose = "fall";
         f.hitStun = f.guardStun = 0;
@@ -538,7 +570,7 @@ export class Combat {
         f.previous = { ...input };
         continue;
       }
-      if (this.grab?.attacker === i) {
+      if (this.grabs.some((hold) => hold.attacker === i)) {
         f.previous = { ...input };
         continue;
       }
@@ -608,45 +640,39 @@ export class Combat {
       f.x = Math.max(combatSpace.minX, Math.min(combatSpace.maxX, f.x));
       f.previous = { ...input };
     }
-    const [a, b] = this.fighters;
-    // Both rushes use the same pre-movement gap, even in a mirror match.
+    // Rushes use pre-movement gaps so mirrored rushes share the available space.
     const rushing = this.fighters.map(
       ({ attack }) =>
         attack?.move.technique === "rush" &&
         attack.frame >= attack.move.startup - rushFrames &&
         attack.frame < attack.move.startup,
     );
-    const gap = Math.max(0, Math.abs(b.x - a.x) - combatSpace.separation);
-    const stride = Math.min(rushSpeed, gap / (rushing.every(Boolean) ? 2 : 1));
-    this.fighters.forEach((f, i) => {
-      if (rushing[i] && (this.fighters[1 - i].x - f.x) * f.facing > 0)
-        f.x += f.facing * stride;
+    const rushTargets = this.fighters.map((_, i) =>
+      nearestOpponent(this.fighters, this.teams, i),
+    );
+    const rushStrides = this.fighters.map((f, i) => {
+      const target = rushTargets[i];
+      if (!rushing[i] || !target) return 0;
+      const distance = (target.x - f.x) * f.facing;
+      const targetSlot = this.fighters.indexOf(target);
+      const bothRush = rushing[targetSlot] && rushTargets[targetSlot] === f;
+      return Math.min(
+        rushSpeed,
+        Math.max(0, distance - combatSpace.separation) / (bothRush ? 2 : 1),
+      );
     });
-    if (
-      Math.abs(a.x - b.x) < combatSpace.separation &&
-      a.y === 0 &&
-      b.y === 0
-    ) {
-      const [left, right] = a.x <= b.x ? [a, b] : [b, a];
-      const push = (combatSpace.separation - (right.x - left.x)) / 2;
-      left.x = Math.max(
-        combatSpace.minX,
-        Math.min(combatSpace.maxX - combatSpace.separation, left.x - push),
-      );
-      right.x = Math.max(
-        left.x + combatSpace.separation,
-        Math.min(combatSpace.maxX, right.x + push),
-      );
-    }
-    // Collect both contacts before applying damage so simultaneous hits are symmetric.
+    this.fighters.forEach((f, i) => (f.x += f.facing * rushStrides[i]));
+    this.separateGroundedFighters();
+    // Collect contacts before applying damage so simultaneous hits still land.
     // Snapshot eligibility before advancing attacks: neither player may guard on
     // their last recovery/hit-stun tick due to iteration order.
     const guards = this.fighters.map((f, i) =>
       guardFor(f, inputs[i], wasStunned[i]),
     );
-    const grabCandidates: number[] = [];
+    const grabCandidates: { attacker: number; defender: number }[] = [];
     const contacts: {
       i: number;
+      defender: number;
       result: ReturnType<typeof resolveContact>;
       special: boolean;
       hitY: number;
@@ -657,21 +683,11 @@ export class Combat {
     this.fighters.forEach((f, i) => {
       const attack = f.attack;
       if (!attack || wasStunned[i]) return;
-      const move = attack.move,
-        target = this.fighters[1 - i];
+      const move = attack.move;
       const pulse = move.technique === "pulse";
       if (pulse && attack.frame === move.startup)
         attack.launchHeight = f.y + move.contactHeight;
       const attackY = hitHeight(f);
-      const distance = (target.x - f.x) * f.facing;
-      const inReach = pulse
-        ? Math.abs(distance - pulseDistance(attack.frame - move.startup)) <=
-          combatSpace.bodyHalfWidth
-        : distance <= move.reach + combatSpace.bodyHalfWidth;
-      const targetHeight =
-        target.stance === "crouching"
-          ? combatSpace.crouchingHeight
-          : combatSpace.standingHeight;
       if (
         !attack.hit &&
         !(
@@ -680,37 +696,60 @@ export class Combat {
           f.y === 0
         ) &&
         attack.frame >= move.startup &&
-        attack.frame < move.startup + move.active &&
-        distance > 0 &&
-        inReach &&
-        attackY >= target.y - 5 &&
-        attackY <= target.y + targetHeight &&
-        target.grabbedBy === null &&
-        !target.throwFlight &&
-        target.landingRecovery === 0
+        attack.frame < move.startup + move.active
       ) {
-        if (attack.kind === "grab") {
-          if (
-            f.y === 0 &&
-            f.vy === 0 &&
-            target.y === 0 &&
-            target.vy === 0 &&
-            !target.throwFlight &&
-            target.grabbedBy === null &&
-            Math.abs(target.x - f.x) <= move.reach
+        const targets = this.fighters
+          .map((target, defender) => ({
+            target,
+            defender,
+            distance: (target.x - f.x) * f.facing,
+          }))
+          .filter(
+            ({ target, defender, distance }) =>
+              this.teams[defender] !== this.teams[i] &&
+              target.hp > 0 &&
+              distance > 0 &&
+              target.grabbedBy === null &&
+              !target.throwFlight &&
+              target.landingRecovery === 0,
           )
-            grabCandidates.push(i);
-        } else
-          contacts.push({
-            i,
-            result: resolveContact(move, target.hp, guards[1 - i]),
-            special: attack.kind === "special",
-            hitY: attackY,
-            attackId: attack.id,
-            attackKind: attack.kind,
-            move,
-          });
-        if (attack.kind !== "grab") attack.hit = true;
+          .sort((a, b) => a.distance - b.distance);
+        for (const { target, defender, distance } of targets) {
+          const inReach = pulse
+            ? Math.abs(distance - pulseDistance(attack.frame - move.startup)) <=
+              combatSpace.bodyHalfWidth
+            : distance <= move.reach + combatSpace.bodyHalfWidth;
+          const height =
+            target.stance === "crouching"
+              ? combatSpace.crouchingHeight
+              : combatSpace.standingHeight;
+          if (!inReach || attackY < target.y - 5 || attackY > target.y + height)
+            continue;
+          if (attack.kind === "grab") {
+            if (
+              f.y !== 0 ||
+              f.vy !== 0 ||
+              target.y !== 0 ||
+              target.vy !== 0 ||
+              distance > move.reach
+            )
+              continue;
+            grabCandidates.push({ attacker: i, defender });
+          } else {
+            contacts.push({
+              i,
+              defender,
+              result: resolveContact(move, target.hp, guards[defender]),
+              special: attack.kind === "special",
+              hitY: attackY,
+              attackId: attack.id,
+              attackKind: attack.kind,
+              move,
+            });
+            attack.hit = true;
+          }
+          break;
+        }
       }
       attack.frame++;
       if (attack.frame >= move.startup + move.active + move.recovery) {
@@ -723,8 +762,10 @@ export class Combat {
         }
       }
     });
+    const struck = new Set<number>();
     for (const {
       i,
+      defender,
       result,
       special,
       hitY,
@@ -733,14 +774,24 @@ export class Combat {
       move,
     } of contacts) {
       const f = this.fighters[i],
-        t = this.fighters[1 - i];
+        t = this.fighters[defender];
       const { blocked } = result;
       if (move.technique === "coal" && f.attack) f.attack.coalBlocked = blocked;
-      if (!blocked) this.registerComboHit(i, move, continues[i]);
-      t.hp = result.hp;
-      t.hitStun = result.hitStun;
-      t.guardStun = blocked ? Math.max(t.guardStun, result.guardStun) : 0;
-      t.pose = t.hp === 0 ? "fall" : blocked ? "block" : "hurt";
+      if (!blocked) this.registerComboHit(i, defender, move, continues[i]);
+      if (struck.has(defender)) {
+        t.hp = resolveContact(move, t.hp, guards[defender]).hp;
+        t.hitStun = Math.max(t.hitStun, result.hitStun);
+      } else {
+        t.hp = result.hp;
+        t.hitStun = result.hitStun;
+        struck.add(defender);
+      }
+      t.guardStun =
+        blocked && t.hitStun === 0
+          ? Math.max(t.guardStun, result.guardStun)
+          : 0;
+      t.pose =
+        t.hp === 0 ? "fall" : t.hitStun > 0 || !blocked ? "hurt" : "block";
       if (t.hp === 0) {
         t.hitStun = t.guardStun = 0;
         t.stance = "standing";
@@ -753,7 +804,7 @@ export class Combat {
       );
       this.hits.push({
         attacker: i,
-        defender: 1 - i,
+        defender,
         attackId,
         attackKind,
         x: contactX,
@@ -762,56 +813,65 @@ export class Combat {
         special,
       });
     }
-    if (
-      this.grab &&
-      (this.fighters[this.grab.attacker].hitStun > 0 ||
-        this.fighters[this.grab.attacker].hp === 0)
-    ) {
-      const defender = this.fighters[this.grab.defender];
+    this.grabs = this.grabs.filter((hold) => {
+      const attacker = this.fighters[hold.attacker];
+      if (attacker.hitStun === 0 && attacker.hp > 0) return true;
+      const defender = this.fighters[hold.defender];
       defender.grabbedBy = null;
       defender.hitStun = 0;
       defender.pose = "idle";
-      this.endCombo(this.grab.attacker);
-      this.grab = null;
-    }
-    if (grabCandidates.length === 2) {
-      for (const i of grabCandidates) this.fighters[i].attack!.hit = true;
-    } else if (grabCandidates.length === 1) {
-      const i = grabCandidates[0];
+      this.endCombo(hold.attacker);
+      return false;
+    });
+    for (const { attacker: i, defender: j } of grabCandidates) {
       const attacker = this.fighters[i];
-      const defender = this.fighters[1 - i];
+      const defender = this.fighters[j];
+      const attack = attacker.attack;
       if (
-        attacker.hp > 0 &&
-        attacker.hitStun === 0 &&
-        !contacts.some(
-          (contact) => contact.i === 1 - i && !contact.result.blocked,
+        !attack ||
+        attacker.hp === 0 ||
+        attacker.hitStun > 0 ||
+        defender.hp === 0
+      )
+        continue;
+      if (
+        grabCandidates.some(
+          (other) => other.attacker === j && other.defender === i,
         )
       ) {
-        attacker.attack!.hit = true;
-        this.registerComboHit(i, attacker.attack!.move, continues[i]);
-        defender.attack = null;
-        defender.guardStun = 0;
-        defender.hitStun = 80;
-        defender.grabbedBy = i;
-        defender.throwFlight = null;
-        defender.landingRecovery = 0;
-        defender.pose = "hurt";
-        this.grab = {
-          attacker: i,
-          defender: 1 - i,
-          attackId: attacker.attack!.id,
-          remaining: 10,
-        };
+        attack.hit = true;
+        continue;
       }
+      if (
+        defender.grabbedBy !== null ||
+        this.grabs.some((hold) => hold.attacker === j)
+      )
+        continue;
+      attack.hit = true;
+      this.registerComboHit(i, j, attack.move, continues[i]);
+      defender.attack = null;
+      defender.guardStun = 0;
+      defender.hitStun = 80;
+      defender.grabbedBy = i;
+      defender.throwFlight = null;
+      defender.landingRecovery = 0;
+      defender.pose = "hurt";
+      this.grabs.push({
+        attacker: i,
+        defender: j,
+        attackId: attack.id,
+        remaining: 10,
+      });
     }
     // Resolve interruptions only after both contacts have been credited.
     this.combos.forEach((combo, i) => {
       if (
         combo.remaining <= 0 ||
-        this.fighters[1 - i].hitStun === 0 ||
-        this.fighters.some((f) => f.hp === 0) ||
+        this.fighters[combo.defender].hitStun === 0 ||
+        this.fighters[combo.defender].hp === 0 ||
+        this.fighters[i].hp === 0 ||
         contacts.some(
-          (contact) => contact.i === 1 - i && !contact.result.blocked,
+          (contact) => contact.defender === i && !contact.result.blocked,
         )
       ) {
         this.endCombo(i);
@@ -830,15 +890,41 @@ export class Combat {
       return;
     }
     if (this.ticks !== null) this.ticks = Math.max(0, this.ticks - 1);
-    if (a.hp === 0 || b.hp === 0 || this.ticks === 0) {
+    const health = [0, 0];
+    this.fighters.forEach((f, i) => (health[this.teams[i]] += f.hp));
+    const [a, b] = health;
+    if (a === 0 || b === 0 || this.ticks === 0) {
       this.combos.forEach((_, i) => this.endCombo(i));
-      const winner = a.hp === b.hp ? -1 : a.hp > b.hp ? 0 : 1;
+      const winner = a === b ? -1 : a > b ? 0 : 1;
       this.roundWinner = winner;
       if (winner >= 0) this.wins[winner]++;
       this.message =
-        winner < 0 ? "EMPATE · REPETIMOS" : `JUGADOR ${winner + 1} GANA`;
+        winner < 0
+          ? "EMPATE · REPETIMOS"
+          : `${this.teams.length === 4 ? "EQUIPO" : "JUGADOR"} ${winner + 1} GANA`;
       this.phase = this.wins.some((w) => w === 2) ? "over" : "round";
       this.transition = 150;
+    }
+  }
+
+  private separateGroundedFighters() {
+    const grounded = this.fighters
+      .filter((f) => f.y === 0 && f.hp > 0)
+      .sort((a, b) => a.x - b.x);
+    const { minX, maxX, separation } = combatSpace;
+    for (let i = 1; i < grounded.length; i++) {
+      const left = grounded[i - 1];
+      const right = grounded[i];
+      const push = (separation - (right.x - left.x)) / 2;
+      if (push <= 0) continue;
+      left.x = Math.max(minX, Math.min(maxX - separation, left.x - push));
+      right.x = Math.max(left.x + separation, Math.min(maxX, right.x + push));
+    }
+    for (let i = grounded.length - 2; i >= 0; i--) {
+      grounded[i].x = Math.min(grounded[i].x, grounded[i + 1].x - separation);
+    }
+    for (let i = 0; i < grounded.length; i++) {
+      grounded[i].x = Math.max(grounded[i].x, minX + i * separation);
     }
   }
 }

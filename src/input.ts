@@ -175,19 +175,25 @@ export class Inputs {
       localStorage.setItem("ff-bindings", JSON.stringify(this.bindings));
     } catch {}
   }
-  frame(i: number): InputFrame {
+  frame(i: number, device = this.devices[i]): InputFrame {
     const input = idle();
     if (this.suspended) return input;
-    if (this.devices[i] === "keyboard") {
+    if (
+      device === "keyboard" ||
+      device === "keyboard-1" ||
+      device === "keyboard-2"
+    ) {
+      const bindings =
+        this.bindings[device === "keyboard" ? i : Number(device.slice(-1)) - 1];
       for (const a of actions) {
-        const code = this.bindings[i][a];
+        const code = bindings[a];
         input[a] =
           this.keys.has(code) || (a !== "block" && this.pressed.has(code));
         this.pressed.delete(code);
       }
       return input;
     }
-    return gamepadFrame(navigator.getGamepads?.()[Number(this.devices[i])]);
+    return gamepadFrame(navigator.getGamepads?.()[Number(device)]);
   }
   menuFrame(): MenuInputFrame {
     const input = idle();

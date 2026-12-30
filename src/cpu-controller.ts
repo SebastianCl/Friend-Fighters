@@ -5,6 +5,7 @@ import {
   idle,
   jumpGravity,
   moves,
+  nearestOpponent,
   type InputFrame,
 } from "./combat";
 
@@ -22,8 +23,8 @@ export class CpuController {
     this.pulse = {};
   }
 
-  frame(combat: CombatState, index: 0 | 1): InputFrame {
-    if (combat.phase !== "fight") {
+  frame(combat: CombatState, index: number): InputFrame {
+    if (combat.phase !== "fight" || combat.fighters[index].hp <= 0) {
       this.reset();
       return idle();
     }
@@ -37,15 +38,16 @@ export class CpuController {
     return frame;
   }
 
-  private decide(combat: CombatState, index: 0 | 1) {
+  private decide(combat: CombatState, index: number) {
     const self = combat.fighters[index];
-    const opponent = combat.fighters[1 - index];
+    const opponent = nearestOpponent(combat.fighters, combat.teams, index);
+    this.held = idle();
+    this.pulse = {};
+    if (!opponent) return;
     const distance = Math.abs(opponent.x - self.x);
     const direction = opponent.x >= self.x ? 1 : -1;
     const toward = direction > 0 ? "right" : "left";
     const away = direction > 0 ? "left" : "right";
-    this.held = idle();
-    this.pulse = {};
     if (
       self.hp <= 0 ||
       self.hitStun > 0 ||

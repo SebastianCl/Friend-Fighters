@@ -6,7 +6,9 @@ import type {
 } from "./combat";
 
 export type CharacterId = keyof typeof signatures;
-export type MatchCharacters = readonly [CharacterId, CharacterId];
+export type MatchCharacters =
+  | readonly [CharacterId, CharacterId]
+  | readonly [CharacterId, CharacterId, CharacterId, CharacterId];
 export type Technique =
   "pulse" | "rush" | "cyclone" | "bloom" | "coal" | "intercept" | "axe";
 

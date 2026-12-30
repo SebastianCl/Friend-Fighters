@@ -25,7 +25,7 @@ export interface ArenaState {
   combat: CombatState;
   screen: "menu" | "select" | "fight" | "result";
   paused: boolean;
-  characters: [CharacterId, CharacterId];
+  characters: readonly CharacterId[];
   stage: StageId;
 }
 interface ArenaHooks {
@@ -123,7 +123,7 @@ export function makeArena(hooks: ArenaHooks) {
         const shade = this.add.graphics();
         shade.fillStyle(0x09041f, 0.16);
         shade.fillRect(-400, -400, 2080, 1520);
-        [0, 1].forEach((i) => {
+        [0, 1, 2, 3].forEach((i) => {
           this.rings.push(
             this.add.ellipse(
               0,
@@ -153,7 +153,7 @@ export function makeArena(hooks: ArenaHooks) {
           );
         });
         this.impacts = this.add.group();
-        this.energy = [0, 1].map(() =>
+        this.energy = this.sprites.map(() =>
           this.add.graphics().setDepth(4).setScale(presentation.scale),
         );
         this.cameras.main.setZoom(1).centerOn(640, 360);
@@ -226,7 +226,7 @@ export function makeArena(hooks: ArenaHooks) {
         this.impacts.clear(true, true);
         this.cameras.main.resetFX();
         effects.clear();
-        this.lastPose = ["", ""];
+        this.lastPose = [];
       }
       this.applyStage(state.stage);
       this.game.canvas.dataset.cameraShakeActive = String(
@@ -238,7 +238,18 @@ export function makeArena(hooks: ArenaHooks) {
       if (!state.paused) this.clock += Math.min(delta, 100) * 0.06;
       this.tweens.timeScale = state.paused ? 0 : 1;
       this.energy.forEach((graphics) => graphics.clear());
-      state.combat.fighters.forEach((original, i) => {
+      const previewScreen =
+        state.screen === "menu" || state.screen === "select";
+      const visibleCount = previewScreen ? 2 : fighters.length;
+      for (let i = visibleCount; i < this.sprites.length; i++) {
+        [
+          this.sprites[i],
+          this.shadows[i],
+          this.rings[i],
+          this.markers[i],
+        ].forEach((object) => object.setVisible(false));
+      }
+      fighters.slice(0, visibleCount).forEach((original, i) => {
         const f =
           state.screen === "menu" || state.screen === "select"
             ? {
@@ -275,7 +286,17 @@ export function makeArena(hooks: ArenaHooks) {
           ? key
           : preview
             ? "guard-1"
-            : sequenceFrame(f, fighters[1 - i], age);
+            : sequenceFrame(
+                f,
+                f.attack?.kind === "grab"
+                  ? fighters.find(
+                      (other) =>
+                        other.grabbedBy === i ||
+                        other.throwFlight?.attackId === f.attack?.id,
+                    )
+                  : undefined,
+                age,
+              );
         const art = this.art.get(characterId)!.get(frame)!;
         const isPreview = state.screen === "menu" || state.screen === "select";
         const unit = isPreview ? 2 : presentation.unit;
@@ -318,8 +339,20 @@ export function makeArena(hooks: ArenaHooks) {
           );
         this.rings[i]
           .setPosition(x, groundY + 2)
+          .setFillStyle(
+            (previewScreen ? i : state.combat.teams[i]) === 0
+              ? 0x55deff
+              : 0xff60d5,
+            0.2,
+          )
           .setScale(isPreview ? 1 : presentation.scale);
-        this.markers[i].setPosition(x, groundY + 25);
+        this.markers[i]
+          .setPosition(x, groundY + 25)
+          .setColor(
+            (previewScreen ? i : state.combat.teams[i]) === 0
+              ? "#78edff"
+              : "#ff85e1",
+          );
         const show = state.screen !== "menu" || i === 1;
         [image, this.shadows[i], this.rings[i], this.markers[i]].forEach((o) =>
           o.setVisible(show),

@@ -41,7 +41,7 @@ const phases = {
 
 export function sequenceFrame(
   f: Fighter,
-  opponent: Fighter,
+  opponent: Fighter | undefined,
   age: number,
 ): SequenceKey {
   if (f.hp === 0 && age < 7) return age < 3 ? "hurt-1" : "hurt-2";
@@ -59,9 +59,9 @@ export function sequenceFrame(
     const t = Math.max(0, a.frame - 1);
     const { startup, active, recovery } = a.move;
     if (a.kind === "grab") {
-      if (opponent.grabbedBy !== null)
+      if (opponent?.grabbedBy != null)
         return t < startup + 5 ? "grab-2" : "grab-3";
-      if (opponent.throwFlight?.attackId === a.id) return "grab-4";
+      if (opponent?.throwFlight?.attackId === a.id) return "grab-4";
       return t < startup + active ? "grab-1" : "guard-1";
     }
     const coal = a.move.technique === "coal";

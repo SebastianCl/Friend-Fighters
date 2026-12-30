@@ -9,7 +9,7 @@ import type { CombatState } from "../combat-state";
 import type { MatchCharacters } from "../techniques";
 
 export const MATCH_STEP_MS = 1000 / COMBAT_TICKS_PER_SECOND;
-export type PlayerIndex = 0 | 1;
+export type PlayerIndex = 0 | 1 | 2 | 3;
 /** Called once per simulation step, in player order, with the pre-step state. */
 export type PlayerInput = (
   combat: CombatState,
@@ -23,13 +23,13 @@ export interface MatchOptions {
   characters?: MatchCharacters;
   practice?: boolean;
   roundDuration?: RoundDuration;
-  inputs?: readonly [PlayerInput, PlayerInput];
+  inputs?: readonly PlayerInput[];
 }
 
 /** Application coordinator. No browser, renderer, audio or wall clock dependencies. */
 export class MatchSession {
   private current = new Combat();
-  private sources: readonly [PlayerInput, PlayerInput] = [idle, idle];
+  private sources: readonly PlayerInput[] = [];
   private accumulator = 0;
   private running = false;
   private suspended = false;
@@ -51,7 +51,7 @@ export class MatchSession {
 
   start({
     practice = false,
-    inputs = [idle, idle],
+    inputs = [],
     characters,
     roundDuration,
   }: MatchOptions = {}): void {
@@ -72,10 +72,11 @@ export class MatchSession {
       !this.suspended
     ) {
       this.observer?.beforeStep(this.current);
-      this.current.step([
-        this.sources[0](this.current, 0),
-        this.sources[1](this.current, 1),
-      ]);
+      this.current.step(
+        this.current.fighters.map((_, i) =>
+          (this.sources[i] ?? idle)(this.current, i as PlayerIndex),
+        ),
+      );
       this.observer?.afterStep(this.current, MATCH_STEP_MS);
       this.accumulator -= MATCH_STEP_MS;
       if (this.current.phase === "over") {

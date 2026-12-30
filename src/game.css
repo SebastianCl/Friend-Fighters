@@ -294,6 +294,53 @@
 .player-selection:nth-child(2) h3 {
   color: #ff7cda;
 }
+.team-group {
+  display: grid;
+  gap: 10px;
+  min-width: 0;
+  margin: 0;
+  padding: 12px;
+  border: 1px solid #54426b;
+  background: #0c082196;
+}
+.team-group legend,
+.team-score {
+  color: #78edff;
+  font-size: 10px;
+  font-weight: bold;
+  letter-spacing: 2px;
+}
+.team-group legend {
+  padding-inline: 6px;
+}
+.team-group.player-two legend,
+.team-health:last-child .team-score {
+  color: #ff85e1;
+}
+.team-slot {
+  display: grid;
+  grid-template-columns: 64px minmax(0, 1fr);
+  align-items: center;
+  gap: 12px;
+}
+.team-slot img {
+  width: 64px;
+  height: 72px;
+  object-fit: contain;
+  image-rendering: pixelated;
+  background: #24143f;
+  border: 1px solid #54426b;
+}
+.team-slot label {
+  margin: 0;
+}
+.team-slot label + label {
+  margin-top: 7px;
+}
+.team-slot select {
+  margin-top: 3px;
+  padding: 4px 6px;
+}
 .character-options {
   display: grid;
   grid-auto-flow: column;
@@ -595,6 +642,29 @@
 }
 .health.player-two .meter-row > span {
   order: 1;
+}
+.team-score {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 7px;
+}
+.team-health-bars {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+.team-health-bars .health .name-row h2 {
+  font-size: 16px;
+}
+.team-health-bars .life-frame {
+  height: 20px;
+}
+.team-health-bars .meter-row > span {
+  font-size: 8px;
+}
+.team-health-bars .meter-name {
+  white-space: normal;
 }
 .round-message {
   position: absolute;

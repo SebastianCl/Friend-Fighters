@@ -1,5 +1,5 @@
 import Phaser from "phaser";
-import { signatures } from "./techniques";
+import { signatures, type MatchCharacters } from "./techniques";
 import {
   COMBAT_TICKS_PER_SECOND,
   DEFAULT_ROUND_DURATION,
@@ -82,10 +82,18 @@ const menuNavigation = new MenuNavigation(() => inputs.menuFrame());
 let overlayCancel: (() => void) | null = null;
 type FighterControl = "PLAYER" | "CPU";
 const playerSlots = [0, 1] as const;
+const teamSlots = [0, 1, 2, 3] as const;
 const controlSelectIds = ["player-one-control", "opponent-control"] as const;
 let fighterControls: [FighterControl, FighterControl] = ["PLAYER", "PLAYER"];
+let teamDevices = ["keyboard-1", "cpu", "cpu", "cpu"];
+let teamVersus = false;
 let combat: CombatState = new Combat(),
-  chosen: [CharacterId, CharacterId] = ["sebastian", "rata"],
+  chosen:
+    | [CharacterId, CharacterId]
+    | [CharacterId, CharacterId, CharacterId, CharacterId] = [
+    "sebastian",
+    "rata",
+  ],
   screen:
     | "menu"
     | "select"
@@ -406,6 +414,8 @@ function menu() {
   inputs.clear();
   combat = new Combat();
   chosen = ["sebastian", "rata"];
+  teamVersus = false;
+  teamDevices = ["keyboard-1", "cpu", "cpu", "cpu"];
   tournamentFight = false;
   versusRoundDuration = DEFAULT_ROUND_DURATION;
   tournamentRoundDuration = DEFAULT_ROUND_DURATION;
@@ -414,9 +424,10 @@ function menu() {
   fightTools.hidden = true;
   document.getElementById("mode-label")!.innerHTML = "VERSUS LOCAL / V2";
   setOverlay(
-    `<div class="menu-panel"><h1>AMIGOS<br><em>Y RIVALES</em></h1><button class="primary" id="versus" data-requires-assets ${assetsReady ? "" : "disabled"}>JUGAR VERSUS <span>↗</span></button><button class="secondary" id="practice" data-requires-assets ${assetsReady ? "" : "disabled"}>ENTRAR A PRÁCTICA <span>→</span></button><button class="secondary" id="tournament">VER TORNEO <span>→</span></button></div>`,
+    `<div class="menu-panel"><h1>AMIGOS<br><em>Y RIVALES</em></h1><button class="primary" id="versus" data-requires-assets ${assetsReady ? "" : "disabled"}>JUGAR VERSUS <span>↗</span></button><button class="secondary" id="practice" data-requires-assets ${assetsReady ? "" : "disabled"}>ENTRAR A PRÁCTICA <span>→</span></button><button class="secondary" id="tournament">VER TORNEO <span>→</span></button><button class="secondary" id="team-versus" data-requires-assets ${assetsReady ? "" : "disabled"}>JUGAR 2 CONTRA 2 <span>→</span></button></div>`,
   );
   btn("versus", () => select(false));
+  btn("team-versus", () => select(false, true));
   btn("practice", () => select(true));
   btn("tournament", openTournamentSelection);
   menuCharacterTimer = window.setInterval(() => {
@@ -502,10 +513,14 @@ function startTournamentMatch() {
   if (!match) return;
   chosen = [match.participants[0].character, match.participants[1].character];
   practice = false;
+  teamVersus = false;
   tournamentFight = true;
   start(tournamentRoundDuration);
 }
-function select(mode: boolean) {
+function select(mode: boolean, teams = false) {
+  if (teams && chosen.length === 2)
+    chosen = [chosen[0], "mariana", chosen[1], "melody"];
+  teamVersus = teams;
   tournamentFight = false;
   practice = mode;
   screen = "select";
@@ -514,9 +529,11 @@ function select(mode: boolean) {
   inputs.suspended = true;
   hud.hidden = true;
   fightTools.hidden = true;
-  renderSelection();
+  if (teamVersus) renderTeamSelection();
+  else renderSelection();
 }
 function usesCpu(player: number) {
+  if (teamVersus) return teamDevices[player] === "cpu";
   return !practice && !tournamentFight && fighterControls[player] === "CPU";
 }
 
@@ -524,9 +541,66 @@ function usesDevice(player: number) {
   return !usesCpu(player) && !(practice && player === 1);
 }
 
-function controlMarkup(player: PlayerIndex) {
+function matchDevices() {
+  return teamVersus ? teamDevices : inputs.devices;
+}
+
+function assignedPads() {
+  return matchDevices().filter(
+    (device, i) => usesDevice(i) && /^\d+$/.test(device),
+  );
+}
+
+function controlMarkup(player: (typeof playerSlots)[number]) {
   const control = fighterControls[player];
   return `<label>CONTROL<select id="${controlSelectIds[player]}" aria-label="Control del jugador ${player + 1}"><option value="PLAYER" ${control === "PLAYER" ? "selected" : ""}>PLAYER</option><option value="CPU" ${control === "CPU" ? "selected" : ""}>CPU</option></select></label>`;
+}
+
+function renderTeamSelection() {
+  const roster = chosen;
+  if (roster.length !== 4) return;
+  document.getElementById("mode-label")!.textContent =
+    "VERSUS LOCAL / 2 CONTRA 2";
+  const slotMarkup = (i: PlayerIndex) => `
+    <div class="team-slot">
+      <img src="${portraits.get(roster[i]) ?? assetUrl(visualCharacter(roster[i]).portrait)}" alt="">
+      <div>
+        <label>JUGADOR ${i + 1}<select data-team-character="${i}" aria-label="Luchador del jugador ${i + 1}">
+          ${visualCharacters.map(({ id, name }) => `<option value="${id}" ${roster[i] === id ? "selected" : ""}>${name}</option>`).join("")}
+        </select></label>
+        <label>CONTROL<select id="device-${i}" aria-label="Control del jugador ${i + 1}"></select></label>
+      </div>
+    </div>`;
+  setOverlay(
+    `<div class="selection-panel team-selection-panel"><h2>VERSUS 2 CONTRA 2</h2>
+      <div class="selections">
+        <fieldset class="team-group player-one"><legend>EQUIPO 1</legend>${slotMarkup(0)}${slotMarkup(1)}</fieldset>
+        <fieldset class="team-group player-two"><legend>EQUIPO 2</legend>${slotMarkup(2)}${slotMarkup(3)}</fieldset>
+      </div>
+      ${stageOptionsMarkup()}${roundDurationMarkup(versusRoundDuration)}
+      <p id="device-hint" class="selection-hint" role="status">Asigna un mando o perfil de teclado distinto a cada jugador. La CPU puede completar los equipos.</p>
+      <div class="selection-actions"><button class="secondary" id="back">VOLVER</button><button class="secondary" id="configure">CONTROLES</button><button class="primary" id="start">¡A PELEAR! ↗</button></div>
+    </div>`,
+    menu,
+  );
+  overlay
+    .querySelectorAll<HTMLSelectElement>("[data-team-character]")
+    .forEach((select) => {
+      select.onchange = () => {
+        sounds.play("ui-confirm");
+        const slot = Number(select.dataset.teamCharacter);
+        chosen[slot] = select.value as CharacterId;
+        const fighter = visualCharacter(chosen[slot]);
+        select.closest(".team-slot")!.querySelector("img")!.src =
+          portraits.get(fighter.id) ?? assetUrl(fighter.portrait);
+      };
+    });
+  refreshPads();
+  bindStageOptions(renderTeamSelection);
+  bindRoundDuration((duration) => (versusRoundDuration = duration));
+  btn("back", menu);
+  btn("configure", showControls, null);
+  btn("start", () => start(), null);
 }
 
 function renderSelection() {
@@ -593,41 +667,87 @@ function refreshPads() {
   const pads = Array.from(navigator.getGamepads?.() ?? []).filter(
     (p): p is Gamepad => !!p,
   );
-  for (let i = 0; i < 2; i++) {
+  const devices = matchDevices();
+  for (let i = 0; i < devices.length; i++) {
     const s = document.getElementById(`device-${i}`) as HTMLSelectElement;
-    s.innerHTML = '<option value="keyboard">Teclado</option>';
+    s.innerHTML = teamVersus
+      ? '<option value="cpu">CPU</option><option value="keyboard-1">Teclado · perfil 1</option><option value="keyboard-2">Teclado · perfil 2</option>'
+      : '<option value="keyboard">Teclado</option>';
     for (const p of pads) {
-      const option = document.createElement("option");
-      option.value = String(p.index);
-      option.textContent = `Mando ${p.index + 1} · ${p.id.slice(0, 32)}`;
-      s.append(option);
+      s.add(
+        new Option(
+          `Mando ${p.index + 1} · ${p.id.slice(0, 32)}`,
+          String(p.index),
+        ),
+      );
     }
-    if (
-      inputs.devices[i] !== "keyboard" &&
-      !pads.some((p) => String(p.index) === inputs.devices[i])
-    )
-      inputs.devices[i] = "keyboard";
-    s.value = inputs.devices[i];
+    const device = devices[i];
+    if (/^\d+$/.test(device) && !pads.some((p) => String(p.index) === device)) {
+      if (teamVersus) {
+        const missing = new Option(
+          `Mando ${Number(device) + 1} · desconectado`,
+          device,
+        );
+        missing.disabled = true;
+        s.add(missing);
+      } else devices[i] = "keyboard";
+    }
+    s.value = devices[i];
     s.onchange = () => {
       sounds.play("ui-confirm");
-      inputs.devices[i] = s.value;
+      devices[i] = s.value;
+      if (teamVersus) updateTeamDeviceHint();
     };
   }
+  if (teamVersus) updateTeamDeviceHint();
+}
+
+function teamDeviceError() {
+  const players = teamDevices.filter((device) => device !== "cpu");
+  if (new Set(players).size !== players.length)
+    return "Cada jugador necesita un mando o perfil de teclado distinto.";
+  const connected = Array.from(navigator.getGamepads?.() ?? []);
+  if (
+    assignedPads().some(
+      (device) => !connected.some((pad) => pad?.index === Number(device)),
+    )
+  )
+    return "Reconecta los mandos asignados o elige otro control.";
+  return "";
+}
+
+function updateTeamDeviceHint() {
+  document.getElementById("device-hint")!.textContent =
+    teamDeviceError() ||
+    "Asigna un mando o perfil de teclado distinto a cada jugador. La CPU puede completar los equipos.";
 }
 function fighterInput(player: PlayerIndex): PlayerInput {
   if (practice && player === 1) return idle;
-  if (!usesCpu(player)) return () => inputs.frame(player);
+  if (!usesCpu(player)) {
+    const device = matchDevices()[player];
+    return () => inputs.frame(player, device);
+  }
   const cpu = new CpuController();
   return (state) => cpu.frame(state, player);
 }
 
 function start(roundDuration = versusRoundDuration) {
   if (!assetsReady) return;
+  if (teamVersus) {
+    const error = teamDeviceError();
+    if (error) {
+      const hint = document.getElementById("device-hint");
+      if (hint) hint.textContent = error;
+      sounds.play("ui-confirm");
+      return;
+    }
+  }
+  const characters: MatchCharacters = [...chosen];
   session.start({
     practice,
     roundDuration,
-    characters: [...chosen],
-    inputs: [fighterInput(0), fighterInput(1)],
+    characters,
+    inputs: (teamVersus ? teamSlots : playerSlots).map(fighterInput),
   });
   combat = session.combat;
   screen = "fight";
@@ -643,9 +763,11 @@ function start(roundDuration = versusRoundDuration) {
     ? "TORNEO / AL MEJOR DE 3"
     : practice
       ? "PRÁCTICA / SIN LÍMITES"
-      : fighterControls.includes("CPU")
-        ? `${fighterControls.join(" VS ")} / AL MEJOR DE 3`
-        : "VERSUS LOCAL / AL MEJOR DE 3";
+      : teamVersus
+        ? "VERSUS 2 CONTRA 2 / AL MEJOR DE 3"
+        : fighterControls.includes("CPU")
+          ? `${fighterControls.join(" VS ")} / AL MEJOR DE 3`
+          : "VERSUS LOCAL / AL MEJOR DE 3";
   updateHud();
   sounds.play("round-start");
 }
@@ -655,7 +777,35 @@ function updateHud() {
     combat.practice || combat.ticks === null
       ? "∞"
       : Math.ceil(combat.ticks / COMBAT_TICKS_PER_SECOND);
-  const markup = `<div class="health-row">${[0, 1].map((i) => `${i === 1 ? `<div class="timer round-clock"><span>${practice ? "PRÁCTICA" : `ROUND ${combat.round}`}</span><strong>${clock}</strong><b>VS</b></div>` : ""}<div class="health player-${i} ${i === 0 ? "player-one" : "player-two"}"><div class="name-row"><span class="player-number">${usesCpu(i) ? "CPU" : `P${i + 1}`}</span><h2>${visualCharacter(chosen[i]).name}</h2><span class="round-pips" aria-label="${combat.wins[i]} rounds ganados">${"◆".repeat(combat.wins[i])}${"◇".repeat(2 - combat.wins[i])}</span></div><div class="health-track life-frame" role="progressbar" aria-label="Vida jugador ${i + 1}" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${combat.fighters[i].hp}"><i class="life-fill" style="width:${combat.fighters[i].hp}%"></i></div><div class="meter-row"><div class="special-track energy-frame"><i style="width:${100 - (combat.fighters[i].cooldown / moves.special.cooldown) * 100}%"></i></div><span class="meter-name">${signatures[chosen[i]].name.toUpperCase()} · ${combat.fighters[i].cooldown === 0 ? "LISTO" : (Math.ceil(combat.fighters[i].cooldown / 6) / 10).toFixed(1) + " s"}</span></div><div class="combo-counter" aria-label="Combo jugador ${i + 1}" ${combat.combos[i].displayHits < 2 ? "hidden" : ""}>${combat.combos[i].displayHits} HITS</div></div>`).join("")}</div>${combat.phase === "round" ? `<div class="round-message">${combat.message}<small>SIGUIENTE ROUND</small></div>` : ""}`;
+  const timer = `<div class="timer round-clock"><span>${practice ? "PRÁCTICA" : `ROUND ${combat.round}`}</span><strong>${clock}</strong><b>VS</b></div>`;
+  const pips = (team: number) =>
+    `<span class="round-pips" aria-label="${combat.wins[team]} rounds ganados">${"◆".repeat(combat.wins[team])}${"◇".repeat(2 - combat.wins[team])}</span>`;
+  const fighterHud = (i: number) => {
+    const { hp, cooldown } = combat.fighters[i];
+    const { displayHits } = combat.combos[i];
+    const team = combat.teams[i];
+    const tag = usesCpu(i)
+      ? teamVersus
+        ? `P${i + 1} CPU`
+        : "CPU"
+      : `P${i + 1}`;
+    return `<div class="health player-${i} ${team === 0 ? "player-one" : "player-two"}">
+      <div class="name-row"><span class="player-number">${tag}</span><h2>${visualCharacter(chosen[i]).name}</h2>${teamVersus ? "" : pips(team)}</div>
+      <div class="health-track life-frame" role="progressbar" aria-label="Vida jugador ${i + 1}" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${hp}"><i class="life-fill" style="width:${hp}%"></i></div>
+      <div class="meter-row"><div class="special-track energy-frame"><i style="width:${100 - (cooldown / moves.special.cooldown) * 100}%"></i></div><span class="meter-name">${signatures[chosen[i]].name.toUpperCase()} · ${cooldown === 0 ? "LISTO" : (Math.ceil(cooldown / 6) / 10).toFixed(1) + " s"}</span></div>
+      <div class="combo-counter" aria-label="Combo jugador ${i + 1}" ${displayHits < 2 ? "hidden" : ""}>${displayHits} HITS</div>
+    </div>`;
+  };
+  const teamHud = (
+    team: 0 | 1,
+  ) => `<div class="team-health" role="group" aria-label="Equipo ${team + 1}">
+    <div class="team-score">EQUIPO ${team + 1} ${pips(team)}</div>
+    <div class="team-health-bars">${teamSlots
+      .filter((i) => combat.teams[i] === team)
+      .map(fighterHud)
+      .join("")}</div>
+  </div>`;
+  const markup = `<div class="health-row${teamVersus ? " team-health-row" : ""}">${teamVersus ? teamHud(0) + timer + teamHud(1) : fighterHud(0) + timer + fighterHud(1)}</div>${combat.phase === "round" ? `<div class="round-message">${combat.message}<small>SIGUIENTE ROUND</small></div>` : ""}`;
   if (markup !== lastHud) {
     hud.innerHTML = markup;
     lastHud = markup;
@@ -676,9 +826,7 @@ function pause(reason = "RESPIRA. LA RIVALIDAD ESPERA.") {
     "resume",
     () => {
       const pads = navigator.getGamepads?.() ?? [];
-      const absent = inputs.devices.some(
-        (d, i) => usesDevice(i) && d !== "keyboard" && !pads[Number(d)],
-      );
+      const absent = assignedPads().some((device) => !pads[Number(device)]);
       if (absent) {
         document.getElementById("pause-hint")!.textContent =
           "Reconecta el mando o vuelve al menú para elegir teclado.";
@@ -760,12 +908,23 @@ function showResult() {
     btn("tournament-result-bracket", showTournament);
     return;
   }
+  const winnerName = teamVersus
+    ? `EQUIPO ${winner + 1}`
+    : visualCharacter(chosen[winner]).name;
+  const winnerDescription = teamVersus
+    ? chosen
+        .filter((_, i) => combat.teams[i] === winner)
+        .map((id) => visualCharacter(id).name)
+        .join(" + ")
+    : usesCpu(winner)
+      ? "CPU"
+      : `JUGADOR ${winner + 1}`;
   setOverlay(
-    `<div class="pause-panel result-panel"><p class="eyebrow">LA AMISTAD SIGUE. EL MARCADOR TAMBIÉN.</p><h2>${visualCharacter(chosen[winner]).name} GANA</h2><p>${usesCpu(winner) ? "CPU" : `JUGADOR ${winner + 1}`} <span class="score">${combat.wins[0]} — ${combat.wins[1]}</span></p><button class="primary" id="rematch">OTRA RONDA ENTRE AMIGOS ↗</button><button class="secondary" id="reselect">CAMBIAR LUCHADORES</button><button class="text-button" id="result-menu">VOLVER AL MENÚ</button></div>`,
+    `<div class="pause-panel result-panel"><p class="eyebrow">LA AMISTAD SIGUE. EL MARCADOR TAMBIÉN.</p><h2>${winnerName} GANA</h2><p>${winnerDescription} <span class="score">${combat.wins[0]} — ${combat.wins[1]}</span></p><button class="primary" id="rematch">OTRA RONDA ENTRE AMIGOS ↗</button><button class="secondary" id="reselect">CAMBIAR LUCHADORES</button><button class="text-button" id="result-menu">VOLVER AL MENÚ</button>${teamVersus ? '<p id="device-hint" role="status"></p>' : ""}</div>`,
     menu,
   );
   btn("rematch", start, null);
-  btn("reselect", () => select(false));
+  btn("reselect", () => select(false, teamVersus));
   btn("result-menu", menu);
 }
 const dialog = document.querySelector<HTMLDialogElement>("#controls-dialog")!;
@@ -869,11 +1028,7 @@ document.addEventListener("visibilitychange", () => {
 });
 window.addEventListener("gamepadconnected", refreshPads);
 window.addEventListener("gamepaddisconnected", (e) => {
-  if (
-    inputs.devices.some(
-      (d, i) => d === String(e.gamepad.index) && usesDevice(i),
-    )
-  )
+  if (assignedPads().includes(String(e.gamepad.index)))
     pause("MANDO DESCONECTADO");
   refreshPads();
 });
@@ -882,11 +1037,7 @@ function pollStart() {
   menuNavigation.update();
   const startPressed = Array.from(navigator.getGamepads?.() ?? []).some(
     (p) =>
-      p &&
-      inputs.devices.some(
-        (device, i) => device === String(p.index) && usesDevice(i),
-      ) &&
-      p.buttons[9]?.pressed,
+      p && assignedPads().includes(String(p.index)) && p.buttons[9]?.pressed,
   );
   if (startPressed && !previousStart && screen === "fight" && !dialog.open) {
     if (session.paused) document.getElementById("resume")?.click();
