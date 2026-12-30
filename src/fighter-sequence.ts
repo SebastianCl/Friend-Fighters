@@ -39,6 +39,12 @@ const phases = {
   "air-special": [2, 1, 2],
 } as const;
 
+// Use the weight transfer, passing step and heel strike. The high knee
+// and wide guard drawings interrupt the grounded stride when looped.
+const forwardWalk = ["walk-4", "walk-5", "walk-3"] as const;
+const backwardWalk = ["walk-4", "walk-3", "walk-5"] as const;
+const walkPoseTicks = 7;
+
 export function sequenceFrame(
   f: Fighter,
   opponent: Fighter | undefined,
@@ -92,8 +98,11 @@ export function sequenceFrame(
         : f.vy > -4
           ? "jump-3"
           : "jump-4";
-  if (f.pose === "walk")
-    return `walk-${(Math.floor(age / 4) % layout.actions.walk) + 1}`;
+  if (f.pose === "walk") {
+    const direction = Number(f.previous.right) - Number(f.previous.left);
+    const stride = direction * f.facing < 0 ? backwardWalk : forwardWalk;
+    return stride[Math.floor(age / walkPoseTicks) % stride.length];
+  }
   if (f.pose === "crouch") return "crouch-1";
   return `guard-${(Math.floor(age / 12) % layout.actions.guard) + 1}`;
 }

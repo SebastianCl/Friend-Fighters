@@ -10,7 +10,7 @@ function duel(distance = 130) {
   return c;
 }
 
-it("el combate espejo alcanza los 64 dibujos de Vanessa con los tiempos reales", () => {
+it("el combate espejo alcanza los dibujos activos de Vanessa con los tiempos reales", () => {
   const seen = new Set<string>();
   for (const stance of [{}, { down: true }, { up: true }]) {
     for (const action of [
@@ -34,7 +34,11 @@ it("el combate espejo alcanza los 64 dibujos de Vanessa con los tiempos reales",
       }
     }
   }
-  expect(seen).toEqual(new Set(sequenceRegions.map(({ key }) => key)));
+  const unusedWalkDrawings = new Set(["walk-1", "walk-2", "walk-6"]);
+  const activeDrawings = sequenceRegions
+    .map(({ key }) => key)
+    .filter((key) => !unusedWalkDrawings.has(key));
+  expect(seen).toEqual(new Set(activeDrawings));
 });
 
 for (const side of [0, 1]) {

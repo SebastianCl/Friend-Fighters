@@ -1,4 +1,5 @@
 import { expect, test } from "@playwright/test";
+import { checkWalk } from "../helpers/check-walk";
 
 test("Melody en ambas esquinas, secuencias independientes y pausa", async ({
   page,
@@ -24,19 +25,7 @@ test("Melody en ambas esquinas, secuencias independientes y pausa", async ({
     );
   await page.clock.install();
   await page.clock.pauseAt(await page.evaluate(() => Date.now() + 1000));
-  await page.keyboard.down("KeyD");
-  // Let the fixed update consume the key before sampling a complete walk cycle.
-  await page.clock.runFor(51);
-  await expect(canvas).toHaveAttribute("data-p1-frame", /^walk-/);
-  const walk = new Set();
-  for (let i = 0; i < 25; i++) {
-    await page.clock.runFor(17);
-    walk.add(await canvas.getAttribute("data-p1-frame"));
-  }
-  expect(walk).toEqual(
-    new Set(["walk-1", "walk-2", "walk-3", "walk-4", "walk-5", "walk-6"]),
-  );
-  await page.keyboard.up("KeyD");
+  await checkWalk(page, canvas);
   await page.keyboard.down("KeyL");
   await page.clock.runFor(11 * 17);
   await expect(canvas).toHaveAttribute("data-p2-frame", /^special-[345]$/);

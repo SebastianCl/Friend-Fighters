@@ -1,6 +1,7 @@
 import { describe, it, expect } from "vitest";
 import { Combat, idle, moves, combatSpace } from "../src/combat";
 import { animationFor, attackPhase } from "../src/animation";
+import { sequenceFrame } from "../src/fighter-sequence";
 import { sebastianRegions as animationRegions } from "../src/visual-assets";
 
 describe("animaciones sincronizadas con el combate", () => {
@@ -83,6 +84,35 @@ describe("animaciones sincronizadas con el combate", () => {
     expect(animationFor(f, 10, 0)).toBe("hurt");
     expect(animationFor(f, 20, 10)).toBe("fall");
   });
+  it.each([
+    { side: 0, direction: "right", advancing: true },
+    { side: 0, direction: "left", advancing: false },
+    { side: 1, direction: "left", advancing: true },
+    { side: 1, direction: "right", advancing: false },
+  ] as const)(
+    "mantiene el ritmo y la velocidad al caminar ($side, $direction)",
+    ({ side, direction, advancing }) => {
+      const c = new Combat();
+      const fighter = c.fighters[side];
+      const startX = fighter.x;
+      const frames = [];
+
+      for (let age = 0; age <= 21; age++) {
+        const inputs = [idle(), idle()];
+        inputs[side][direction] = true;
+        c.step(inputs);
+        frames.push(sequenceFrame(fighter, undefined, age));
+      }
+
+      expect(frames).toEqual([
+        ...Array(7).fill("walk-4"),
+        ...Array(7).fill(advancing ? "walk-5" : "walk-3"),
+        ...Array(7).fill(advancing ? "walk-3" : "walk-5"),
+        "walk-4",
+      ]);
+      expect(fighter.x - startX).toBeCloseTo(direction === "right" ? 66 : -66);
+    },
+  );
   it("tiene regiones válidas para todas las poses nuevas", () => {
     expect(new Set(animationRegions.map((r) => r.key)).size).toBe(21);
     for (const r of animationRegions) {

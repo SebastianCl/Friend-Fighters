@@ -89,7 +89,7 @@ describe("Flor ascendente", () => {
 });
 
 describe("Secuencias de la simulación", () => {
-  it("recorre los 64 dibujos durante acciones reales de ambos jugadores", () => {
+  it("recorre los dibujos activos de Melody durante acciones reales de ambos jugadores", () => {
     const seen = new Set<string>();
     const record = (
       left: Partial<InputFrame>,
@@ -115,7 +115,11 @@ describe("Secuencias de la simulación", () => {
       for (const attack of ["punch", "kick", "special"])
         record({ ...posture, [attack]: true });
     }
-    expect(seen).toEqual(new Set(sequenceRegions.map(({ key }) => key)));
+    const unusedWalkDrawings = new Set(["walk-1", "walk-2", "walk-6"]);
+    const activeDrawings = sequenceRegions
+      .map(({ key }) => key)
+      .filter((key) => !unusedWalkDrawings.has(key));
+    expect(seen).toEqual(new Set(activeDrawings));
   });
 
   it("el puño extiende la mano solo durante los cuatro pasos de contacto", () => {
