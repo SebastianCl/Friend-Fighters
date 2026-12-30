@@ -1,0 +1,17 @@
+{
+  "id": "mariana",
+  "name": "Mariana",
+  "design": {
+    "image": "design-v2.png",
+    "prompt": "design-v2.md",
+    "referenceHeight": 1277,
+    "anchorX": 534,
+    "face": [333, 0, 440, 440],
+    "approvedHash": "6057fd9acf31437d502a844af94d3cf52ca92874e4c96cb718e32e9d4b7c25b0"
+  },
+  "appearance": "Bob liso oscuro con puntas rubias, tatuajes en brazo y muslo derechos, top negro, shorts rosa, guantes negros y zapatillas blancas con rosa. Guardia firme con los puños cerrados.",
+  "special": {
+    "name": "Ciclón rosa",
+    "description": "Salida de velocista, impulso de zancada y patada circular que aleja al rival. Conserva los tiempos, el alcance y el empuje de cyclone."
+  }
+}

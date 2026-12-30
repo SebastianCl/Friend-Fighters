@@ -61,6 +61,7 @@ test("2 contra 2 con teclado y dos mandos, dos KO por ronda y revancha", async (
   await expect(page.getByRole("progressbar")).toHaveCount(4);
   const canvas = page.locator("canvas");
   await expect(canvas).toHaveAttribute("data-p4-character", "vanessa");
+  await expect(canvas).toHaveAttribute("data-p2-character", "mariana");
   await page.keyboard.down("ArrowUp");
   await holdPad(page, 0, 12, true);
   await page.clock.runFor(100);

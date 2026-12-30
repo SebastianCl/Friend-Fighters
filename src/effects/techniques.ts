@@ -277,11 +277,22 @@ export function drawTechnique(
     g.fillStyle(0xfffaaf, 0.89);
     g.fillCircle(cx(front), cy + lift, charge * 13);
   } else if (technique === "cyclone") {
+    // Starting lanes trail the rear shoe until the first active frame.
+    const sprint = pose === "special-1" || pose === "special-2";
+    if (sprint) {
+      const heel = pose === "special-1" ? -180 : -126;
+      for (const lane of [-1, 0, 1]) {
+        const base = y - 8 + lane * 8;
+        const tail = heel - (lane === 0 ? 148 : 108) * Math.sqrt(charge);
+        g.fillStyle(lane === 0 ? 0xffedf6 : 0xff4598, 0.6 + 0.4 * charge);
+        g.fillTriangle(cx(tail), base, cx(heel), base - 3, cx(heel), base + 3);
+      }
+    }
     const p = t < 0 ? charge * 0.34 : 0.34 + (0.66 * t) / active;
     for (let j = 0; j < 3; j++) {
       arc(
-        54,
-        0,
+        sprint ? -115 + 169 * charge : 54,
+        sprint ? (y - cy - 46) * (1 - charge) : 0,
         (t < 0 ? 102 : 213) - j * 23,
         46 + 26 * j,
         Math.PI * (p * 2.5 + j * 0.48),

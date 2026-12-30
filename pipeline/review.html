@@ -139,7 +139,7 @@
       </header>
       <section>
         <figure>
-          <figcaption><span></span><span>Mariana</span></figcaption>
+          <figcaption><span></span><span></span></figcaption>
         </figure>
         <aside>
           <small>Detalle del rostro</small
@@ -161,6 +161,7 @@
     <script type="module">
       import { guardPortrait, renderPose } from "/src/fighter-render.ts";
       import { visualCharacter } from "/src/visual-assets.ts";
+      import { presentation } from "/src/arena-geometry.ts";
       import { defaultStage } from "/src/stages.ts";
       const $ = (selector) => document.querySelector(selector);
       async function load(src) {
@@ -177,7 +178,8 @@
         const { design, name, special } = await (
           await fetch(base + "character.json")
         ).json();
-        const rival = visualCharacter("mariana");
+        const rival = visualCharacter(id === "mariana" ? "melody" : "mariana");
+        $("figcaption span:last-child").textContent = rival.name;
         const [source, other, backdrop] = await Promise.all([
           load(base + design.image),
           load(rival.sheets.guard),
@@ -194,13 +196,13 @@
         });
         const comparison = renderPose(
           other,
-          rival.regions.find((r) => r.key === "guard"),
+          rival.regions.find((r) => r.key === "guard" || r.key === "guard-1"),
         );
         for (const [art, x, sign] of [
           [pose, 220, 1],
           [comparison, 660, -1],
         ]) {
-          const scale = rival.displayHeight / art.referenceHeight;
+          const scale = presentation.fighterHeight / art.referenceHeight;
           Object.assign(art.canvas.style, {
             left: x - sign * art.anchorX * scale + "px",
             top: defaultStage.groundY - 130 - art.footY * scale + "px",

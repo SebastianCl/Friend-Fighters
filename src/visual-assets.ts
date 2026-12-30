@@ -134,50 +134,6 @@ export const rataRegions: readonly AnimationRegion[] = [
   rataRegion("low-special", "air", 24, 1362, 193, 162),
 ];
 
-const marianaAtlas = "/art/characters/mariana/animation-atlas.png";
-const marianaRegion = (
-  key: AnimationKey,
-  sheet: VisualSheetKey,
-  x: number,
-  y: number,
-  width: number,
-  height: number,
-): AnimationRegion => ({
-  key,
-  sheet,
-  x,
-  y,
-  width,
-  height,
-  anchorX: Math.round(width / 2),
-  referenceHeight: 289,
-});
-
-/** Each pose occupies an isolated 320px cell in the rebuilt production atlas. */
-export const marianaRegions: readonly AnimationRegion[] = [
-  marianaRegion("guard", "guard", 0, 0, 320, 320),
-  marianaRegion("breathe", "breathe", 320, 0, 320, 320),
-  marianaRegion("walk-a", "motion", 640, 0, 320, 320),
-  marianaRegion("walk-b", "motion", 960, 0, 320, 320),
-  marianaRegion("rise", "motion", 0, 320, 320, 320),
-  marianaRegion("land", "motion", 320, 320, 320, 320),
-  marianaRegion("crouch", "motion", 640, 320, 320, 320),
-  marianaRegion("block", "motion", 960, 320, 320, 320),
-  marianaRegion("hurt", "motion", 0, 640, 320, 320),
-  marianaRegion("fall", "motion", 320, 640, 320, 320),
-  marianaRegion("punch-wind", "motion", 640, 640, 320, 320),
-  marianaRegion("punch-hit", "motion", 960, 640, 320, 320),
-  marianaRegion("kick-wind", "motion", 0, 960, 320, 320),
-  marianaRegion("kick-hit", "motion", 320, 960, 320, 320),
-  marianaRegion("low-punch", "motion", 640, 960, 320, 320),
-  marianaRegion("low-kick", "motion", 960, 960, 320, 320),
-  marianaRegion("special-wind", "motion", 0, 1280, 320, 320),
-  marianaRegion("special-hit", "motion", 320, 1280, 320, 320),
-  marianaRegion("air-punch", "air", 640, 1280, 320, 320),
-  marianaRegion("air-kick", "air", 960, 1280, 320, 320),
-  marianaRegion("low-special", "air", 0, 1600, 320, 320),
-];
-
 export function sequenceCharacter(
   id: CharacterId,
   name: string,
@@ -252,26 +208,7 @@ export const visualCharacters: readonly VisualCharacterAsset[] = [
     displayHeight: 420,
     facing: "right",
   },
-  {
-    id: "mariana",
-    name: "MARIANA",
-    title: "Fuerza serena",
-    sprite: marianaAtlas,
-    portrait: "/art/characters/mariana/avatar.png",
-    sheets: {
-      guard: marianaAtlas,
-      breathe: marianaAtlas,
-      motion: marianaAtlas,
-      air: marianaAtlas,
-      grab: "/art/throws/mariana.png",
-    },
-    regions: [...marianaRegions, ...grabRegions(2400, 800, 700)],
-    sourceSize: { width: 1280, height: 1920 },
-    visibleBounds: { left: 54, top: 21, right: 266, bottom: 310 },
-    groundAnchor: { x: 160, y: 310 },
-    displayHeight: 420,
-    facing: "right",
-  },
+  sequenceCharacter("mariana", "MARIANA", "Fuerza serena"),
   sequenceCharacter("melody", "MELODY", "Flor ascendente"),
   sequenceCharacter("vanessa", "VANESSA", "Pata de carbón"),
 ];

@@ -61,6 +61,6 @@ describe("catálogo visual de personajes", () => {
     }
     expect(visualCharacter("sebastian").regions).toHaveLength(24);
     expect(visualCharacter("rata").regions).toHaveLength(24);
-    expect(visualCharacter("mariana").regions).toHaveLength(24);
+    expect(visualCharacter("mariana").regions).toHaveLength(64);
   });
 });

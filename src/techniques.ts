@@ -26,7 +26,7 @@ export const signatures = {
   mariana: {
     technique: "cyclone",
     name: "Ciclón rosa",
-    hint: "Patada amplia que aleja al rival",
+    hint: "Salida de velocista y patada que aleja al rival",
   },
   melody: {
     technique: "bloom",
