@@ -190,6 +190,7 @@ export function makeArena(hooks: ArenaHooks) {
         rata: 0xffc535,
         mariana: 0xff70e3,
         melody: 0xffacaa,
+        vanessa: 0xff792e,
       }[hooks.state().characters[hit.attacker]];
       const color = hit.blocked
         ? 0x76eaff
@@ -335,7 +336,7 @@ export function makeArena(hooks: ArenaHooks) {
         this.game.canvas.dataset[`p${i + 1}Technique`] =
           f.attack?.move.technique ?? (f.escapeFrames ? "escape" : "none");
         if (show && state.combat.phase === "fight" && state.screen === "fight")
-          drawTechnique(this.energy, f, x, y, presentation.groundY);
+          drawTechnique(this.energy, f, x, y, presentation.groundY, frame);
       });
     }
   };

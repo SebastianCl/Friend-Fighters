@@ -5,6 +5,7 @@ for (const [id, move, label, distance] of [
   ["rata", "rush", "Rayo fugaz", 40],
   ["mariana", "cyclone", "Ciclón rosa", 60],
   ["melody", "bloom", "Flor ascendente", 70],
+  ["vanessa", "coal", "Pata de carbón", 55],
 ] as const) {
   test("especial de " + id + " en práctica", async ({ page }) => {
     await page.goto("/");

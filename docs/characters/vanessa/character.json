@@ -1,0 +1,17 @@
+{
+  "id": "vanessa",
+  "name": "Vanessa",
+  "design": {
+    "image": "design-v2.png",
+    "prompt": "design-v2.md",
+    "referenceHeight": 1442,
+    "anchorX": 490,
+    "face": [275, 0, 425, 425],
+    "approvedHash": "815997fe8ef282f4bbc39b672b2334a62d0fe1759ec46189cb852f7f760f1d7f"
+  },
+  "appearance": "Piel morena clara de matiz cálido. Rostro ovalado, cejas oscuras definidas, ojos almendrados marrón oscuro, lunar en mejilla izquierda. Cabello negro largo con raya central y mechones rubios interiores. Mariposa en antebrazo izquierdo y tres líneas de escritura sobre rodilla izquierda. Guardia lateral con el peso atrás y la mano adelantada semiabierta. Cadena dorada, camiseta corta blanca, falda pantalón cargo de camuflaje claro y botines negros de suela dentada.",
+  "special": {
+    "name": "Pata de carbón",
+    "description": "Patada lateral de talón a media distancia. La suela se cuartea en brasas y arrastra humo oscuro. Barrido bajo y talonazo aéreo descendente. Un solo impacto."
+  }
+}

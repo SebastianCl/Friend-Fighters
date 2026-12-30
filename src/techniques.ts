@@ -8,7 +8,7 @@ import type {
 export type CharacterId = keyof typeof signatures;
 export type MatchCharacters = readonly [CharacterId, CharacterId];
 export type Technique =
-  "pulse" | "rush" | "cyclone" | "bloom" | "intercept" | "axe";
+  "pulse" | "rush" | "cyclone" | "bloom" | "coal" | "intercept" | "axe";
 
 export const signatures = {
   sebastian: {
@@ -31,6 +31,11 @@ export const signatures = {
     name: "Flor ascendente",
     hint: "Palma alta que intercepta saltos cercanos",
   },
+  vanessa: {
+    technique: "coal",
+    name: "Pata de carbón",
+    hint: "Talonazo de media distancia, vulnerable al fallar",
+  },
 } as const;
 
 export const rushFrames = 6;
@@ -50,7 +55,15 @@ export function pulseDistance(activeFrame: number) {
 }
 
 // Damage, chip, guard type and recharge come from the shared special in each stance.
+export const coalDive = {
+  startup: 12,
+  active: 5,
+  recovery: 30,
+  reach: 114,
+  contactHeight: 85,
+};
 const profiles = {
+  coal: { startup: 18, active: 5, recovery: 33, reach: 140 },
   pulse: {
     startup: 16,
     active: pulseFrames,
@@ -108,6 +121,8 @@ export function techniqueMove(
     if (kind === "kick" && direction > 0) technique = "axe";
   }
   if (!technique) return base;
+  if (technique === "coal" && stance !== "standing")
+    return { ...base, ...(stance === "airborne" ? coalDive : {}), technique };
   if (technique === "bloom" && stance !== "standing")
     return { ...base, technique };
   return { ...base, ...profiles[technique], technique };

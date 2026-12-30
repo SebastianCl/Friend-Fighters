@@ -273,6 +273,7 @@ export const visualCharacters: readonly VisualCharacterAsset[] = [
     facing: "right",
   },
   sequenceCharacter("melody", "MELODY", "Flor ascendente"),
+  sequenceCharacter("vanessa", "VANESSA", "Pata de carbón"),
 ];
 
 export const visualFighter = visualCharacters[0];

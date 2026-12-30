@@ -9,6 +9,7 @@ import {
 } from "./techniques";
 
 export const COMBAT_TICKS_PER_SECOND = 60;
+export const jumpGravity = 0.38;
 export const DEFAULT_ROUND_DURATION = 60;
 export const ROUND_DURATIONS = [
   null,
@@ -228,6 +229,7 @@ export interface Fighter {
     kind: keyof MoveSetDefinition;
     frame: number;
     hit: boolean;
+    coalBlocked?: boolean;
     launchHeight?: number;
     crouched: boolean;
     move: Move;
@@ -499,7 +501,7 @@ export class Combat {
           Math.min(combatSpace.maxX, f.x + f.throwFlight.vx),
         );
         f.y = Math.max(0, f.y + f.vy);
-        f.vy -= 0.38;
+        f.vy -= jumpGravity;
         f.pose = "fall";
         if (f.y === 0) {
           const flight = f.throwFlight;
@@ -594,7 +596,7 @@ export class Combat {
       }
       if (f.y > 0 || f.vy > 0) {
         f.y = Math.max(0, f.y + f.vy);
-        f.vy -= 0.38;
+        f.vy -= jumpGravity;
         if (f.y === 0) f.vy = 0;
       }
       f.x = Math.max(combatSpace.minX, Math.min(combatSpace.maxX, f.x));
@@ -666,6 +668,11 @@ export class Combat {
           : combatSpace.standingHeight;
       if (
         !attack.hit &&
+        !(
+          move.technique === "coal" &&
+          move.attackType === "overhead" &&
+          f.y === 0
+        ) &&
         attack.frame >= move.startup &&
         attack.frame < move.startup + move.active &&
         distance > 0 &&
@@ -722,6 +729,7 @@ export class Combat {
       const f = this.fighters[i],
         t = this.fighters[1 - i];
       const { blocked } = result;
+      if (move.technique === "coal" && f.attack) f.attack.coalBlocked = blocked;
       if (!blocked) this.registerComboHit(i, move, continues[i]);
       t.hp = result.hp;
       t.hitStun = result.hitStun;

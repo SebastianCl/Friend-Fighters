@@ -64,9 +64,13 @@ export function sequenceFrame(
       if (opponent.throwFlight?.attackId === a.id) return "grab-4";
       return t < startup + active ? "grab-1" : "guard-1";
     }
+    const coal = a.move.technique === "coal";
+    if (coal && a.move.attackType === "overhead" && f.y === 0)
+      return t < startup + active + 10 ? "crouch-1" : "guard-1";
     const prefix = f.y > 0 ? "air-" : a.crouched ? "low-" : "";
     const action = `${prefix}${a.kind}` as const;
-    const [wind, hit, back] = phases[action];
+    const [wind, hit, back] =
+      coal && action === "special" ? [3, 1, 3] : phases[action];
     const frame =
       t < startup
         ? Math.floor((t * wind) / startup)

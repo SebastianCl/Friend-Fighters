@@ -1,8 +1,85 @@
 import type Phaser from "phaser";
 import type { Fighter } from "../combat";
+import type { SequenceKey } from "../fighter-sequence";
+import type { AnimationKey } from "../animation";
 import { pulseHeight, pulseDistance, rushFrames } from "../techniques";
 
 type Graphics = Phaser.GameObjects.Graphics;
+
+// Boot sole offsets from the atlas pivot, at combat scale, facing right.
+const soles: Partial<
+  Record<SequenceKey | AnimationKey, [number, number, number]>
+> = {
+  "special-1": [114, 7, 0],
+  "special-2": [75, 167, 0.94],
+  "special-3": [189, 237, 1.25],
+  "special-4": [255, 281, 1.57],
+  "special-5": [202, 240, 1.1],
+  "low-special-1": [154, 8, 0],
+  "low-special-2": [139, 25, 0.65],
+  "low-special-3": [238, 119, 1.22],
+  "low-special-4": [221, 8, 0.12],
+  "air-special-1": [28, 96, 1.05],
+  "air-special-2": [55, 112, 1.22],
+  "air-special-3": [220, 108, 0.91],
+  "air-special-4": [177, 58, 0.91],
+};
+
+function drawCoal(
+  g: Graphics,
+  f: Fighter,
+  x: number,
+  y: number,
+  pose: SequenceKey | AnimationKey,
+) {
+  const a = f.attack!;
+  const t = a.frame - 1 - a.move.startup;
+  const sole = soles[pose];
+  if (!sole || t >= a.move.active + 8) return;
+  const [dx, dy, angle] = sole;
+  const mirror = f.facing;
+  const px = x + mirror * dx,
+    py = y - dy;
+  const heat =
+    Math.min(1, a.frame / a.move.startup) *
+    Math.min(1, (a.move.active + 8 - t) / 8);
+  // Smoke curls behind the boot. No random or wall-clock input during pause.
+  const length = t < 0 ? 38 * heat : 118;
+  for (let i = 9; i >= 0; i--) {
+    const u = ((i + a.frame * 0.45) % 10) / 10;
+    const sx = px - mirror * length * u;
+    const sy = py - 38 * u + 10 * Math.sin(i * 4 + t / 3);
+    const radius = (11 + 18 * u) * heat;
+    g.fillStyle(0x807984, 0.48 * (1 - u)).fillCircle(sx, sy, radius + 2);
+    g.fillStyle(0x17131e, 0.88 * (1 - u)).fillCircle(sx, sy, radius);
+  }
+  for (let i = -2; i <= 2; i++) {
+    const bx = px + mirror * i * 10 * Math.cos(angle);
+    const by = py - i * 10 * Math.sin(angle);
+    g.fillStyle(0xff601c, heat).fillCircle(bx, by, 8);
+    g.fillStyle(0x231922, heat).fillTriangle(
+      bx - 8,
+      by + 5,
+      bx + 6,
+      by + 7,
+      bx + 2,
+      by - 9,
+    );
+  }
+  const burst = a.hit ? (a.coalBlocked ? 0.5 : 1) : 0;
+  for (let i = 0; i < 20; i++) {
+    const u = ((i * 7 + a.frame * 1.3) % 20) / 20;
+    const spread = i * 2.4;
+    const ex =
+      px + mirror * u * (burst * 88 * Math.cos(spread) - length * (1 - burst));
+    const ey = py - u * (40 + 58 * burst * Math.sin(spread));
+    g.fillStyle(i % 3 ? 0xff792e : 0xffdf72, heat * (1 - u)).fillCircle(
+      ex,
+      ey,
+      2 + (i % 3),
+    );
+  }
+}
 
 // Coordinates are local to the attacker, in arena pixels. All effects derive
 // from the simulation frame, including on pause and in a mirror match.
@@ -12,6 +89,7 @@ export function drawTechnique(
   x: number,
   y: number,
   ground: number,
+  pose: SequenceKey | AnimationKey,
 ) {
   if (f.escapeFrames > 0) {
     g.lineStyle(4, 0x9afaff, f.escapeFrames / 10);
@@ -21,6 +99,7 @@ export function drawTechnique(
   const a = f.attack;
   if (!a) return;
   const { technique, startup, active, contactHeight } = a.move;
+  if (technique === "coal") return drawCoal(g, f, x, y, pose);
   const frame = a.frame - 1;
   const t = frame - startup;
   const facing = f.facing;

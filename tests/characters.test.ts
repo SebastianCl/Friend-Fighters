@@ -9,6 +9,7 @@ describe("catálogo visual de personajes", () => {
       { id: "rata", name: "RATA" },
       { id: "mariana", name: "MARIANA" },
       { id: "melody", name: "MELODY" },
+      { id: "vanessa", name: "VANESSA" },
     ]);
     expect(
       new Set(visualCharacters.map((character) => character.id)).size,

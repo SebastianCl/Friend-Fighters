@@ -1,6 +1,12 @@
-import { specialReach, rushFrames, rushSpeed } from "./techniques";
+import { coalDive, specialReach, rushFrames, rushSpeed } from "./techniques";
 import type { CombatState } from "./combat-state";
-import { combatSpace, idle, type InputFrame } from "./combat";
+import {
+  combatSpace,
+  idle,
+  jumpGravity,
+  moves,
+  type InputFrame,
+} from "./combat";
 
 /** Chooses inputs for an existing fighter; combat rules remain in Combat.step. */
 export class CpuController {
@@ -76,6 +82,7 @@ export class CpuController {
     }
 
     const character = combat.characters?.[index];
+    const vanessa = character === "vanessa";
     const range = character
       ? specialReach(character) + combatSpace.bodyHalfWidth
       : 145;
@@ -95,8 +102,45 @@ export class CpuController {
       this.pulse.punch = true;
       return;
     }
+    if (
+      vanessa &&
+      self.cooldown === 0 &&
+      opponent.y === 0 &&
+      distance <= range
+    ) {
+      if (self.y > 0) {
+        // Predict the descending heel at first contact including this tick.
+        const ticks = coalDive.startup + 1;
+        const height =
+          self.y + ticks * self.vy - (jumpGravity * ticks * (ticks - 1)) / 2;
+        if (
+          self.vy <= 0 &&
+          height > 0 &&
+          height + coalDive.contactHeight <= combatSpace.crouchingHeight &&
+          distance <= coalDive.reach + combatSpace.bodyHalfWidth &&
+          this.random() < (opponent.stance === "crouching" ? 0.75 : 0.3)
+        ) {
+          this.pulse.special = true;
+          return;
+        }
+      } else if (
+        opponent.pose === "block" &&
+        opponent.stance === "standing" &&
+        distance <= moves.special.reach + combatSpace.bodyHalfWidth &&
+        this.random() < 0.65
+      ) {
+        this.pulse.down = this.pulse.special = true;
+        return;
+      } else if (
+        this.random() < (distance >= 145 || threat?.hit ? 0.55 : 0.16)
+      ) {
+        this.pulse.special = true;
+        return;
+      }
+    }
     if (distance > 145) {
       if (
+        !vanessa &&
         self.cooldown === 0 &&
         self.y === 0 &&
         distance <= range &&
@@ -128,6 +172,7 @@ export class CpuController {
     ) {
       this.pulse.grab = true;
     } else if (
+      !vanessa &&
       self.cooldown === 0 &&
       distance <= range &&
       this.random() < 0.16
