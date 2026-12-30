@@ -195,9 +195,16 @@ export const moves: MoveSetDefinition = {
     cooldown: 0,
   },
 };
+// Keep the original opening distance while widening the simulated arena.
+const fighterScale = 0.85;
+const halfArena = 320 / fighterScale;
+// Widest guard extends 83 units from its pivot, plus outline and rounding.
+const travel = halfArena - 85;
 export const combatSpace = {
-  minX: 90,
-  maxX: 550,
+  fighterScale,
+  minX: 320 - travel,
+  maxX: 320 + travel,
+  startX: [320 - 140 / fighterScale, 320 + 140 / fighterScale] as const,
   separation: 100,
   bodyHalfWidth: 30,
   standingHeight: 210,
@@ -205,7 +212,6 @@ export const combatSpace = {
   punchHeight: 155,
   kickHeight: 135,
   lowHeight: 90,
-  startX: [180, 460] as const,
 };
 export function hitHeight(f: Fighter): number {
   const a = f.attack;
@@ -559,7 +565,7 @@ export class Combat {
         }
         if (!input.down || f.y > 0) {
           const d = Number(input.right) - Number(input.left);
-          f.x += d * (f.y > 0 ? 4 : 2.25);
+          f.x += d * (f.y > 0 ? 16 / 3 : 3);
           if (d && f.y === 0 && !input.block) f.pose = "walk";
         }
         for (const kind of ["grab", "special", "kick", "punch"] as const) {

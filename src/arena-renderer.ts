@@ -1,3 +1,4 @@
+import { presentation } from "./arena-geometry";
 import Phaser from "phaser";
 import { animationFor, attackPhase, type AnimationRegion } from "./animation";
 import { sequenceFrame } from "./fighter-sequence";
@@ -33,13 +34,6 @@ interface ArenaHooks {
   ready: (scene: Phaser.Scene, portraits: Map<CharacterId, string>) => void;
   error: () => void;
 }
-export const presentation = {
-  width: 1280,
-  height: 720,
-  groundY: 612,
-  unit: 2,
-  fighterHeight: 420,
-};
 
 export function makeArena(hooks: ArenaHooks) {
   return class NeonArena extends Phaser.Scene {
@@ -48,7 +42,7 @@ export function makeArena(hooks: ArenaHooks) {
     shadows: Phaser.GameObjects.Ellipse[] = [];
     rings: Phaser.GameObjects.Ellipse[] = [];
     markers: Phaser.GameObjects.Text[] = [];
-    energy!: Phaser.GameObjects.Graphics;
+    energy: Phaser.GameObjects.Graphics[] = [];
     private impacts!: Phaser.GameObjects.Group;
     private lastFighters?: CombatState["fighters"];
     clock = 0;
@@ -159,7 +153,9 @@ export function makeArena(hooks: ArenaHooks) {
           );
         });
         this.impacts = this.add.group();
-        this.energy = this.add.graphics().setDepth(4);
+        this.energy = [0, 1].map(() =>
+          this.add.graphics().setDepth(4).setScale(presentation.scale),
+        );
         this.cameras.main.setZoom(1).centerOn(640, 360);
         this.applyStage(hooks.state().stage);
         this.game.canvas.dataset.cameraZoom = "1.000";
@@ -182,9 +178,9 @@ export function makeArena(hooks: ArenaHooks) {
       );
     }
     impact(hit: Hit) {
-      if (!this.energy) return;
-      const x = hit.x * 2,
-        y = presentation.groundY - hit.y * 2;
+      if (!this.energy.length) return;
+      const x = hit.x * presentation.unit + presentation.offsetX,
+        y = presentation.groundY - hit.y * presentation.unit;
       const specialColor = {
         sebastian: 0x59fff5,
         rata: 0xffc535,
@@ -219,7 +215,7 @@ export function makeArena(hooks: ArenaHooks) {
       if (shake) this.cameras.main.shake(shake.duration, shake.intensity, true);
     }
     update(_time: number, delta: number) {
-      if (this.loadFailed || !this.energy) return;
+      if (this.loadFailed || !this.energy.length) return;
       hooks.advance(Math.min(delta, 100));
       const state = hooks.state();
       // A new roster array marks a fresh match, round or practice reset.
@@ -241,7 +237,7 @@ export function makeArena(hooks: ArenaHooks) {
       );
       if (!state.paused) this.clock += Math.min(delta, 100) * 0.06;
       this.tweens.timeScale = state.paused ? 0 : 1;
-      this.energy.clear();
+      this.energy.forEach((graphics) => graphics.clear());
       state.combat.fighters.forEach((original, i) => {
         const f =
           state.screen === "menu" || state.screen === "select"
@@ -281,17 +277,23 @@ export function makeArena(hooks: ArenaHooks) {
             ? "guard-1"
             : sequenceFrame(f, fighters[1 - i], age);
         const art = this.art.get(characterId)!.get(frame)!;
-        const scale = presentation.fighterHeight / art.referenceHeight;
-        let x = f.x * presentation.unit;
+        const isPreview = state.screen === "menu" || state.screen === "select";
+        const unit = isPreview ? 2 : presentation.unit;
+        const groundY = isPreview ? 612 : presentation.groundY;
+        const scale =
+          (isPreview ? 420 : presentation.fighterHeight) / art.referenceHeight;
+        let x = f.x * unit + (isPreview ? 0 : presentation.offsetX);
         const airborneOffset =
           f.hp === 0
             ? Math.max(
                 0,
-                f.y * presentation.unit -
-                  0.6 * (this.clock - this.poseSince[i]) ** 2,
+                f.y * unit -
+                  0.6 *
+                    presentation.scale *
+                    (this.clock - this.poseSince[i]) ** 2,
               )
-            : f.y * presentation.unit;
-        const y = presentation.groundY - airborneOffset;
+            : f.y * unit;
+        const y = groundY - airborneOffset;
         if (key === "fall") {
           const offsets = [
             (art.bounds.left - art.anchorX) * scale * f.facing,
@@ -310,10 +312,14 @@ export function makeArena(hooks: ArenaHooks) {
           .setScale(scale * f.facing, scale)
           .setPosition(Math.round(x), Math.round(y));
         this.shadows[i]
-          .setPosition(x, 614)
-          .setScale(Math.max(0.5, 1 - f.y / 250));
-        this.rings[i].setPosition(x, 614);
-        this.markers[i].setPosition(x, 637);
+          .setPosition(x, groundY + 2)
+          .setScale(
+            (isPreview ? 1 : presentation.scale) * Math.max(0.5, 1 - f.y / 250),
+          );
+        this.rings[i]
+          .setPosition(x, groundY + 2)
+          .setScale(isPreview ? 1 : presentation.scale);
+        this.markers[i].setPosition(x, groundY + 25);
         const show = state.screen !== "menu" || i === 1;
         [image, this.shadows[i], this.rings[i], this.markers[i]].forEach((o) =>
           o.setVisible(show),
@@ -336,7 +342,14 @@ export function makeArena(hooks: ArenaHooks) {
         this.game.canvas.dataset[`p${i + 1}Technique`] =
           f.attack?.move.technique ?? (f.escapeFrames ? "escape" : "none");
         if (show && state.combat.phase === "fight" && state.screen === "fight")
-          drawTechnique(this.energy, f, x, y, presentation.groundY, frame);
+          drawTechnique(
+            this.energy[i],
+            f,
+            x / presentation.scale,
+            y / presentation.scale,
+            groundY / presentation.scale,
+            frame,
+          );
       });
     }
   };

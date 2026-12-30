@@ -15,6 +15,18 @@ function close(c: Combat) {
   c.fighters[1].x = 334;
 }
 describe("motor de combate", () => {
+  it.each([
+    [71, 100],
+    [72, 93],
+  ])(
+    "tras %i pasos desde la salida, el puño deja al rival con %i de vida",
+    (steps, hp) => {
+      const combat = new Combat();
+      advance(combat, steps, frame({ right: true }));
+      advance(combat, moves.punch.startup + 1, frame({ punch: true }));
+      expect(combat.fighters[1].hp).toBe(hp);
+    },
+  );
   it("respeta anticipación, impacto único y recuperación incluso manteniendo el botón", () => {
     const c = new Combat();
     close(c);

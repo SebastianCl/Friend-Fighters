@@ -99,7 +99,7 @@ test("Sebastian respira en guardia con altura constante", async ({ page }) => {
   await expect(canvas).toHaveAttribute("data-p1-animation", "breathe", {
     timeout: 3000,
   });
-  await expect(canvas).toHaveAttribute("data-p1-rendered-height", "420.000");
+  await expect(canvas).toHaveAttribute("data-p1-rendered-height", "357.000");
 });
 
 test("cada jugador conserva su tamaño al saltar, caminar y atacar", async ({
@@ -119,8 +119,8 @@ test("cada jugador conserva su tamaño al saltar, caminar y atacar", async ({
       p2Height: Number(element.dataset.p2RenderedHeight),
     }));
     expect(metrics.zoom).toBeCloseTo(1, 3);
-    expect(metrics.p1Height).toBeCloseTo(420, 3);
-    expect(metrics.p2Height).toBeCloseTo(420, 3);
+    expect(metrics.p1Height).toBeCloseTo(357, 3);
+    expect(metrics.p2Height).toBeCloseTo(357, 3);
   };
 
   await expect(canvas).toHaveAttribute("data-p1-animation", /guard|breathe/);
@@ -238,16 +238,12 @@ test("poses reales de combate, cámara fija, pausa y pantalla completa", async (
   const frozen = await canvas.getAttribute("data-p1-animation");
   await page.waitForTimeout(150);
   await expect(canvas).toHaveAttribute("data-p1-animation", frozen!);
-  await page
-    .getByRole("button", { name: "Pantalla completa", exact: true })
-    .click();
+  await page.locator("#pause-fullscreen").click();
   await expect(page.locator("#fullscreen")).toHaveAttribute(
     "aria-pressed",
     "true",
   );
-  await page
-    .getByRole("button", { name: "Salir de pantalla completa", exact: true })
-    .click();
+  await page.locator("#pause-fullscreen").click();
 });
 
 test("golpe agachado no muestra una pose de pie al terminar", async ({

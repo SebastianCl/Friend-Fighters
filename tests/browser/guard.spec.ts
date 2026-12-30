@@ -82,7 +82,7 @@ for (const defender of [0, 1])
         const p0 = await read(page, 0),
           p1 = await read(page, 1);
         expect(p0.x > p1.x, JSON.stringify({ p0, p1 })).toBe(reversed);
-        expect(Math.abs(p0.x - p1.x)).toBe(200);
+        expect(Math.abs(p0.x - p1.x)).toBe(170);
       }
       async function finish() {
         for (const k of [...Object.values(a), ...Object.values(d)])

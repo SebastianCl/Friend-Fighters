@@ -32,7 +32,7 @@ for (const character of [
     await page.keyboard.down("KeyD");
     await page.waitForFunction(() => {
       const data = document.querySelector("canvas")!.dataset;
-      return Number(data.p2X) - Number(data.p1X) <= 220;
+      return Number(data.p2X) - Number(data.p1X) <= 187;
     });
     await page.keyboard.up("KeyD");
     await page.keyboard.press("KeyC");

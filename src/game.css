@@ -49,6 +49,32 @@
   font-size: 9px;
   letter-spacing: 1px;
 }
+#app[data-screen="fight"] .arena-header,
+#app[data-screen="fight"] .game-toolbar {
+  display: none;
+}
+#pause-button {
+  display: none;
+  position: absolute;
+  z-index: 9;
+  right: 20px;
+  bottom: 18px;
+  border: 1px solid #ad96c5;
+  background: #160c2bbd;
+  color: #f0e1ff;
+  padding: 8px 12px;
+  font: 10px monospace;
+  letter-spacing: 1px;
+}
+#app[data-screen="fight"][data-paused="false"] #pause-button {
+  display: block;
+}
+#app[data-screen="fight"] #overlay {
+  inset: 0;
+}
+#app[data-screen="fight"] .health-row {
+  top: 20px;
+}
 .game-toolbar nav {
   gap: 20px;
 }
@@ -475,6 +501,24 @@
 .pause-panel {
   width: 500px;
   text-align: center;
+  max-height: 95%;
+  overflow-y: auto;
+}
+.pause-options {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+.pause-panel .pause-options .secondary {
+  margin: 0;
+  padding: 12px 8px;
+  font-size: 10px;
+  text-align: center;
+  text-decoration: none;
+}
+.pause-panel .pause-mode {
+  font-size: 9px;
+  margin: 12px 0 0;
 }
 .pause-panel h2 {
   font-size: 48px;

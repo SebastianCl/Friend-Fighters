@@ -20,7 +20,7 @@ export interface MatchPresentation {
 /** Translates simulation transitions into synchronous presentation effects. */
 export function createMatchPresentation(
   output: MatchPresentation,
-  coordinates: { unit: number; groundY: number },
+  coordinates: { unit: number; groundY: number; offsetX?: number },
 ): StepObserver {
   let before: CombatSoundState;
   return {
@@ -33,7 +33,7 @@ export function createMatchPresentation(
       combat.fighters.forEach((fighter, index) => {
         if (landedThisStep(before.fighters[index].airborne, fighter.y)) {
           output.spawn(LANDING_DUST_TYPE, {
-            x: fighter.x * coordinates.unit,
+            x: fighter.x * coordinates.unit + (coordinates.offsetX ?? 0),
             y: coordinates.groundY,
           });
         }
@@ -48,7 +48,7 @@ export function createMatchPresentation(
                 ? "mediumHit"
                 : "lightHit";
           output.spawn(type, {
-            x: hit.x * coordinates.unit,
+            x: hit.x * coordinates.unit + (coordinates.offsetX ?? 0),
             y: coordinates.groundY - hit.y * coordinates.unit,
           });
         }

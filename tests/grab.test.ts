@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { Combat, idle, moves, type InputFrame } from "../src/combat";
+import { Combat, combatSpace, idle, moves, type InputFrame } from "../src/combat";
 import { animationFor } from "../src/animation";
 
 const frame = (patch: Partial<InputFrame> = {}) => ({ ...idle(), ...patch });
@@ -78,13 +78,13 @@ describe("agarre y lanzamiento", () => {
 
   it("limita el vuelo a la pared y bloquea seguimiento y acciones en recuperación", () => {
     const combat = new Combat();
-    combat.fighters[0].x = 440;
-    combat.fighters[1].x = 540;
+    combat.fighters[0].x = combatSpace.maxX - 110;
+    combat.fighters[1].x = combatSpace.maxX - 10;
     advance(combat, 7, frame({ grab: true }));
     let landed = false;
     for (let i = 0; i < 80 && !landed; i++) {
       combat.step([frame({ punch: i === 20 }), frame({ punch: true })]);
-      expect(combat.fighters[1].x).toBeLessThanOrEqual(550);
+      expect(combat.fighters[1].x).toBeLessThanOrEqual(combatSpace.maxX);
       landed = combat.hits.some((hit) => hit.attackKind === "grab");
     }
     expect(landed).toBe(true);

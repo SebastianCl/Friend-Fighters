@@ -17,7 +17,8 @@ import {
 } from "./application/match-session";
 import { createMatchPresentation } from "./adapters/match-presentation";
 import { CpuController } from "./cpu-controller";
-import { makeArena, presentation } from "./arena-renderer";
+import { presentation } from "./arena-geometry";
+import { makeArena } from "./arena-renderer";
 import {
   visualCharacter,
   visualCharacters,
@@ -74,6 +75,8 @@ resizeStage();
 const overlay = document.querySelector<HTMLDivElement>("#overlay")!;
 const hud = document.querySelector<HTMLDivElement>("#hud")!;
 const fightTools = document.querySelector<HTMLDivElement>("#fight-tools")!;
+const pauseButton = document.getElementById("pause-button")!;
+stage.appendChild(pauseButton);
 const inputs = new Inputs();
 const menuNavigation = new MenuNavigation(() => inputs.menuFrame());
 let overlayCancel: (() => void) | null = null;
@@ -341,7 +344,7 @@ effects.registerType("heavyHit", {
 
 effects.registerType(LANDING_DUST_TYPE, {
   ttl: landingDustDuration(),
-  scale: LANDING_DUST_CONFIG.scale,
+  scale: LANDING_DUST_CONFIG.scale * presentation.scale,
   depth: LANDING_DUST_CONFIG.depth,
   offsetX: LANDING_DUST_CONFIG.offsetX,
   offsetY: LANDING_DUST_CONFIG.offsetY,
@@ -666,7 +669,7 @@ function pause(reason = "RESPIRA. LA RIVALIDAD ESPERA.") {
   inputs.suspended = true;
   inputs.clear();
   setOverlay(
-    `<div class="pause-panel"><p class="eyebrow">${reason}</p><h2>PAUSA</h2><button class="primary" id="resume">VOLVER AL COMBATE →</button><button class="secondary" id="pause-controls">CONTROLES</button><button class="text-button" id="exit">SALIR AL MENÚ</button><p id="pause-hint"></p></div>`,
+    `<div class="pause-panel"><p class="eyebrow">${reason}</p><h2>PAUSA</h2><button class="primary" id="resume">VOLVER AL COMBATE →</button><div class="pause-options"><button class="secondary" id="pause-controls">CONTROLES</button><button class="secondary" id="pause-sound"></button><button class="secondary" id="pause-music"></button><button class="secondary" id="pause-fullscreen">PANTALLA COMPLETA</button>${practice ? '<button class="secondary" id="pause-reset">REINICIAR PRÁCTICA</button>' : ""}<button class="secondary" id="pause-visual">NUEVO ESTILO VISUAL ↗</button></div><p class="pause-mode">${document.getElementById("mode-label")!.textContent}</p><button class="text-button" id="exit">SALIR AL MENÚ</button><p id="pause-hint"></p></div>`,
     () => document.getElementById("resume")?.click(),
   );
   btn(
@@ -692,6 +695,43 @@ function pause(reason = "RESPIRA. LA RIVALIDAD ESPERA.") {
   );
   btn("exit", menu);
   btn("pause-controls", showControls, null);
+  const updatePauseOptions = () => {
+    document.getElementById("pause-sound")!.textContent =
+      `SONIDO ${muted ? "OFF" : "ON"}`;
+    document.getElementById("pause-music")!.textContent =
+      `MÚSICA ${musicMuted ? "OFF" : "ON"}`;
+    document
+      .getElementById("pause-sound")!
+      .setAttribute("aria-pressed", String(!muted));
+    document
+      .getElementById("pause-music")!
+      .setAttribute("aria-pressed", String(!musicMuted));
+  };
+  updatePauseOptions();
+  btn(
+    "pause-sound",
+    () => {
+      document.getElementById("sound")!.click();
+      updatePauseOptions();
+    },
+    null,
+  );
+  btn(
+    "pause-music",
+    () => {
+      document.getElementById("music")!.click();
+      updatePauseOptions();
+    },
+    null,
+  );
+  btn("pause-fullscreen", () => fullscreenButton.click(), null);
+  btn("pause-visual", () => { location.href = assetUrl("/visual-preview.html"); });
+  if (practice)
+    btn("pause-reset", () => {
+      session.resetPractice();
+      inputs.clear();
+      updateHud();
+    });
 }
 function showResult() {
   updateHud();

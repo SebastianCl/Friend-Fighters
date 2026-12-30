@@ -97,12 +97,12 @@ test("inicio, selección, controles guardados, práctica, pausa y reinicio", asy
     "style",
     "width:100%",
   );
+  await page.getByRole("button", { name: "PAUSA" }).click();
   await page.getByRole("button", { name: "REINICIAR PRÁCTICA" }).click();
   await expect(page.locator(".player-1 .health-track i")).toHaveAttribute(
     "style",
     "width:100%",
   );
-  await page.keyboard.press("Escape");
   await expect(page.locator(".pause-panel")).toBeVisible();
   await page.getByRole("button", { name: "VOLVER AL COMBATE" }).click();
   await expect(page.locator(".pause-panel")).toHaveCount(0);

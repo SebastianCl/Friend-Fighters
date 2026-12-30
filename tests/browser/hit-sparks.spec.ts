@@ -108,7 +108,7 @@ test("muestra hit sparks light, medium y heavy en el punto de contacto", async (
     const point = await canvas.evaluate((element, height) => {
       const targetX = Number(element.dataset.p2X);
       const attackerY = Number(element.dataset.p1Y);
-      return { x: targetX - 60, y: 612 - (attackerY + height) * 2 };
+      return { x: targetX - 51, y: 650 - (attackerY + height) * 1.7 };
     }, attack.contactHeight);
     const spark = await goldPixelsNear(page, point.x, point.y);
     expect(
@@ -139,8 +139,8 @@ test("un golpe bloqueado no crea un hit spark y el combate sigue activo", async 
   const health = page.getByRole("progressbar", { name: "Vida jugador 2" });
   const canvas = page.locator("canvas");
   const blockedPoint = await canvas.evaluate((element) => ({
-    x: Number(element.dataset.p2X) - 60,
-    y: 612 - 155 * 2,
+    x: Number(element.dataset.p2X) - 51,
+    y: 650 - 155 * 1.7,
   }));
   const goldBeforeBlock = await goldPixelsNear(
     page,

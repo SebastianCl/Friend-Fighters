@@ -17,7 +17,7 @@ for (const [id, move, label, distance] of [
     await page.clock.pauseAt(await page.evaluate(() => Date.now() + 1000));
     if (distance) {
       await page.keyboard.down("KeyD");
-      await page.clock.runFor(distance * 17);
+      await page.clock.runFor((distance + 16) * 17);
       await page.keyboard.up("KeyD");
     }
     await page.keyboard.down("KeyH");
@@ -35,7 +35,7 @@ for (const [id, move, label, distance] of [
     await expect(page.locator(".player-0 .meter-name")).toContainText(
       label.toUpperCase(),
     );
-    await page.locator("#reset-practice").click({ force: true });
+    await page.keyboard.press("KeyR");
     await page.clock.runFor(34);
     await expect(page.locator(".player-0 .meter-name")).toContainText("LISTO");
   });
