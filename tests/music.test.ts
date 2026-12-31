@@ -109,6 +109,39 @@ describe("música chiptune", () => {
     expect(unavailable).toHaveBeenCalledOnce();
   });
 
+  it("reintenta con otra interacción aunque el primer intento siga pendiente", async () => {
+    const context = new FakeContext();
+    context.state = "suspended";
+    let finishFirstAttempt!: () => void;
+    context.resume
+      .mockImplementationOnce(
+        () => new Promise<void>((resolve) => (finishFirstAttempt = resolve)),
+      )
+      .mockImplementationOnce(() => {
+        context.state = "running";
+        return Promise.resolve();
+      });
+    const player = new MusicPlayer(
+      false,
+      () => context as unknown as AudioContext,
+    );
+
+    player.unlock();
+    expect(context.sources).toHaveLength(0);
+
+    player.unlock();
+    await Promise.resolve();
+    expect(context.resume).toHaveBeenCalledTimes(2);
+    const startedSources = context.sources.length;
+    expect(startedSources).toBeGreaterThan(0);
+
+    finishFirstAttempt();
+    await Promise.resolve();
+    player.unlock();
+    expect(context.sources).toHaveLength(startedSources);
+    expect(vi.getTimerCount()).toBe(1);
+  });
+
   it("programa notas solo mientras suena y conserva la posición al silenciar", () => {
     const context = new FakeContext();
     const player = new MusicPlayer(

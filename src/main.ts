@@ -160,14 +160,8 @@ function bindRoundDuration(onChange: (duration: RoundDuration) => void) {
 }
 const sounds = new SoundEffects(muted);
 const music = new MusicPlayer(musicMuted);
-app.addEventListener("pointerdown", () => music.unlock(), {
-  once: true,
-  capture: true,
-});
-window.addEventListener("keydown", () => music.unlock(), {
-  once: true,
-  capture: true,
-});
+app.addEventListener("click", () => music.unlock(), { capture: true });
+window.addEventListener("keydown", () => music.unlock(), { capture: true });
 function btn(id: string, fn: () => void, cue: SoundCue | null = "ui-confirm") {
   document.getElementById(id)!.onclick = () => {
     if (cue) sounds.play(cue);

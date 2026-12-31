@@ -366,7 +366,6 @@ export class MusicPlayer {
   private noiseBuffer?: AudioBuffer;
   private timer?: ReturnType<typeof setInterval>;
   private active = new Set<OscillatorNode | AudioBufferSourceNode>();
-  private unlocked = false;
   private themeValue: MusicTheme = "menu";
   private pausedValue = false;
   private positionValue = 0;
@@ -392,11 +391,9 @@ export class MusicPlayer {
   }
 
   unlock() {
-    if (this.unlocked) return;
     try {
       const context = this.ensureContext();
       if (!context) return;
-      this.unlocked = true;
       if (context.state === "running") this.start();
       else
         void context
@@ -424,7 +421,7 @@ export class MusicPlayer {
       this.stopPlayback();
     } else {
       this.mutedValue = false;
-      if (this.unlocked) this.start();
+      this.start();
     }
   }
 
@@ -448,7 +445,6 @@ export class MusicPlayer {
   private start() {
     const context = this.context;
     if (
-      !this.unlocked ||
       this.mutedValue ||
       !context ||
       context.state !== "running" ||
