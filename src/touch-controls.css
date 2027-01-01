@@ -94,16 +94,61 @@
 }
 
 @media (orientation: portrait) {
-  .touch-controls {
+  .touch-controls:not([hidden]) {
+    --action-size: clamp(48px, 14vmin, 56px);
+    --action-gap: clamp(10px, 3vmin, 14px);
+    display: grid;
+    grid-template-columns: auto auto;
+    row-gap: 10px;
     background: linear-gradient(180deg, #140a27, #0b0719);
     border-top: 1px solid #8d72a5;
   }
 
+  .touch-directions {
+    grid-area: 2 / 1;
+  }
+
+  .touch-directions button {
+    margin: 0;
+  }
+
+  .touch-attacks {
+    grid-area: 2 / 2;
+    grid-template:
+      "special special" var(--action-size)
+      "block grab" var(--action-size)
+      "punch kick" var(--action-size)
+      / var(--action-size) var(--action-size);
+    gap: var(--action-gap);
+    justify-self: end;
+  }
+
+  .touch-attacks [data-touch-action="special"] {
+    grid-area: special;
+    width: var(--action-size);
+    justify-self: center;
+  }
+
+  .touch-attacks [data-touch-action="block"] {
+    grid-area: block;
+  }
+
+  .touch-attacks [data-touch-action="grab"] {
+    grid-area: grab;
+  }
+
+  .touch-attacks [data-touch-action="punch"] {
+    grid-area: punch;
+  }
+
+  .touch-attacks button[data-touch-action="kick"] {
+    grid-area: kick;
+  }
+
   .touch-controls .touch-pause {
-    top: auto;
-    bottom: calc(
-      var(--touch-size) * 3 - 34px + max(10px, env(safe-area-inset-bottom))
-    );
+    position: static;
+    grid-area: 1 / 2;
+    justify-self: end;
   }
 }
 

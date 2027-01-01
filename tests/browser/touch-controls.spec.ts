@@ -12,6 +12,60 @@ async function point(control: Locator, id: number) {
   return { x: box.x + box.width / 2, y: box.y + box.height / 2, id };
 }
 
+for (const viewport of [
+  { width: 320, height: 568 },
+  { width: 390, height: 844 },
+]) {
+  test(`separa los controles en tres filas en vertical a ${viewport.width} px`, async ({
+    page,
+  }) => {
+    await page.setViewportSize(viewport);
+    await page.goto("/");
+    await page.locator("#practice").tap();
+    await page.locator("#start").tap();
+
+    const controls = page.locator(".touch-controls");
+    const arena = (await page.locator(".arcade-stage").boundingBox())!;
+    const directions = (await controls
+      .getByRole("group", { name: "Cruceta" })
+      .boundingBox())!;
+    const actions = (await controls
+      .getByRole("group", { name: "Acciones" })
+      .boundingBox())!;
+    const getButtonBox = (name: string) =>
+      controls.getByRole("button", { name, exact: true }).boundingBox();
+    const [special, block, grab, punch, kick, pause] = (
+      await Promise.all(
+        [
+          "Especial",
+          "Bloqueo",
+          "Agarre",
+          "Puño",
+          "Patada",
+          "Pausar combate",
+        ].map(getButtonBox),
+      )
+    ).map((box) => {
+      if (!box) throw new Error("Expected a visible touch control.");
+      return box;
+    });
+
+    expect(arena.y).toBeGreaterThanOrEqual(0);
+    expect(arena.width).toBeCloseTo(viewport.width, 0);
+    expect(pause.y).toBeGreaterThanOrEqual(arena.y + arena.height);
+    expect(pause.y + pause.height).toBeLessThan(special.y);
+    expect(directions.x + directions.width).toBeLessThan(actions.x);
+    expect(actions.x + actions.width).toBeLessThanOrEqual(viewport.width);
+    expect(block.y - (special.y + special.height)).toBeGreaterThanOrEqual(10);
+    expect(punch.y - (block.y + block.height)).toBeGreaterThanOrEqual(10);
+    expect(grab.y).toBe(block.y);
+    expect(kick.y).toBe(punch.y);
+    expect(grab.x - (block.x + block.width)).toBeGreaterThanOrEqual(10);
+    expect(kick.x - (punch.x + punch.width)).toBeGreaterThanOrEqual(10);
+    expect(kick.y + kick.height).toBeLessThanOrEqual(viewport.height);
+  });
+}
+
 test("permite ataques simultáneos, giro y pausa con el mando táctil", async ({
   page,
   context,
@@ -24,6 +78,10 @@ test("permite ataques simultáneos, giro y pausa con el mando táctil", async ({
   const controls = page.locator(".touch-controls");
   const arena = page.locator(".arcade-stage");
   const right = controls.getByRole("button", { name: "Derecha", exact: true });
+  const diagonal = controls.getByRole("button", {
+    name: "Saltar a la derecha",
+    exact: true,
+  });
   const punch = controls.getByRole("button", { name: "Puño", exact: true });
   await expect(controls).toBeVisible();
   const portraitArena = (await arena.boundingBox())!;
@@ -41,6 +99,17 @@ test("permite ataques simultáneos, giro y pausa con el mando táctil", async ({
     touchPoints: [direction],
   });
   await expect(right).toHaveAttribute("data-held", "");
+  await client.send("Input.dispatchTouchEvent", {
+    type: "touchMove",
+    touchPoints: [await point(diagonal, 1)],
+  });
+  await expect(diagonal).toHaveAttribute("data-held", "");
+  await client.send("Input.dispatchTouchEvent", {
+    type: "touchMove",
+    touchPoints: [direction],
+  });
+  await expect(right).toHaveAttribute("data-held", "");
+  await expect(diagonal).not.toHaveAttribute("data-held", "");
   // Close the starting distance while holding the direction with the first finger.
   await page.waitForTimeout(1800);
   await client.send("Input.dispatchTouchEvent", {
@@ -70,6 +139,22 @@ test("permite ataques simultáneos, giro y pausa con el mando táctil", async ({
   expect(landscapeControls.y).toBeLessThan(
     landscapeArena.y + landscapeArena.height,
   );
+  const landscapeBlock = await point(
+    controls.getByRole("button", { name: "Bloqueo" }),
+    1,
+  );
+  const landscapeGrab = await point(
+    controls.getByRole("button", { name: "Agarre" }),
+    1,
+  );
+  const landscapeSpecial = await point(
+    controls.getByRole("button", { name: "Especial" }),
+    1,
+  );
+  expect(landscapeBlock.y).toBe(landscapeSpecial.y);
+  expect(landscapeGrab.y).toBe(landscapeSpecial.y);
+  expect(landscapeBlock.x).toBeLessThan(landscapeGrab.x);
+  expect(landscapeGrab.x).toBeLessThan(landscapeSpecial.x);
   await controls.getByRole("button", { name: "Pausar combate" }).tap();
   await expect(controls).toBeHidden();
   await page.locator("#resume").tap();

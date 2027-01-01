@@ -25,7 +25,7 @@ npm install
 npm run dev
 ```
 
-Abrir la dirección que muestra Vite, normalmente `http://localhost:5173/`. La referencia artística estática permanece en `/visual-preview.html`.
+Abrir la dirección que muestra Vite, normalmente `http://localhost:5173/`.
 
 ```sh
 npm run build

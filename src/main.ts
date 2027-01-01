@@ -57,7 +57,7 @@ import { renderTournamentBracket } from "./tournament-view";
 import { assetUrl } from "./asset-url";
 
 const app = document.querySelector<HTMLDivElement>("#app")!;
-app.innerHTML = `<div class="game-viewport"><section class="arena arcade-stage"><div id="game"></div><header class="arena-header"><a class="arcade-brand brand" href="#" aria-label="Menú principal"><span class="brand-icon">AR</span> AMIGOS Y <b>RIVALES</b></a><div class="header-actions"><button id="sound" aria-label="Silenciar sonido">SONIDO ON</button><button id="music" aria-label="Silenciar música" aria-pressed="true">MÚSICA ON</button><button id="fullscreen" aria-label="Pantalla completa" aria-pressed="false"><svg viewBox="0 0 20 20"><path d="M7 2H2v5M13 2h5v5M18 13v5h-5M7 18H2v-5"/></svg></button></div></header><div id="hud" hidden></div><div id="overlay"></div><footer class="arena-toolbar game-toolbar"><span id="mode-label">VERSUS LOCAL / EDICIÓN NEÓN</span><div id="fight-tools" hidden><button id="pause-button">Ⅱ PAUSA</button><button id="reset-practice" hidden>↺ REINICIAR PRÁCTICA</button></div><nav><button id="controls-top">GUÍA DE CONTROLES</button><a class="visual-preview-link" href="${assetUrl("/visual-preview.html")}">NUEVO ESTILO VISUAL ↗</a></nav></footer></section></div><p id="asset-status" class="asset-status" role="status">Cargando la arena y las animaciones…</p><p id="fullscreen-status" class="sr-only" role="status"></p><dialog id="controls-dialog" aria-labelledby="controls-title"></dialog>`;
+app.innerHTML = `<div class="game-viewport"><section class="arena arcade-stage"><div id="game"></div><header class="arena-header"><a class="arcade-brand brand" href="#" aria-label="Menú principal"><span class="brand-icon">AR</span> AMIGOS Y <b>RIVALES</b></a><div class="header-actions"><button id="sound" aria-label="Silenciar sonido">SONIDO ON</button><button id="music" aria-label="Silenciar música" aria-pressed="true">MÚSICA ON</button><button id="fullscreen" aria-label="Pantalla completa" aria-pressed="false"><svg viewBox="0 0 20 20"><path d="M7 2H2v5M13 2h5v5M18 13v5h-5M7 18H2v-5"/></svg></button></div></header><div id="hud" hidden></div><div id="overlay"></div><footer class="arena-toolbar game-toolbar"><span id="mode-label">VERSUS LOCAL / EDICIÓN NEÓN</span><div id="fight-tools" hidden><button id="pause-button">Ⅱ PAUSA</button><button id="reset-practice" hidden>↺ REINICIAR PRÁCTICA</button></div><nav><button id="controls-top">GUÍA DE CONTROLES</button></nav></footer></section></div><p id="asset-status" class="asset-status" role="status">Cargando la arena y las animaciones…</p><p id="fullscreen-status" class="sr-only" role="status"></p><dialog id="controls-dialog" aria-labelledby="controls-title"></dialog>`;
 let assetsReady = false;
 let portraits = new Map<CharacterId, string>();
 
@@ -877,7 +877,7 @@ function pause(reason = "RESPIRA. LA RIVALIDAD ESPERA.") {
   inputs.suspended = true;
   clearInputs();
   setOverlay(
-    `<div class="pause-panel"><p class="eyebrow">${reason}</p><h2>PAUSA</h2><button class="primary" id="resume">VOLVER AL COMBATE →</button><div class="pause-options"><button class="secondary" id="pause-controls">CONTROLES</button><button class="secondary" id="pause-sound"></button><button class="secondary" id="pause-music"></button><button class="secondary" id="pause-fullscreen">PANTALLA COMPLETA</button>${practice ? '<button class="secondary" id="pause-reset">REINICIAR PRÁCTICA</button>' : ""}<button class="secondary" id="pause-visual">NUEVO ESTILO VISUAL ↗</button></div><p class="pause-mode">${document.getElementById("mode-label")!.textContent}</p><button class="text-button" id="exit">SALIR AL MENÚ</button><p id="pause-hint"></p></div>`,
+    `<div class="pause-panel"><p class="eyebrow">${reason}</p><h2>PAUSA</h2><button class="primary" id="resume">VOLVER AL COMBATE →</button><div class="pause-options"><button class="secondary" id="pause-controls">CONTROLES</button><button class="secondary" id="pause-sound"></button><button class="secondary" id="pause-music"></button><button class="secondary" id="pause-fullscreen">PANTALLA COMPLETA</button>${practice ? '<button class="secondary" id="pause-reset">REINICIAR PRÁCTICA</button>' : ""}</div><p class="pause-mode">${document.getElementById("mode-label")!.textContent}</p><button class="text-button" id="exit">SALIR AL MENÚ</button><p id="pause-hint"></p></div>`,
     () => document.getElementById("resume")?.click(),
   );
   btn(
@@ -931,7 +931,6 @@ function pause(reason = "RESPIRA. LA RIVALIDAD ESPERA.") {
     null,
   );
   btn("pause-fullscreen", () => fullscreenButton.click(), null);
-  btn("pause-visual", () => { location.href = assetUrl("/visual-preview.html"); });
   if (practice)
     btn("pause-reset", () => {
       session.resetPractice();

@@ -4,7 +4,7 @@ export default defineConfig({
   server: { watch: { usePolling: true } },
   build: {
     rollupOptions: {
-      input: { game: "index.html", visual: "visual-preview.html" },
+      input: { game: "index.html" },
       output: { manualChunks: { phaser: ["phaser"] } },
     },
   },

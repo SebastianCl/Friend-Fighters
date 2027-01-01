@@ -1,6 +1,6 @@
 # Amigos y Rivales · Combate neón
 
-La dirección visual aprobada ya está integrada en `/`, con versus local y práctica. `/visual-preview.html` conserva la prueba estática como referencia artística.
+La dirección visual aprobada ya está integrada en `/`, con versus local y práctica.
 
 ## Arte y animaciones
 

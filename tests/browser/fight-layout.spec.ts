@@ -31,7 +31,6 @@ test("la arena ocupa la pantalla y la pausa reúne los controles", async ({
     "false",
   );
   await expect(page.locator("#pause-fullscreen")).toBeVisible();
-  await expect(page.locator("#pause-visual")).toBeVisible();
   await page.locator("#pause-controls").click();
   await expect(page.getByRole("dialog")).toBeVisible();
   await page.getByRole("button", { name: "Cerrar controles" }).click();
