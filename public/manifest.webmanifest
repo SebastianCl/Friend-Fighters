@@ -2,14 +2,15 @@
   "name": "Amigos y Rivales",
   "short_name": "Amigos y Rivales",
   "description": "Juego de combate arcade entre amigos y rivales.",
-  "start_url": "/",
+  "start_url": "./",
+  "scope": "./",
   "display": "standalone",
   "background_color": "#111519",
   "theme_color": "#111519",
   "orientation": "landscape",
   "icons": [
     {
-      "src": "/amigos-y-rivales-icon.png",
+      "src": "amigos-y-rivales-icon.png",
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "any maskable"
