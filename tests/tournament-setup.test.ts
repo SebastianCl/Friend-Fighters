@@ -1,5 +1,10 @@
 import { describe, expect, it } from "vitest";
-import { createTournamentParticipants } from "../src/tournament-setup";
+import { createTournament } from "../src/tournament";
+import {
+  advanceCpuMatches,
+  createTournamentParticipants,
+} from "../src/tournament-setup";
+import type { CharacterId } from "../src/techniques";
 
 describe("participantes del torneo", () => {
   it("crea una plaza PLAYER y tres CPU rotando por todo el catálogo", () => {
@@ -40,5 +45,42 @@ describe("participantes del torneo", () => {
     expect(() =>
       createTournamentParticipants("missing", ["rata", "sebastian"]),
     ).toThrow(/character catalog/);
+  });
+});
+
+describe("cuadro de torneo para un jugador", () => {
+  function soloTournament() {
+    return createTournament(
+      createTournamentParticipants<CharacterId>("sebastian", [
+        "sebastian",
+        "rata",
+        "melody",
+        "vanessa",
+      ]),
+    );
+  }
+
+  it("resuelve la semifinal entre CPU y se detiene en la final del jugador", () => {
+    const tournament = soloTournament();
+    advanceCpuMatches(tournament, 60, () => 0.4);
+    expect(tournament.getCurrentMatch()?.id).toBe("1-1");
+    tournament.recordWinner("PLAYER");
+    advanceCpuMatches(tournament, 60, () => 0.4);
+    const cpuWinner = tournament.rounds[0][1].winnerId;
+    expect(["CPU 2", "CPU 3"]).toContain(cpuWinner);
+    expect(
+      tournament.getCurrentMatch()?.participants.map(({ id }) => id),
+    ).toEqual(["PLAYER", cpuWinner]);
+    expect(tournament.getChampion()).toBeNull();
+  });
+
+  it("corona a una CPU tras la eliminación del jugador incluso sin tiempo", () => {
+    const tournament = soloTournament();
+    tournament.recordWinner("CPU 1");
+    advanceCpuMatches(tournament, null, () => 0.6);
+    const champion = tournament.getChampion();
+    expect(["CPU 1", "CPU 2", "CPU 3"]).toContain(champion?.id);
+    expect(tournament.rounds[1][0].winnerId).toBe(champion?.id);
+    expect(tournament.getCurrentMatch()).toBeNull();
   });
 });

@@ -1,0 +1,247 @@
+.touch-controls[hidden] {
+  display: none;
+}
+
+.touch-controls {
+  --touch-size: clamp(44px, 13vmin, 58px);
+  position: absolute;
+  z-index: 9;
+  inset: auto 0 0;
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 8px max(10px, env(safe-area-inset-right))
+    max(10px, env(safe-area-inset-bottom)) max(10px, env(safe-area-inset-left));
+  pointer-events: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.touch-directions,
+.touch-attacks {
+  display: grid;
+  grid-template-columns: repeat(3, var(--touch-size));
+  grid-auto-rows: var(--touch-size);
+  pointer-events: auto;
+  touch-action: none;
+  -webkit-touch-callout: none;
+}
+
+.touch-directions {
+  --touch-color: #69e7ff;
+}
+
+.touch-attacks {
+  --touch-color: #ff9ce8;
+  gap: 4px;
+}
+
+.touch-directions button:nth-child(5) {
+  grid-column: 3;
+}
+
+.touch-attacks button:last-child {
+  grid-column: 3;
+}
+
+.touch-controls button {
+  border: 1px solid var(--touch-color, #fff258);
+  background: #170f2edb;
+  color: var(--touch-color, #fff258);
+  padding: 0;
+  transform: none;
+  filter: none;
+}
+
+.touch-directions button {
+  margin: 1px;
+  border-radius: 6px;
+  font-size: 23px;
+}
+
+.touch-directions button[data-touch-action*=" "] {
+  border-color: #69e7ff80;
+  font-size: 16px;
+}
+
+.touch-attacks button {
+  border-radius: 50%;
+  font:
+    700 clamp(9px, 2.6vmin, 11px) system-ui,
+    sans-serif;
+}
+
+.touch-controls button[data-held] {
+  background: var(--touch-color);
+  color: #140925;
+}
+
+.touch-controls .touch-pause {
+  position: fixed;
+  inset: max(44px, env(safe-area-inset-top))
+    max(10px, env(safe-area-inset-right)) auto auto;
+  width: 44px;
+  height: 44px;
+  border-radius: 8px;
+  font-size: 18px;
+  pointer-events: auto;
+  touch-action: manipulation;
+}
+
+#app[data-screen="fight"][data-touch-fight] #pause-button {
+  display: none;
+}
+
+@media (orientation: portrait) {
+  .touch-controls {
+    background: linear-gradient(180deg, #140a27, #0b0719);
+    border-top: 1px solid #8d72a5;
+  }
+
+  .touch-controls .touch-pause {
+    top: auto;
+    bottom: calc(
+      var(--touch-size) * 3 - 34px + max(10px, env(safe-area-inset-bottom))
+    );
+  }
+}
+
+#app[data-mobile-layout] .game-toolbar {
+  display: none;
+}
+
+#app[data-mobile-layout] .arena-header {
+  height: calc(48px + env(safe-area-inset-top));
+  padding: env(safe-area-inset-top) max(10px, env(safe-area-inset-right)) 0
+    max(10px, env(safe-area-inset-left));
+  gap: 8px;
+  background: #100923;
+}
+
+#app[data-mobile-layout] :is(.arcade-brand, .header-actions) {
+  gap: 6px;
+}
+
+#app[data-mobile-layout] .header-actions button {
+  min-height: 44px;
+  padding-inline: 5px;
+  letter-spacing: 0;
+}
+
+#app[data-mobile-layout] #pause-button {
+  min-width: 44px;
+  min-height: 44px;
+  right: max(10px, env(safe-area-inset-right));
+  bottom: max(10px, env(safe-area-inset-bottom));
+}
+
+#app[data-mobile-layout] #overlay {
+  inset: calc(48px + env(safe-area-inset-top)) 0 0;
+  display: block;
+  overflow: auto;
+  overscroll-behavior: contain;
+  padding: 12px max(10px, env(safe-area-inset-right))
+    max(12px, env(safe-area-inset-bottom)) max(10px, env(safe-area-inset-left));
+  background: #100923ce;
+}
+
+#app[data-mobile-layout][data-screen="fight"] #overlay {
+  inset: 0;
+  padding-top: max(12px, env(safe-area-inset-top));
+}
+
+#app[data-mobile-layout] #overlay.empty {
+  display: none;
+}
+
+#app[data-mobile-layout] #overlay > div {
+  margin-inline: auto;
+  width: min(100%, 880px);
+  max-height: none;
+  padding: 16px;
+}
+
+#app[data-mobile-layout] #overlay > :is(.menu-panel, .pause-panel) {
+  width: min(100%, 500px);
+}
+
+#app[data-mobile-layout] .menu-panel h1 {
+  font-size: clamp(46px, 12vw, 82px);
+}
+
+#app[data-mobile-layout] .menu-panel > button {
+  width: 100%;
+  min-height: 44px;
+}
+
+#app[data-mobile-layout]
+  #overlay
+  :is(
+    select,
+    .selection-actions button,
+    .tournament-actions button,
+    .pause-panel button
+  ) {
+  min-height: 44px;
+  font-size: max(12px, 1em);
+}
+
+#app[data-mobile-layout] #overlay select {
+  font-size: 16px;
+  letter-spacing: 0;
+}
+
+#app[data-mobile-layout]
+  :is(
+    .selection-actions,
+    .tournament-actions,
+    .tournament-actions > div,
+    .devices
+  ) {
+  flex-wrap: wrap;
+}
+
+#app[data-mobile-layout] :is(.selections, .stage-options) {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+
+#app[data-mobile-layout] .stage-selection {
+  display: block;
+}
+
+#app[data-mobile-layout] .stage-options {
+  margin-top: 8px;
+}
+
+#app[data-mobile-layout] .stage-card {
+  min-height: 44px;
+}
+
+#app[data-mobile-layout] .stage-card img {
+  flex: 0 0 32px;
+  width: 32px;
+}
+
+#app[data-mobile-layout] .tournament-character-options {
+  grid-template-columns: repeat(auto-fit, minmax(96px, 1fr));
+  max-height: none;
+}
+
+#app[data-mobile-layout] .tournament-heading {
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+#app[data-mobile-layout] .tournament-bracket {
+  grid-template-columns: minmax(0, 1fr);
+  width: 100%;
+  min-height: 0;
+}
+
+@media (orientation: portrait) {
+  #app[data-mobile-layout] .selections {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

@@ -25,6 +25,7 @@ import {
   type CharacterId,
 } from "./visual-assets";
 import { Inputs, actions, labels, keyLabel } from "./input";
+import { TouchControls } from "./touch-controls";
 import {
   defaultStage,
   isStageId,
@@ -35,6 +36,7 @@ import {
 } from "./stages";
 import { MenuNavigation } from "./menu-navigation";
 import "./game.css";
+import "./touch-controls.css";
 import { effects } from "./effects/visual-effects-manager";
 import type { VisualEffect } from "./effects/visual-effect";
 import {
@@ -46,7 +48,11 @@ import {
 import { SoundEffects, type SoundCue } from "./audio";
 import { MusicPlayer } from "./music";
 import { createTournament, type Tournament } from "./tournament";
-import { createTournamentParticipants } from "./tournament-setup";
+import {
+  advanceCpuMatches,
+  createTournamentParticipants,
+  tournamentPlayerId,
+} from "./tournament-setup";
 import { renderTournamentBracket } from "./tournament-view";
 import { assetUrl } from "./asset-url";
 
@@ -67,17 +73,44 @@ let menuCharacterIndex = 0;
 let menuCharacterTimer: number | undefined;
 const stage = document.querySelector<HTMLElement>(".arcade-stage")!;
 const viewport = document.querySelector<HTMLElement>(".game-viewport")!;
-function resizeStage() {
-  stage.style.transform = `translate(-50%, -50%) scale(${Math.min(viewport.clientWidth / 1280, viewport.clientHeight / 720)})`;
-}
-new ResizeObserver(resizeStage).observe(viewport);
-resizeStage();
 const overlay = document.querySelector<HTMLDivElement>("#overlay")!;
+const header = document.querySelector<HTMLElement>(".arena-header")!;
 const hud = document.querySelector<HTMLDivElement>("#hud")!;
 const fightTools = document.querySelector<HTMLDivElement>("#fight-tools")!;
 const pauseButton = document.getElementById("pause-button")!;
-stage.appendChild(pauseButton);
+const touchScreen = matchMedia("(pointer: coarse)");
+const portraitScreen = matchMedia("(orientation: portrait)");
+const touchControls = new TouchControls(() => pause());
+viewport.append(touchControls.element);
 const inputs = new Inputs();
+if (touchScreen.matches) inputs.devices[0] = "touch";
+function clearInputs() {
+  inputs.clear();
+  touchControls.clear();
+}
+function resizeStage() {
+  const reserved = portraitScreen.matches
+    ? touchControls.element.offsetHeight
+    : 0;
+  stage.style.top = `${(viewport.clientHeight - reserved) / 2}px`;
+  stage.style.transform = `translate(-50%, -50%) scale(${Math.min(viewport.clientWidth / 1280, (viewport.clientHeight - reserved) / 720)})`;
+}
+function updateScreenLayout() {
+  app.toggleAttribute("data-mobile-layout", touchScreen.matches);
+  (touchScreen.matches ? viewport : stage).append(header, overlay, pauseButton);
+  touchControls.clear();
+  resizeStage();
+}
+new ResizeObserver(resizeStage).observe(viewport);
+touchScreen.addEventListener("change", () => {
+  updateScreenLayout();
+  refreshPads();
+});
+portraitScreen.addEventListener("change", () => {
+  touchControls.clear();
+  resizeStage();
+});
+updateScreenLayout();
 const menuNavigation = new MenuNavigation(() => inputs.menuFrame());
 let overlayCancel: (() => void) | null = null;
 type FighterControl = "PLAYER" | "CPU";
@@ -104,6 +137,8 @@ let combat: CombatState = new Combat(),
   practice = false,
   tournamentFight = false;
 let tournament: Tournament<CharacterId> | null = null;
+let tournamentSolo = false;
+let tournamentPlayerSlot = 0;
 let tournamentPlayerCharacter: CharacterId = visualCharacters[0].id;
 let versusRoundDuration: RoundDuration = DEFAULT_ROUND_DURATION;
 let tournamentRoundDuration: RoundDuration = DEFAULT_ROUND_DURATION;
@@ -393,6 +428,15 @@ document.addEventListener("fullscreenchange", () => {
 function setOverlay(html: string, cancel: (() => void) | null = null) {
   app.dataset.screen = screen;
   app.dataset.paused = String(session.paused);
+  const showTouch =
+    screen === "fight" &&
+    !session.paused &&
+    matchDevices().some(
+      (device, player) => device === "touch" && usesDevice(player),
+    );
+  app.toggleAttribute("data-touch-fight", showTouch);
+  touchControls.setVisible(showTouch);
+  resizeStage();
   overlay.innerHTML = html;
   overlay.classList.toggle("empty", !html);
   overlayCancel = cancel;
@@ -405,15 +449,20 @@ function menu() {
   music.setPaused(false);
   music.setTheme("menu");
   inputs.suspended = true;
-  inputs.clear();
+  clearInputs();
   combat = new Combat();
   chosen = ["sebastian", "rata"];
   teamVersus = false;
-  teamDevices = ["keyboard-1", "cpu", "cpu", "cpu"];
+  teamDevices = [
+    touchScreen.matches ? "touch" : "keyboard-1",
+    "cpu",
+    "cpu",
+    "cpu",
+  ];
   tournamentFight = false;
   versusRoundDuration = DEFAULT_ROUND_DURATION;
   tournamentRoundDuration = DEFAULT_ROUND_DURATION;
-  fighterControls = ["PLAYER", "PLAYER"];
+  fighterControls = ["PLAYER", touchScreen.matches ? "CPU" : "PLAYER"];
   hud.hidden = true;
   fightTools.hidden = true;
   document.getElementById("mode-label")!.innerHTML = "VERSUS LOCAL / V2";
@@ -439,7 +488,7 @@ function openTournamentSelection() {
   music.setPaused(false);
   music.setTheme("menu");
   inputs.suspended = true;
-  inputs.clear();
+  clearInputs();
   hud.hidden = true;
   fightTools.hidden = true;
   document.getElementById("mode-label")!.textContent = "SELECCIÓN DE TORNEO";
@@ -470,6 +519,7 @@ function openTournamentSelection() {
   btn("tournament-selection-back", menu);
   btn("tournament-confirm", () => {
     const characterCatalog = visualCharacters.map(({ id }) => id);
+    tournamentSolo = touchScreen.matches;
     tournament = createTournament(
       createTournamentParticipants(tournamentPlayerCharacter, characterCatalog),
     );
@@ -479,12 +529,14 @@ function openTournamentSelection() {
 function showTournament() {
   const activeTournament = tournament;
   if (!activeTournament) return;
+  if (tournamentSolo)
+    advanceCpuMatches(activeTournament, tournamentRoundDuration);
   tournamentFight = false;
   screen = "tournament";
   music.setPaused(false);
   music.setTheme("menu");
   inputs.suspended = true;
-  inputs.clear();
+  clearInputs();
   hud.hidden = true;
   fightTools.hidden = true;
   document.getElementById("mode-label")!.textContent =
@@ -505,6 +557,9 @@ function startTournamentMatch() {
   if (!activeTournament) return;
   const match = activeTournament.getCurrentMatch();
   if (!match) return;
+  tournamentPlayerSlot = match.participants.findIndex(
+    ({ id }) => id === tournamentPlayerId,
+  );
   chosen = [match.participants[0].character, match.participants[1].character];
   practice = false;
   teamVersus = false;
@@ -528,7 +583,8 @@ function select(mode: boolean, teams = false) {
 }
 function usesCpu(player: number) {
   if (teamVersus) return teamDevices[player] === "cpu";
-  return !practice && !tournamentFight && fighterControls[player] === "CPU";
+  if (tournamentFight) return tournamentSolo && player !== tournamentPlayerSlot;
+  return !practice && fighterControls[player] === "CPU";
 }
 
 function usesDevice(player: number) {
@@ -536,6 +592,7 @@ function usesDevice(player: number) {
 }
 
 function matchDevices() {
+  if (tournamentFight && tournamentSolo) return ["touch", "touch"];
   return teamVersus ? teamDevices : inputs.devices;
 }
 
@@ -667,6 +724,8 @@ function refreshPads() {
     s.innerHTML = teamVersus
       ? '<option value="cpu">CPU</option><option value="keyboard-1">Teclado · perfil 1</option><option value="keyboard-2">Teclado · perfil 2</option>'
       : '<option value="keyboard">Teclado</option>';
+    if (touchScreen.matches || devices[i] === "touch")
+      s.add(new Option("Mando táctil", "touch"));
     for (const p of pads) {
       s.add(
         new Option(
@@ -699,7 +758,9 @@ function refreshPads() {
 function teamDeviceError() {
   const players = teamDevices.filter((device) => device !== "cpu");
   if (new Set(players).size !== players.length)
-    return "Cada jugador necesita un mando o perfil de teclado distinto.";
+    return touchScreen.matches
+      ? "Cada jugador necesita un dispositivo distinto."
+      : "Cada jugador necesita un mando o perfil de teclado distinto.";
   const connected = Array.from(navigator.getGamepads?.() ?? []);
   if (
     assignedPads().some(
@@ -713,12 +774,15 @@ function teamDeviceError() {
 function updateTeamDeviceHint() {
   document.getElementById("device-hint")!.textContent =
     teamDeviceError() ||
-    "Asigna un mando o perfil de teclado distinto a cada jugador. La CPU puede completar los equipos.";
+    (touchScreen.matches
+      ? "Asigna un dispositivo distinto a cada jugador. La CPU puede completar los equipos."
+      : "Asigna un mando o perfil de teclado distinto a cada jugador. La CPU puede completar los equipos.");
 }
 function fighterInput(player: PlayerIndex): PlayerInput {
   if (practice && player === 1) return idle;
   if (!usesCpu(player)) {
     const device = matchDevices()[player];
+    if (device === "touch") return () => touchControls.frame();
     return () => inputs.frame(player, device);
   }
   const cpu = new CpuController();
@@ -747,7 +811,7 @@ function start(roundDuration = versusRoundDuration) {
   screen = "fight";
   music.setPaused(false);
   music.setTheme("fight");
-  inputs.clear();
+  clearInputs();
   inputs.suspended = false;
   setOverlay("");
   hud.hidden = false;
@@ -811,7 +875,7 @@ function pause(reason = "RESPIRA. LA RIVALIDAD ESPERA.") {
   session.pause();
   music.setPaused(true);
   inputs.suspended = true;
-  inputs.clear();
+  clearInputs();
   setOverlay(
     `<div class="pause-panel"><p class="eyebrow">${reason}</p><h2>PAUSA</h2><button class="primary" id="resume">VOLVER AL COMBATE →</button><div class="pause-options"><button class="secondary" id="pause-controls">CONTROLES</button><button class="secondary" id="pause-sound"></button><button class="secondary" id="pause-music"></button><button class="secondary" id="pause-fullscreen">PANTALLA COMPLETA</button>${practice ? '<button class="secondary" id="pause-reset">REINICIAR PRÁCTICA</button>' : ""}<button class="secondary" id="pause-visual">NUEVO ESTILO VISUAL ↗</button></div><p class="pause-mode">${document.getElementById("mode-label")!.textContent}</p><button class="text-button" id="exit">SALIR AL MENÚ</button><p id="pause-hint"></p></div>`,
     () => document.getElementById("resume")?.click(),
@@ -827,7 +891,7 @@ function pause(reason = "RESPIRA. LA RIVALIDAD ESPERA.") {
         return;
       }
       music.setPaused(false);
-      inputs.clear();
+      clearInputs();
       session.resume();
       inputs.suspended = false;
       setOverlay("");
@@ -871,7 +935,7 @@ function pause(reason = "RESPIRA. LA RIVALIDAD ESPERA.") {
   if (practice)
     btn("pause-reset", () => {
       session.resetPractice();
-      inputs.clear();
+      clearInputs();
       updateHud();
     });
 }
@@ -881,7 +945,7 @@ function showResult() {
   music.setPaused(false);
   music.setTheme("result");
   inputs.suspended = true;
-  inputs.clear();
+  clearInputs();
   fightTools.hidden = true;
   const winner = combat.wins[0] === 2 ? 0 : 1;
   if (tournamentFight) {
@@ -925,7 +989,7 @@ const dialog = document.querySelector<HTMLDialogElement>("#controls-dialog")!;
 function showControls() {
   if (screen === "fight" && !session.paused) pause();
   else sounds.play("ui-confirm");
-  inputs.clear();
+  clearInputs();
   dialog.innerHTML = `<div class="dialog-top"><p class="eyebrow">APRENDE. PRACTICA. REPITE.</p><button id="close-controls" aria-label="Cerrar controles">×</button></div><h2 id="controls-title">TUS REGLAS.<br>TUS CONTROLES.</h2><p class="control-help">Haz clic en una tecla para cambiarla. Mantén Bloqueo de pie contra golpes altos y aéreos, o agáchate con Bloqueo contra golpes bajos. Ambas guardias detienen los golpes medios. Al bloquear puedes cambiar de postura. El agarre vence ambas guardias.</p>
   <div class="technique-guide">
     <div><b>Atrás + Puño</b>Intercepta saltos. Falla contra rivales agachados.</div>
@@ -1007,16 +1071,16 @@ window.addEventListener("keydown", (e) => {
     !session.paused
   ) {
     session.resetPractice();
-    inputs.clear();
+    clearInputs();
   }
 });
 window.addEventListener("blur", () => {
-  inputs.clear();
+  clearInputs();
   pause("SE PAUSÓ AL CAMBIAR DE VENTANA");
 });
 document.addEventListener("visibilitychange", () => {
   if (document.hidden) {
-    inputs.clear();
+    clearInputs();
     pause("SE PAUSÓ AL CAMBIAR DE PESTAÑA");
   }
 });
@@ -1045,7 +1109,7 @@ btn("controls-top", showControls, null);
 btn("pause-button", () => pause(), null);
 btn("reset-practice", () => {
   session.resetPractice();
-  inputs.clear();
+  clearInputs();
 });
 document.querySelector<HTMLAnchorElement>(".brand")!.onclick = (e) => {
   e.preventDefault();
